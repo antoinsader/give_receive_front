@@ -51,7 +51,7 @@ export default function Receive({ data }) {
       )}
 
       <div className="givePageRoot" style={{}}>
-        <NextSeo title="Syrian GIVE & GET " />
+        <NextSeo title="Syrian Give & Receive " />
 
         <div className="addPanelWrap" style={{}}>
           <AddPanel receive />

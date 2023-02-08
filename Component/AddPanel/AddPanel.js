@@ -10,6 +10,7 @@ export default function Cards({ receive }) {
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [loading,setLoading] = useState(false);
   const [city, setCity] = useState("حلب");
 
   const addForm = async() => {
@@ -20,6 +21,7 @@ export default function Cards({ receive }) {
       city,
     }
     try{
+      setLoading(true);
       if(receive){
         const {data}=  await axios.post(API_URL + "receive/", body);
         console.log("data: " , data);
@@ -44,7 +46,10 @@ export default function Cards({ receive }) {
         }
 
       }
+      setLoading(false);
+
     }catch{
+      setLoading(false);
 
     }
 
@@ -137,13 +142,15 @@ export default function Cards({ receive }) {
           title == "" || 
           phoneNumber == "" ||
           phoneNumber.length < 4 ||
-          details == "" 
+          details == "" ||
+          loading
 
         }
         onClick={addForm}        
         className="btn" style={{ marginTop: 40 }}>
-          {" "}
-          اضافة{" "}
+          {loading ? "تتم الاضافة" : "اضافة"}
+
+
         </button>
       </div>
     </div>
