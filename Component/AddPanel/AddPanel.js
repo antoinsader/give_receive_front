@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import styles from "./AddPanel.module.css";
-import { API_URL } from "../../apiConfig";
+import { API_URL, tags } from "../../apiConfig";
 
 export default function Cards({ receive }) {
   const [title, setTitle] = useState("");
@@ -26,7 +26,6 @@ export default function Cards({ receive }) {
       setLoading(true);
       if (receive) {
         const { data } = await axios.post(API_URL + "receive/", body);
-        console.log("data: ", data);
         if (data._id) {
           const prevData = localStorage.getItem("receive")
             ? JSON.parse(localStorage.getItem("receive"))
@@ -37,7 +36,6 @@ export default function Cards({ receive }) {
         }
       } else {
         const { data } = await axios.post(API_URL + "give/", body);
-        console.log("data: ", data);
         if (data._id) {
           const prevData = localStorage.getItem("give")
             ? JSON.parse(localStorage.getItem("give"))
@@ -174,4 +172,3 @@ export default function Cards({ receive }) {
   );
 }
 
-const tags = ["حرامات", "البسة", "حليب", "حفوض", "ماء","سكن", "مال", "نقل", "غذاء"];

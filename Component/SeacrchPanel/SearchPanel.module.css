@@ -54,23 +54,25 @@
   .form__field:required, .form__field:invalid {
     box-shadow: none;
   }
-.citiesDiv{
+
+
+  .citiesDiv, .tagsDiv{
     display: flex;
+    flex-wrap: wrap;
 
 }  
-.citiesDiv div{
-    margin-right: 2px;
-    margin-left: 2px;
+.citiesDiv div, .tagsDiv div{
+    margin: 5px;
     background-color: white;
     border-radius: 10px;
     border: 1px solid black;
     
-    padding: 0px 25px;
+    padding: 0px 20px;
     cursor: pointer;
 }
-.citiesDiv div.active{
+.citiesDiv div.active, .tagsDiv div.active{
     background-color: dodgerblue;
 }
-.citiesDiv div.active p{
+.citiesDiv div.active p, .tagsDiv div.active p{
     color: white;
 }

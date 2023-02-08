@@ -4,3 +4,4 @@ const Offline_api = "http://localhost:5931/";
 
 export const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
  
+export const tags = ["حرامات", "البسة", "حليب", "حفوض", "ماء","سكن", "مال", "نقل", "غذاء"];

@@ -4,10 +4,6 @@ import styles from "./Cards.module.css";
 import SearchPanel from "../SeacrchPanel/SearchPanel";
 
 const CardItem = ({ ele, deleteItem }) => {
-  useEffect(() => {
-    if(ele.tags) 
-      console.log("tags: " , ele.tags);
-  },[ele])
 
   return (
     <div className={styles.card}>
@@ -66,7 +62,6 @@ export default function Cards({
   original,
   setShowData,
 }) {
-  const [qry, setQry] = useState("");
   const [cities, setCities] = useState([]);
   useEffect(() => {
     const ar = [];
@@ -78,16 +73,6 @@ export default function Cards({
     setCities(ar);
   }, [original]);
 
-  useEffect(() => {
-    if (qry == "") {
-      setShowData(original);
-    } else {
-      const filt = original.filter(
-        (ele) => ele.title.startsWith(qry) || ele.details.search(qry) > 0
-      );
-      setShowData(filt);
-    }
-  }, [qry]);
 
   return (
     <div className={styles.mainDiv}>
@@ -95,8 +80,6 @@ export default function Cards({
       <SearchPanel
         cities={cities}
         original={original}
-        qry={qry}
-        setQry={setQry}
         setShowData={setShowData}
       />
 
