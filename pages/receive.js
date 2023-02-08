@@ -7,7 +7,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function posts({ data }) {
+export default function Receive({ data }) {
   const [showData, setShowData] = useState([]);
   const [prev, setPrev] = useState([]);
 
