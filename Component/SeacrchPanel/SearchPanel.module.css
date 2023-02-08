@@ -54,4 +54,23 @@
   .form__field:required, .form__field:invalid {
     box-shadow: none;
   }
-  
+.citiesDiv{
+    display: flex;
+
+}  
+.citiesDiv div{
+    margin-right: 2px;
+    margin-left: 2px;
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid black;
+    
+    padding: 0px 25px;
+    cursor: pointer;
+}
+.citiesDiv div.active{
+    background-color: dodgerblue;
+}
+.citiesDiv div.active p{
+    color: white;
+}

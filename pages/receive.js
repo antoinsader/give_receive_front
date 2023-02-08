@@ -73,7 +73,7 @@ export default function Receive({ data }) {
             original={original}
               deleteItem={deleteItem}
               title="طلبات من محتاجين للمساعدة"
-              data={showData}
+              showData={showData}
               setShowData={setShowData}
               center
             />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./Cards.module.css";
 import SearchPanel from "../SeacrchPanel/SearchPanel";
 
-const CardItem = ({ ele,deleteItem }) => {
+const CardItem = ({ ele, deleteItem }) => {
   return (
     <div className={styles.card}>
       {ele.title ? (
@@ -16,13 +16,19 @@ const CardItem = ({ ele,deleteItem }) => {
       )}
       {ele.city ? <h5> {ele.city}</h5> : ""}
       {ele.details ? <p> {ele.details}</p> : ""}
-      
+
       {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
 
-        <a className={styles.call} href={`tel:${ele.phoneNumber}`}>اتصال </a>
+      <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
+        اتصال{" "}
+      </a>
       {ele.deletable ? (
-        <button style={{ background: "red", marginTop: 10 }} className={styles.call} onClick={() => deleteItem(ele._id)}>
-          ازالة 
+        <button
+          style={{ background: "red", marginTop: 10 }}
+          className={styles.call}
+          onClick={() => deleteItem(ele._id)}
+        >
+          ازالة
         </button>
       ) : (
         ""
@@ -31,36 +37,49 @@ const CardItem = ({ ele,deleteItem }) => {
   );
 };
 
-export default function Cards({ data, title,deleteItem , original,setShowData}) {
-  const [qry,setQry] = useState("");
-  const [cit,setCit] = useState("");
+export default function Cards({
+  showData,
+  title,
+  deleteItem,
+  original,
+  setShowData,
+}) {
+  const [qry, setQry] = useState("");
+  const [cities, setCities] = useState([]);
+  useEffect(() => {
+    const ar = [];
+    original.forEach((d) => {
+      if (!ar.find((c) => c == d.city)) {
+        ar.push(d.city);
+      }
+    });
+    setCities(ar);
+  }, [original]);
 
   useEffect(() => {
-    if(qry == ""){
+    if (qry == "") {
       setShowData(original);
-    }else{
-      const filt = original.filter(ele => ele.title.startsWith(qry) || ele.details.search(qry) > 0);
+    } else {
+      const filt = original.filter(
+        (ele) => ele.title.startsWith(qry) || ele.details.search(qry) > 0
+      );
       setShowData(filt);
     }
-  },[qry])
-  useEffect(() => {
-    if(cit == ""){
-      setShowData(original);
-    }else{
-      const filt = original.filter(ele => ele.city.startsWith(cit));
-      setShowData(filt);
-    }
-  },[cit])
-  
+  }, [qry]);
 
   return (
     <div className={styles.mainDiv}>
-
       <h1 className={styles.title}> {title}: </h1>
-      <SearchPanel  cit={cit} setCit={setCit} original={original} qry={qry} setQry={setQry} />
-      
+      <SearchPanel
+        cities={cities}
+        original={original}
+        qry={qry}
+        setQry={setQry}
+        setShowData={setShowData}
+      />
+
       <div className={styles.cardsWrapper + " "}>
-        {data.map((ele, idx) => (
+        {showData.map((ele, idx) => (
           <CardItem key={idx} ele={ele} deleteItem={deleteItem} />
         ))}
       </div>

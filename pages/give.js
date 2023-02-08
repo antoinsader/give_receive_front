@@ -65,10 +65,10 @@ export default function Give({ data }) {
         <div className="cardsGlobalWrapper">
           {showData ? (
             <Cards
-            original={original}
+              original={original}
               title="التبرعات المتاحة"
               deleteItem={deleteItem}
-              data={showData}
+              showData={showData}
               setShowData={setShowData}
               center
             />
