@@ -21,7 +21,6 @@ export default function Cards({ receive }) {
       city,
       tags: tagsSelected,
     };
-    // console.log("body: " , body);
     try {
       setLoading(true);
       if (receive) {
@@ -42,7 +41,7 @@ export default function Cards({ receive }) {
             : [];
           prevData.push(data._id);
           localStorage.setItem("give", JSON.stringify(prevData));
-          // window.location.reload();
+          window.location.reload();
         }
       }
       setLoading(false);
