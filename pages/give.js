@@ -1,37 +1,34 @@
-import React, {useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { NextSeo } from "next-seo";
 
 import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
+import SearchPanel from "../Component/SeacrchPanel/SearchPanel";
 
 export default function Give({ data }) {
   const [showData, setShowData] = useState([]);
+  const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
   useEffect(() => {
-
-    const func = async() => {
-
+    const func = async () => {
       let { data } = await axios.get(API_URL + "give/");
-      data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
-  
-      
-    const prevData = localStorage.getItem("give")
-    ? JSON.parse(localStorage.getItem("give"))
-    : [];
-    setPrev(prevData);
-    
-    data.forEach((ele) => {
-      if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-    });
-    
-    
-    setShowData(data);
-    }
-    func()
-    
+      data = data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
+      const prevData = localStorage.getItem("give")
+        ? JSON.parse(localStorage.getItem("give"))
+        : [];
+      setPrev(prevData);
+
+      data.forEach((ele) => {
+        if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+      });
+      setOriginal(data);
+
+      setShowData(data);
+    };
+    func();
   }, []);
   const deleteItem = async (id) => {
     const prevData = localStorage.getItem("give")
@@ -39,7 +36,7 @@ export default function Give({ data }) {
       : [];
     if (prevData.find((ee) => ee == id)) {
       const { data } = await axios.post(API_URL + "give/delete", { _id: id });
-      const newStrg = prev.filter(el => el != id);
+      const newStrg = prev.filter((el) => el != id);
       localStorage.setItem("give", JSON.stringify(newStrg));
 
       if (data) {
@@ -49,7 +46,7 @@ export default function Give({ data }) {
   };
 
   return (
-    <div style={{width: "100%"}}>
+    <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
           من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
@@ -64,20 +61,22 @@ export default function Give({ data }) {
           <AddPanel />
         </div>
 
+
         <div className="cardsGlobalWrapper">
-          {showData && showData.length > 0 ? (
+          {showData ? (
             <Cards
+            original={original}
               title="التبرعات المتاحة"
               deleteItem={deleteItem}
               data={showData}
+              setShowData={setShowData}
               center
             />
           ) : (
-            <p> لا يوجد تبرعات مضافة !</p>
+            <p> الرجاء الانتظار !</p>
           )}
         </div>
       </div>
     </div>
   );
 }
-

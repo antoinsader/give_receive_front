@@ -9,29 +9,29 @@ import AddPanel from "../Component/AddPanel/AddPanel";
 
 export default function Receive({ data }) {
   const [showData, setShowData] = useState([]);
+  const [original, setOriginal] = useState([]);
+
   const [prev, setPrev] = useState([]);
 
   useEffect(() => {
-    const func = async() => {
-
+    const func = async () => {
       let { data } = await axios.get(API_URL + "receive/");
-      data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
-      console.log("data: " , data);
-      
-    const prevData = localStorage.getItem("receive")
-    ? JSON.parse(localStorage.getItem("receive"))
-    : [];
-    setPrev(prevData);
-    
-    data.forEach((ele) => {
-      if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-    });
-    
-    
-    setShowData(data);
-    }
-    func()
+      data = data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      console.log("data: ", data);
 
+      const prevData = localStorage.getItem("receive")
+        ? JSON.parse(localStorage.getItem("receive"))
+        : [];
+      setPrev(prevData);
+
+      data.forEach((ele) => {
+        if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+      });
+      setOriginal(data);
+
+      setShowData(data);
+    };
+    func();
   }, []);
 
   const deleteItem = async (id) => {
@@ -51,7 +51,7 @@ export default function Receive({ data }) {
     }
   };
   return (
-    <div style={{width: "100%"}}>
+    <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
           من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
@@ -68,19 +68,20 @@ export default function Receive({ data }) {
         </div>
 
         <div className="cardsGlobalWrapper">
-          {showData && showData.length > 0 ? (
+          {showData  ? (
             <Cards
+            original={original}
               deleteItem={deleteItem}
               title="طلبات من محتاجين للمساعدة"
               data={showData}
+              setShowData={setShowData}
               center
             />
           ) : (
-            <p> لا يوجد طلبات !</p>
+            <p> الرجاء الانتظار !</p>
           )}
         </div>
       </div>
     </div>
   );
 }
-
