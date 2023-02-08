@@ -111,6 +111,9 @@ export default function Cards({ receive }) {
           <option className={styles.option} value={"حماة"}>
             حماة
           </option>
+          <option className={styles.option} value={"طرطوس"}>
+            طرطوس
+          </option>
           
         </select>
       </div>
