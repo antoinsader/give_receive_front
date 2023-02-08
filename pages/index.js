@@ -18,12 +18,9 @@ export default function Home() {
       />
       <div className="homeRoot" style={{backgroundImage: "url('bg.webp')"}}>
         <div className="homeWhiteBg">
-
         <Header />
-
         </div>
       </div>
-
     </div>
     </>
   );
