@@ -16,7 +16,7 @@ export default function Receive({ data }) {
 
       let { data } = await axios.get(API_URL + "receive/");
       data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
-  
+      console.log("data: " , data);
       
     const prevData = localStorage.getItem("receive")
     ? JSON.parse(localStorage.getItem("receive"))
