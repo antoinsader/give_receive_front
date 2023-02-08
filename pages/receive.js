@@ -12,16 +12,26 @@ export default function Receive({ data }) {
   const [prev, setPrev] = useState([]);
 
   useEffect(() => {
-    const prevData = localStorage.getItem("receive")
-      ? JSON.parse(localStorage.getItem("receive"))
-      : [];
-    setPrev(prevData);
+    const func = async() => {
 
+      let { data } = await axios.get(API_URL + "receive/");
+      data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
+  
+      
+    const prevData = localStorage.getItem("receive")
+    ? JSON.parse(localStorage.getItem("receive"))
+    : [];
+    setPrev(prevData);
+    
     data.forEach((ele) => {
       if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
     });
-
+    
+    
     setShowData(data);
+    }
+    func()
+
   }, []);
 
   const deleteItem = async (id) => {
@@ -74,13 +84,3 @@ export default function Receive({ data }) {
   );
 }
 
-export const getStaticProps = async () => {
-  let { data } = await axios.get(API_URL + "receive/");
-  data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
-  
-  return {
-    props: {
-      data,
-    },
-  };
-};

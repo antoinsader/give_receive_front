@@ -10,14 +10,28 @@ export default function Give({ data }) {
   const [showData, setShowData] = useState([]);
   const [prev, setPrev] = useState([]);
   useEffect(() => {
+
+    const func = async() => {
+
+      let { data } = await axios.get(API_URL + "give/");
+      data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
+  
+      
     const prevData = localStorage.getItem("give")
-      ? JSON.parse(localStorage.getItem("give"))
-      : [];
+    ? JSON.parse(localStorage.getItem("give"))
+    : [];
     setPrev(prevData);
+    
     data.forEach((ele) => {
       if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
     });
+    
+    
     setShowData(data);
+    }
+    func()
+    
+
   }, []);
   const deleteItem = async (id) => {
     const prevData = localStorage.getItem("give")
@@ -67,13 +81,3 @@ export default function Give({ data }) {
   );
 }
 
-export const getStaticProps = async () => {
-  let { data } = await axios.get(API_URL + "give/");
-  console.log("data: " , data);
-  data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
-  return {
-    props: {
-      data,
-    },
-  };
-};
