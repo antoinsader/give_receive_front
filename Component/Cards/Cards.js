@@ -4,8 +4,16 @@ import styles from "./Cards.module.css";
 import SearchPanel from "../SeacrchPanel/SearchPanel";
 
 const CardItem = ({ ele, deleteItem }) => {
+  useEffect(() => {
+    if(ele.tags) 
+      console.log("tags: " , ele.tags);
+  },[ele])
+
   return (
     <div className={styles.card}>
+      
+      <div className={styles.header}>
+
       {ele.title ? (
         <h3>
           {" "}
@@ -14,7 +22,21 @@ const CardItem = ({ ele, deleteItem }) => {
       ) : (
         ""
       )}
+{ele.tags ? (
+        <div className={styles.tags}>
+          {ele.tags.map(ee => (
+            <div key={ee} className={styles.active}>
+              {ee}
+            </div>
+          ))} 
+
+        </div>
+      ) : ""}
+      </div>
+
+
       {ele.city ? <h5> {ele.city}</h5> : ""}
+      
       {ele.details ? <p> {ele.details}</p> : ""}
 
       {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}

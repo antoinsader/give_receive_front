@@ -105,3 +105,34 @@
     width: 100%;
   }
 }
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tags{
+  display: flex;
+  flex-direction: column;
+
+}
+
+.tags div{
+  margin: 2px;
+  
+  
+  background-color: white;
+  border-radius: 10px;
+  
+  padding: 0px 25px;
+  width: auto;
+  width: 90px;
+  color: white !important;
+}
+.tags div.active{
+  background-color: dodgerblue;
+}
+.tags div.active p{
+  color: white;
+}
