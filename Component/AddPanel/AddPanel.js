@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import styles from "./AddPanel.module.css";
-import { API_URL, tags } from "../../apiConfig";
+import { API_URL, tags, cities } from "../../apiConfig";
 
 export default function Cards({ receive }) {
   const [title, setTitle] = useState("");
@@ -19,7 +19,7 @@ export default function Cards({ receive }) {
       details,
       phoneNumber,
       city,
-      tags: tagsSelected
+      tags: tagsSelected,
     };
     // console.log("body: " , body);
     try {
@@ -64,8 +64,6 @@ export default function Cards({ receive }) {
     setTagsSelected(newAr);
   };
 
-  
-
   return (
     <div className={styles.root}>
       {receive ? <h1>طلب مساعدة: </h1> : <h1> تبرع: </h1>}
@@ -105,24 +103,11 @@ export default function Cards({ receive }) {
             setCity(e.target.value);
           }}
         >
-          <option className={styles.option} value={"حلب"}>
-            حلب
-          </option>
-          <option className={styles.option} value={"حمص"}>
-            حمص
-          </option>
-          <option className={styles.option} value={"اللاذقية"}>
-            اللاذقية
-          </option>
-          <option className={styles.option} value={"دمشق"}>
-            دمشق
-          </option>
-          <option className={styles.option} value={"حماة"}>
-            حماة
-          </option>
-          <option className={styles.option} value={"طرطوس"}>
-            طرطوس
-          </option>
+          {cities.map((cit) => (
+            <option className={styles.option} value={cit}>
+              {cit}
+            </option>
+          ))}
         </select>
       </div>
 
@@ -171,4 +156,3 @@ export default function Cards({ receive }) {
     </div>
   );
 }
-
