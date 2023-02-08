@@ -1,0 +1,78 @@
+import React, {useState, useEffect} from "react";
+import axios from "axios";
+import { NextSeo } from "next-seo";
+
+import { API_URL } from "../apiConfig";
+import Cards from "../Component/Cards/Cards";
+import AddPanel from "../Component/AddPanel/AddPanel";
+
+export default function posts({ data }) {
+  const [showData, setShowData] = useState([]);
+  const [prev, setPrev] = useState([]);
+  useEffect(() => {
+    const prevData = localStorage.getItem("give")
+      ? JSON.parse(localStorage.getItem("give"))
+      : [];
+    setPrev(prevData);
+    data.forEach((ele) => {
+      if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+    });
+    setShowData(data);
+  }, []);
+  const deleteItem = async (id) => {
+    const prevData = localStorage.getItem("give")
+      ? JSON.parse(localStorage.getItem("give"))
+      : [];
+    if (prevData.find((ee) => ee == id)) {
+      const { data } = await axios.post(API_URL + "give/delete", { _id: id });
+      const newStrg = prev.filter(el => el != id);
+      localStorage.setItem("give", JSON.stringify(newStrg));
+
+      if (data) {
+        window.location.reload();
+      }
+    }
+  };
+
+  return (
+    <div style={{width: "100%"}}>
+      {prev && prev.length > 0 ? (
+        <p>
+          من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
+        </p>
+      ) : (
+        ""
+      )}
+
+      <div className="givePageRoot" style={{}}>
+        <NextSeo title="Syrian GIVE & GET " />
+        <div className="addPanelWrap" style={{}}>
+          <AddPanel />
+        </div>
+
+        <div className="cardsGlobalWrapper">
+          {showData && showData.length > 0 ? (
+            <Cards
+              title="التبرعات المتاحة"
+              deleteItem={deleteItem}
+              data={showData}
+              center
+            />
+          ) : (
+            <p> لا يوجد تبرعات مضافة !</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const getStaticProps = async () => {
+  let { data } = await axios.get(API_URL + "give/");
+  data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
+  return {
+    props: {
+      data,
+    },
+  };
+};
