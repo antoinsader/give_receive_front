@@ -104,3 +104,26 @@
 .selectField  select:hover + svg {
   stroke: #07f;
 }
+
+
+.tags{
+  display: flex;
+  flex-wrap: wrap;
+}
+  
+.tags div{
+  margin-right: 2px;
+  margin-left: 2px;
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid black;
+  
+  padding: 0px 25px;
+  cursor: pointer;
+}
+.tags div.active{
+  background-color: dodgerblue;
+}
+.tags div.active p{
+  color: white;
+}

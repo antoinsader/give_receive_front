@@ -20,13 +20,11 @@ export default function SearchPanel({
         newAr.push(ele);
     }
     
-    console.log("hhhhhhhhhh", newAr);
     setArLen(newAr.length);
     setCitiesSelected(newAr);
   };
 
   useEffect(() => {
-    console.log("citiesselected: ", citiesSelected);
 
     if (citiesSelected.length == 0) {
       setShowData(original);
