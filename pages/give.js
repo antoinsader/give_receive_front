@@ -69,6 +69,7 @@ export default function Give({ data }) {
 
 export const getStaticProps = async () => {
   let { data } = await axios.get(API_URL + "give/");
+  console.log("data: " , data);
   data = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
   return {
     props: {
