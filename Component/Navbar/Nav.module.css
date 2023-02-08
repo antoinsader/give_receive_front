@@ -71,7 +71,7 @@
   }
   .navMobile{
     display: flex;
-    z-index: 999;
+    z-index: 9999999999999;
     height: 80px;
   }
   .mobList{

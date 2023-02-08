@@ -43,7 +43,7 @@ export default function Receive({ data }) {
   return (
     <div style={{width: "100%"}}>
       {prev && prev.length > 0 ? (
-        <p>
+        <p className="notice">
           من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
         </p>
       ) : (

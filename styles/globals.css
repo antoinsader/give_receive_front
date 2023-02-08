@@ -124,6 +124,12 @@ justify-content: center;
   background: #ffffffad; 
   padding: 15px;
 }
+.notice{
+  text-align: center;
+    background: dodgerblue;
+    color: white;
+    padding: 12px 0px;
+}
 @media only screen and (max-width: 900px) {
   body{
     padding-bottom: 50px;
@@ -144,7 +150,7 @@ justify-content: center;
 
   }
   .addPanelWrap{
-    width: 100%;
+    width: 90% !important;
   }
   .homeMainDiv{
     flex-direction: column;

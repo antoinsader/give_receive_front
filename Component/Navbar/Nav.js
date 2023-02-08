@@ -37,16 +37,18 @@ const NavMobile = () => {
         />
         <ul>
           <li>
-            <Link href={"/"}> رئيسية </Link>
-          </li>
-          <li>
-            <Link href={"give"}>
-              <a>تبرع</a>
+            <Link href={"/"} onClick={() => setMobileListOpen(false)}>
+              <a onClick={() => setMobileListOpen(false)}>رئيسية</a>
             </Link>
           </li>
           <li>
-            <Link href={"receive"}>
-              <a>طلب</a>
+            <Link href={"/give"} onClick={() => setMobileListOpen(false)}>
+              <a onClick={() => setMobileListOpen(false)}>تبرع</a>
+            </Link>
+          </li>
+          <li>
+            <Link href={"/receive"}>
+              <a onClick={() => setMobileListOpen(false)}>طلب</a>
             </Link>
           </li>
         </ul>
