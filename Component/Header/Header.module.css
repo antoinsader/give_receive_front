@@ -17,7 +17,7 @@
 }
 
 .title {
-  font-size: 3rem;
+  font-size: 2.5rem;
     font-weight: 800;
     line-height: 1.1142857142857143;
     color: #0A1929;
@@ -37,7 +37,7 @@
     line-height: 1.5;
     letter-spacing: 0;
     font-family: "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
-    font-weight: 400;
+    font-weight: 600;
     color: #3E5060;
     margin-bottom: 30px;
     max-width: 500px;
