@@ -13,7 +13,7 @@ export const tags = [
   {id: 1, tag: "حرامات", showInSub: true},
   {id: 2, tag: "البسة" , showInSub: true},
   {id: 3, tag: "حليب"},
-  {id: 4, tag: "حفوض"},
+  {id: 4, tag: "حفوضات اطفال"},
   {id: 5, tag: "ماء"},
   {id: 6, tag: "سكن", showInSub: true},
   {id: 7, tag: "مال"},
@@ -22,6 +22,8 @@ export const tags = [
   {id: 10, tag: "ادوية"},
   {id: 11, tag: "فحص زلازل", },
   {id: 12, tag: "متطوعين" },
+  {id: 13, tag: "حفوضات معاقين" },
+  {id: 14, tag: "حفوضات نسائية" },
 ];
 
 
