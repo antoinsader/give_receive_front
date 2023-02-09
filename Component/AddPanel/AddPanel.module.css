@@ -127,3 +127,23 @@
 .tags div.active p{
   color: white;
 }
+.btnMbl{
+  display: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .root{
+    display: none;
+    transition: all 1s;
+  }
+  .root.show {
+    display: block;
+  }
+  .btnMbl{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+}
+

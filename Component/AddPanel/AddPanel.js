@@ -12,6 +12,7 @@ export default function Cards({ receive }) {
   const [city, setCity] = useState("حلب");
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tagId, setTagId] = useState(0);
+  const [mobileCollapse, setMobileCollapse] = useState(false);
 
   const addForm = async () => {
     const body = {
@@ -64,93 +65,106 @@ export default function Cards({ receive }) {
   };
 
   return (
-    <div className={styles.root}>
-      {receive ? <h1>طلب مساعدة: </h1> : <h1> تبرع: </h1>}
+    <div>
+      {mobileCollapse ? (
+        ""
+      ) : (
+        <div className={styles.btnMbl}>
+          <button className="btn" onClick={() => setMobileCollapse(true)}>
+            {receive ? <h1>تسجيل طلب مساعدة </h1> : <h1> تسجيل طلب تبرع </h1>}
+          </button>
+        </div>
+      )}
 
-      <div className={styles.form__group + " " + styles.field}>
-        <input
-          type="input"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          className={styles.form__field}
-          placeholder="Name"
-          required
-        />
-        <label className={styles.form__label}>اسم المادة</label>
-      </div>
-      <div className={styles.form__group + " " + styles.field}>
-        <input
-          type="number"
-          value={phoneNumber}
-          onChange={(e) => {
-            setPhoneNumber(e.target.value);
-          }}
-          className={styles.form__field}
-          placeholder="Phone number"
-          required
-        />
-        <label className={styles.form__label}>رقم الهاتف</label>
-      </div>
+      <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
+        <div>{receive ? <h1>طلب مساعدة: </h1> : <h1> تبرع: </h1>}</div>
+        <div className={styles.form__group + " " + styles.field}>
+          <input
+            type="input"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className={styles.form__field}
+            placeholder="Name"
+            required
+          />
+          <label className={styles.form__label}>اسم المادة</label>
+        </div>
+        <div className={styles.form__group + " " + styles.field}>
+          <input
+            type="number"
+            value={phoneNumber}
+            onChange={(e) => {
+              setPhoneNumber(e.target.value);
+            }}
+            className={styles.form__field}
+            placeholder="Phone number"
+            required
+          />
+          <label className={styles.form__label}>رقم الهاتف</label>
+        </div>
 
-      <div className={styles.selectField}>
-        <label>المدينة</label>
+        <div className={styles.selectField}>
+          <label>المدينة</label>
 
-        <select
-          className={styles.select}
-          value={city}
-          onChange={(e) => {
-            setCity(e.target.value);
-          }}
-        >
-          {cities.map((cit) => (
-            <option className={styles.option} value={cit}>
-              {cit}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className={styles.form__group + " " + styles.field}>
-        <textarea
-          type="input"
-          value={details}
-          onChange={(e) => setDetails(e.target.value)}
-          className={styles.form__field}
-          placeholder="Details"
-          rows={5}
-          required
-        />
-        <label className={styles.form__label}>تفاصيل</label>
-      </div>
-
-      <div className={styles.tags}>
-        <p>ماذا تخص المادة ؟</p>
-        {tags.map((ele, idx) => (
-          <div
-            key={idx}
-            onClick={() => addTagsSel(ele.tag)}
-            className={tagsSelected.find((e) => e == ele.tag) ? styles.active : {}}
+          <select
+            className={styles.select}
+            value={city}
+            onChange={(e) => {
+              setCity(e.target.value);
+            }}
           >
-            <p>{ele.tag}</p>
-          </div>
-        ))}
-      </div>
+            {cities.map((cit) => (
+              <option className={styles.option} value={cit}>
+                {cit}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <div>
-        <button
-          disabled={
-            title == "" ||
-            phoneNumber == "" ||
-            phoneNumber.length < 4 ||
-            details == "" ||
-            loading
-          }
-          onClick={addForm}
-          className="btn"
-          style={{ marginTop: 40 }}
-        >
-          {loading ? "تتم الاضافة" : "اضافة"}
-        </button>
+        <div className={styles.form__group + " " + styles.field}>
+          <textarea
+            type="input"
+            value={details}
+            onChange={(e) => setDetails(e.target.value)}
+            className={styles.form__field}
+            placeholder="Details"
+            rows={5}
+            required
+          />
+          <label className={styles.form__label}>تفاصيل</label>
+        </div>
+
+        <div className={styles.tags}>
+          <p>ماذا تخص المادة ؟</p>
+          {tags.map((ele, idx) => (
+            <div
+              key={idx}
+              onClick={() => addTagsSel(ele.tag)}
+              className={
+                tagsSelected.find((e) => e == ele.tag) ? styles.active : {}
+              }
+            >
+              <p>{ele.tag}</p>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <button
+            disabled={
+              title == "" ||
+              phoneNumber == "" ||
+              phoneNumber.length < 4 ||
+              details == "" ||
+              loading
+            }
+            onClick={addForm}
+            className="btn"
+            style={{ marginTop: 40 }}
+          >
+            {loading ? "تتم الاضافة" : "اضافة"}
+          </button>
+        </div>
       </div>
     </div>
   );
