@@ -7,29 +7,38 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Receive({ data }) {
+export default function Receive() {
+  //The first array is to store the data that will be shown to the user, the second array is to save the original data without filters.
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
 
+  //This to store the items that has been inserted by the same user
   const [prev, setPrev] = useState([]);
 
+  //This is triggered at first load to get data from the API
   useEffect(() => {
     const func = async () => {
       let { data } = await axios.get(API_URL + "receive/");
+      //sort the data based on the date of creation
       data = data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       const prevData = localStorage.getItem("receive")
         ? JSON.parse(localStorage.getItem("receive"))
         : [];
       setPrev(prevData);
+
+      //This to add the property deletable that can be used to know that the user has inserted this item
       data.forEach((ele) => {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
       });
+
+      
       setOriginal(data);
       setShowData(data);
     };
     func();
   }, []);
 
+  //This when the user delete an item, the front make a request to the back so that the back will mark the item as finished and not show it again
   const deleteItem = async (id) => {
     const prevData = localStorage.getItem("receive")
       ? JSON.parse(localStorage.getItem("receive"))
@@ -41,6 +50,7 @@ export default function Receive({ data }) {
         _id: id,
       });
       if (data) {
+        //reload page
         window.location.reload();
       }
     }

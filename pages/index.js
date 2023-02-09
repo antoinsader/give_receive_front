@@ -1,4 +1,9 @@
+//THIS IS THE MAIN PAGE 
+//CONSISTS OF HEADER WHICH IS THE TEXT ON THE FRONT AND THE SUGGESTIONS COMPONENT WHICH IS THE QUICK SEARCH
+
 import Head from "next/head";
+
+
 import axios from "axios";
 import Header from "../Component/Header/Header";
 

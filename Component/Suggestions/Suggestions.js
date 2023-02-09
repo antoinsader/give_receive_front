@@ -1,3 +1,5 @@
+//THIS COMPONENT LIST THE SUGGESTIONS AND GIVE THE ABILITY TO THE USER TO CHOOSE ONE OF THE SUGGESTIONS AND OPEN THE LINK
+
 import React from 'react'
 import styles from './Suggestions.module.css';
 import {suggestions} from '../../apiConfig'

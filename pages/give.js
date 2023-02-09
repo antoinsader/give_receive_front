@@ -1,3 +1,5 @@
+//COMMENTS EXIST IN THE RECEIVE.JS BECAUSE  THEY ARE SO SIMILLAR
+
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { NextSeo } from "next-seo";
