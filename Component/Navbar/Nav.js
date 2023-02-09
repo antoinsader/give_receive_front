@@ -1,15 +1,16 @@
+//In this code, we have two components: navdesktop and navmobile
+
+import { useState } from "react";
 import Link from "next/link";
+import { IoMenu, IoCloseSharp } from "react-icons/io5";
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
-import { IoMenu, IoCloseSharp } from "react-icons/io5";
-import { useState } from "react";
-import {tags} from '../../apiConfig'
+import { tags } from "../../apiConfig";
 
 const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
     <Slogan />
-
     <ul>
       <li>
         <Link href={"/"}> الرئيسية </Link>
@@ -23,6 +24,7 @@ const NavDesktop = () => (
     </ul>
   </nav>
 );
+
 const NavMobile = () => {
   const [MobileListOpen, setMobileListOpen] = useState(false);
   return (
@@ -47,16 +49,18 @@ const NavMobile = () => {
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
             <ul className={styles.subMenu}>
-              {tags.filter(t => t.showInSub ).map((t,idx)=> (
-
-                <Link key={idx} href={`/give?tag=${t.id}`} onClick={() => setMobileListOpen(false)}>
-                  <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
-                </Link>
-
-              ))}
-
+              {tags
+                .filter((t) => t.showInSub)
+                .map((t, idx) => (
+                  <Link
+                    key={idx}
+                    href={`/give?tag=${t.id}`}
+                    onClick={() => setMobileListOpen(false)}
+                  >
+                    <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
+                  </Link>
+                ))}
             </ul>
-
           </li>
           <li>
             <Link href={"/receive"}>

@@ -32,11 +32,11 @@
 .btn {
   margin-top: 1rem;
 }
-.card h3{
+.card h3 {
   display: flex;
   align-items: center;
 }
-.card svg{
+.card svg {
   margin-right: 8px;
 }
 /* .card h5{
@@ -79,7 +79,7 @@
   }
 }
 
-.call{
+.call {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -87,7 +87,7 @@
   background: dodgerblue;
   color: white;
   border-radius: 9px;
-  padding: 15px;  
+  padding: 15px;
 }
 @media only screen and (max-width: 900px) {
   .mainDiv {
@@ -98,42 +98,40 @@
     justify-content: center;
     align-items: center;
   }
-  .cardsWrapper{
+  .cardsWrapper {
     justify-content: center !important;
   }
-  .card{
+  .card {
     width: 100%;
   }
 }
 
-.header{
+.header {
   display: flex;
   justify-content: space-between;
   width: 100%;
 }
 
-.tags{
+.tags {
   display: flex;
   flex-direction: column;
-
 }
 
-.tags div{
+.tags div {
   margin: 2px;
-  
-  
+
   background-color: white;
   border-radius: 10px;
-  
+
   padding: 0px 25px;
   color: white !important;
   min-width: 90px !important;
   width: auto !important;
   padding: 10px 15px;
 }
-.tags div.active{
+.tags div.active {
   background-color: dodgerblue;
 }
-.tags div.active p{
+.tags div.active p {
   color: white;
 }

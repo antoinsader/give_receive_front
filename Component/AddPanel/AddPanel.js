@@ -5,15 +5,19 @@ import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
 
 export default function Cards({ receive }) {
+  //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [loading, setLoading] = useState(false);
   const [city, setCity] = useState("حلب");
   const [tagsSelected, setTagsSelected] = useState([]);
-  const [tagId, setTagId] = useState(0);
+
+  const [loading, setLoading] = useState(false);
+
+  //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
 
+  //Function to send post request with the body to add a document
   const addForm = async () => {
     const body = {
       title,
@@ -22,11 +26,14 @@ export default function Cards({ receive }) {
       city,
       tags: tagsSelected,
     };
+
     try {
       setLoading(true);
+
       if (receive) {
         const { data } = await axios.post(API_URL + "receive/", body);
         if (data._id) {
+          //if the insertion was successfull, add the inserted item's id to the localstorage
           const prevData = localStorage.getItem("receive")
             ? JSON.parse(localStorage.getItem("receive"))
             : [];
@@ -51,6 +58,7 @@ export default function Cards({ receive }) {
     }
   };
 
+  //When a user click on a tag in the "insert" form
   const addTagsSel = (ele) => {
     const newAr = tagsSelected;
     if (tagsSelected.find((e) => e == ele)) {
@@ -60,7 +68,6 @@ export default function Cards({ receive }) {
       newAr.push(ele);
     }
 
-    setTagId(newAr.length);
     setTagsSelected(newAr);
   };
 
@@ -71,7 +78,7 @@ export default function Cards({ receive }) {
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {receive ? <h1>تسجيل  مساعدة </h1> : <h1> تسجيل  تبرع </h1>}
+            {receive ? <h1>تسجيل مساعدة </h1> : <h1> تسجيل تبرع </h1>}
           </button>
         </div>
       )}

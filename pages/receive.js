@@ -31,7 +31,6 @@ export default function Receive() {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
       });
 
-      
       setOriginal(data);
       setShowData(data);
     };
@@ -73,9 +72,9 @@ export default function Receive() {
         </div>
 
         <div className="cardsGlobalWrapper">
-          {showData  ? (
+          {showData ? (
             <Cards
-            original={original}
+              original={original}
               deleteItem={deleteItem}
               title="طلبات من محتاجين للمساعدة"
               showData={showData}

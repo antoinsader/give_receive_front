@@ -1,8 +1,8 @@
-//THIS IS THE MAIN PAGE 
+//THIS IS THE MAIN PAGE
 //CONSISTS OF HEADER WHICH IS THE TEXT ON THE FRONT AND THE SUGGESTIONS COMPONENT WHICH IS THE QUICK SEARCH
 import { NextSeo } from "next-seo";
 
-import {FaArrowDown} from 'react-icons/fa'
+import { FaArrowDown } from "react-icons/fa";
 
 import Header from "../Component/Header/Header";
 import Suggestions from "../Component/Suggestions/Suggestions";
@@ -21,8 +21,6 @@ export default function Home() {
           </div>
         </div>
         <Suggestions />
-        
-
       </div>
     </>
   );

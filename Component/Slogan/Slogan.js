@@ -13,10 +13,7 @@ const Slogan = ({ mobile }) => {
       {mobile ? (
         ""
       ) : (
-        <p className={styles.description}>
-          {" "}
-          تبرع او احصل على المساعدة.
-        </p>
+        <p className={styles.description}> تبرع او احصل على المساعدة.</p>
       )}
     </div>
   );

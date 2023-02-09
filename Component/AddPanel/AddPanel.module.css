@@ -1,10 +1,9 @@
-
-.root{
+.root {
   background-color: white;
   width: 100%;
   padding: 20px;
   border-radius: 20px;
-  box-shadow: .5rem .5rem 0 #1e90ff;
+  box-shadow: 0.5rem 0.5rem 0 #1e90ff;
   direction: rtl;
 }
 
@@ -14,7 +13,6 @@
   width: 100%;
   margin-top: 10px;
   margin-bottom: 10px;
-
 }
 .form__field {
   font-family: inherit;
@@ -60,24 +58,24 @@
   font-weight: 700;
 }
 /* reset input */
-.form__field:required, .form__field:invalid {
+.form__field:required,
+.form__field:invalid {
   box-shadow: none;
 }
 
-.selectField{
+.selectField {
   margin-top: 10px;
   margin-bottom: 10px;
   color: #9b9b9b;
   padding: 15px 0 0;
   width: 100%;
-
 }
 
 .selectField .select {
   position: relative;
   min-width: 200px;
 }
-.selectField  select {
+.selectField select {
   -webkit-appearance: none;
   padding: 7px 40px 7px 12px;
   width: 100%;
@@ -90,60 +88,58 @@
   font-size: 16px;
   transition: all 150ms ease;
 }
-.selectField  option {
+.selectField option {
   color: #223254;
 }
-.selectField   option[value=""][disabled] {
+.selectField option[value=""][disabled] {
   display: none;
 }
-.selectField  select:focus {
+.selectField select:focus {
   outline: none;
   border-color: #07f;
-  box-shadow: 0 0 0 2px rgba(0, 119, 255, .2);
+  box-shadow: 0 0 0 2px rgba(0, 119, 255, 0.2);
 }
-.selectField  select:hover + svg {
+.selectField select:hover + svg {
   stroke: #07f;
 }
 
-
-.tags{
+.tags {
   display: flex;
   flex-wrap: wrap;
 }
-  
-.tags div{
+
+.tags div {
   margin: 3px;
   margin-top: 5px;
   background-color: white;
   border-radius: 10px;
   border: 1px solid black;
-  
+
   padding: 0px 25px;
   cursor: pointer;
 }
-.tags div.active{
+.tags div.active {
   background-color: dodgerblue;
 }
-.tags div.active p{
+.tags div.active p {
   color: white;
 }
-.btnMbl{
+.btnMbl {
   display: none;
 }
 
 @media only screen and (max-width: 900px) {
-  .root{
+  .root {
     display: none;
     transition: all 1s;
   }
   .root.show {
     display: block;
   }
-  .btnMbl{
+  .btnMbl {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
   }
 }
-

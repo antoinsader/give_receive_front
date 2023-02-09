@@ -66,7 +66,6 @@ export default function SearchPanel({ original, cities, setShowData }) {
 
   //This hook is triggered at first to check the url query parameters
   useEffect(() => {
-
     //filtering based on the tag id passed in the URI
     if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
       const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;
@@ -76,7 +75,7 @@ export default function SearchPanel({ original, cities, setShowData }) {
   }, [query]);
 
   return (
-    <div  >
+    <div>
       <div>
         <p>البحث عن المدينة </p>
         <div className={styles.citiesDiv}>
@@ -123,7 +122,6 @@ export default function SearchPanel({ original, cities, setShowData }) {
           <label className={styles.form__label}>كلمة </label>
         </div>
       </div>
-      
     </div>
   );
 }

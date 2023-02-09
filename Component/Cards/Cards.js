@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/router";
+import { FaArrowDown } from "react-icons/fa";
 
 import styles from "./Cards.module.css";
 import SearchPanel from "../SeacrchPanel/SearchPanel";
 import { tags } from "../../apiConfig";
-import { FaArrowDown } from "react-icons/fa";
 
+//This is not the main component, the CardItem is just a component to represent an item with the card
 const CardItem = ({ ele, deleteItem, idx }) => {
   return (
     <div key={idx} className={styles.card}>
@@ -33,6 +34,8 @@ const CardItem = ({ ele, deleteItem, idx }) => {
       <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
         اتصال{" "}
       </a>
+      {/* 
+      //The deletable attribute is only true if the id of the item exists in the local storage */}
       {ele.deletable ? (
         <button
           style={{ background: "red", marginTop: 10 }}
@@ -88,7 +91,10 @@ export default function Cards({
     <div className={styles.mainDiv}>
       <div style={{ position: "relative" }}>
         <h1 className={styles.title}> {title}: </h1>
-        <div className="scroll-down-arrow-container" style={{bottom: "-45px !important", left: "-10% !important"}}>
+        <div
+          className="scroll-down-arrow-container"
+          style={{ bottom: "-45px !important", left: "-10% !important" }}
+        >
           <FaArrowDown className="scroll-down-arrow" />
         </div>
       </div>

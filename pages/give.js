@@ -7,13 +7,12 @@ import { NextSeo } from "next-seo";
 import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
-import SearchPanel from "../Component/SeacrchPanel/SearchPanel";
 
-export default function Give({ data }) {
+export default function Give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
-  
+
   useEffect(() => {
     const func = async () => {
       let { data } = await axios.get(API_URL + "give/");
@@ -64,9 +63,8 @@ export default function Give({ data }) {
           <AddPanel />
         </div>
 
-
         <div className="cardsGlobalWrapper">
-          {showData ? (   
+          {showData ? (
             <Cards
               original={original}
               title="التبرعات المتاحة"
@@ -74,7 +72,6 @@ export default function Give({ data }) {
               showData={showData}
               setShowData={setShowData}
               center
-
             />
           ) : (
             <p> الرجاء الانتظار !</p>
