@@ -140,15 +140,15 @@ p {
   color: white;
   padding: 12px 0px;
 }
+.scroll-down-arrow-container{
+  display: none;
+}
+
 @media only screen and (max-width: 900px) {
   body {
     padding-bottom: 50px;
   }
-  .main_wave,
-  .second_wave,
-  .homeMainDiv .myBg {
-    display: none;
-  }
+  
   .cardsGlobalWrapper {
     margin-top: 40px;
     height: auto;
@@ -173,6 +173,25 @@ p {
   .homeRoot {
     height: auto !important;
   }
+  .homeWhiteBg{
+    position: relative;
+  }
+  .scroll-down-arrow-container {
+    position: absolute;
+    bottom: 20px;
+    left: 11%;
+    transform: translateX(-50%);
+    width: 50px !important;
+    height: 50px;
+    display: block;
+  }
+  
+  .scroll-down-arrow {
+    color: dodgerblue;
+    font-size: 50px;
+    animation: scroll-down-arrow 1s infinite;
+  }
+  
 }
 
 @keyframes changeColor {
@@ -187,5 +206,15 @@ p {
   }
   100% {
     opacity: 100%;
+  }
+}
+
+
+@keyframes scroll-down-arrow {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(10px);
   }
 }
