@@ -12,6 +12,7 @@ export default function Give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
+  const [hideFFButtons, setHideFFButtons] = useState(false);
 
   useEffect(() => {
     const func = async () => {
@@ -47,6 +48,32 @@ export default function Give() {
     }
   };
 
+  const addFeedback = async (id) => {
+    const prevData = localStorage.getItem("give")
+      ? JSON.parse(localStorage.getItem("give"))
+      : [];
+    if (prevData.find((ee) => ee == id)) {
+      const { data } = await axios.post(API_URL + "give/feedback", { _id: id });
+      if (data) {
+        setHideFFButtons(true)
+        window.location.reload();
+      }
+    }
+  };
+
+  const addFlag = async (id) => {
+    const prevData = localStorage.getItem("give")
+      ? JSON.parse(localStorage.getItem("give"))
+      : [];
+    if (prevData.find((ee) => ee == id)) {
+      const { data } = await axios.post(API_URL + "give/flag", { _id: id });
+      if (data) {
+        setHideFFButtons(true)
+        window.location.reload();
+      }
+    }
+  };
+
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
@@ -69,6 +96,9 @@ export default function Give() {
               original={original}
               title="التبرعات المتاحة"
               deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              addFlag={addFlag}
+              hideFFButtons={hideFFButtons}
               showData={showData}
               setShowData={setShowData}
               center
