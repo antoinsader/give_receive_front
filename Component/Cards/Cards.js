@@ -31,7 +31,7 @@ const CardItem = ({ ele, deleteItem, idx }) => {
   return (
     <div key={idx} className={styles.card}>
       <div className={styles.header}>
-        {ele.title ? <h3>{ele.title} </h3> : ''}
+        {ele.title ? <h3 style={{color:'#1E90FF'}}>{ele.title} </h3> : ''}
         {ele.tags ? (
           <div className={styles.tags}>
             {ele.tags.map((ee, idx) => (
@@ -45,9 +45,9 @@ const CardItem = ({ ele, deleteItem, idx }) => {
         )}
       </div>
 
-      {ele.city ? <h5> {ele.city}</h5> : ''}
+      {ele.city ? <h5 style={{color: "#FF8C00"}}> {ele.city}</h5> : ''}
 
-      {ele.details ? <p> {ele.details}</p> : ''}
+      {ele.details ? <p > {ele.details}</p> : ''}
 
       {ele.phoneNumber ? <p>{ele.phoneNumber}</p> : ''}
 
