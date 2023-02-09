@@ -97,6 +97,7 @@ export default function Cards({
         >
           <FaArrowDown className="scroll-down-arrow" />
         </div>
+        
       </div>
 
       <SearchPanel

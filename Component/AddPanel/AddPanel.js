@@ -11,6 +11,7 @@ export default function Cards({ receive }) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [city, setCity] = useState("حلب");
   const [tagsSelected, setTagsSelected] = useState([]);
+  const [tagIdx, setTagIdx] = useState(0);
 
   const [loading, setLoading] = useState(false);
 
@@ -60,6 +61,7 @@ export default function Cards({ receive }) {
 
   //When a user click on a tag in the "insert" form
   const addTagsSel = (ele) => {
+    console.log("ele: " , ele);
     const newAr = tagsSelected;
     if (tagsSelected.find((e) => e == ele)) {
       const idx = tagsSelected.indexOf(ele);
@@ -68,7 +70,9 @@ export default function Cards({ receive }) {
       newAr.push(ele);
     }
 
+
     setTagsSelected(newAr);
+    setTagIdx(newAr.length)
   };
 
   return (
@@ -146,12 +150,13 @@ export default function Cards({ receive }) {
           {tags.map((ele, idx) => (
             <div
               key={idx}
-              onClick={() => addTagsSel(ele.tag)}
+              onClick={() => { addTagsSel(ele.tag)}}
               className={
                 tagsSelected.find((e) => e == ele.tag) ? styles.active : {}
               }
             >
-              <p>{ele.tag}</p>
+              <p
+              >{ele.tag}</p>
             </div>
           ))}
         </div>
