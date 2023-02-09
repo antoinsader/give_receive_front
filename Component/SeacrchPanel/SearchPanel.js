@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 
-import { API_URL,  } from "../../apiConfig";
+import { API_URL, tags } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
 import axios from "axios";
 
-export default function SearchPanel({ original, cities, setShowData,tags }) {
+export default function SearchPanel({ original, cities, setShowData }) {
   //This is an array of cities selected by the filter
   const [citiesSelected, setCitiesSelected] = useState([]);
   //This is the array of tags that are selected by the filter
@@ -128,12 +128,12 @@ export default function SearchPanel({ original, cities, setShowData,tags }) {
 }
 
 
-export async function getStaticProps() {
-  const {data} = await axios.get(API_URL + "Tags/getAll")
+// export async function getStaticProps() {
+//   const {data} = await axios.get(API_URL + "Tags/getAll")
 
-  return {
-    props: {
-      tags:data,
-    },
-  }
-}
+//   return {
+//     props: {
+//       tags:data,
+//     },
+//   }
+// }
