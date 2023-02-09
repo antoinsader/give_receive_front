@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+
 :root {
   --color-blueDark: #0A1929;
   --color-blue: dodgerblue;
@@ -14,6 +17,7 @@ body {
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   background-color: var(--color-grayBg);
   color: var(--color-blueDark);
+  font-family: 'Cairo', sans-serif !important;
 }
 span {
   color: var(--color-textGray);
