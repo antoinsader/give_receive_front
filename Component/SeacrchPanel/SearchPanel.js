@@ -1,13 +1,24 @@
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/router";
+
 import { tags } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
+
 export default function SearchPanel({ original, cities, setShowData }) {
+  //This is an array of cities selected by the filter
   const [citiesSelected, setCitiesSelected] = useState([]);
+  //This is the array of tags that are selected by the filter
   const [tagsSelected, setTagsSelected] = useState([]);
+  //The next two counters are just for triggering use effects when the citiesSelected or tagsSelected change
   const [arLen, setArLen] = useState(0);
   const [artgLen, setArtgLen] = useState(0);
+  //qry is just a string that user types in the third filter
   const [qry, setQry] = useState("");
+  //This hook to find query parameters passed in the URL
+  const router = useRouter();
+  const { query } = router;
 
+  //This function is when user select a city
   const addCitToSrch = (ele) => {
     const newAr = citiesSelected;
     if (citiesSelected.find((e) => e == ele)) {
@@ -21,6 +32,7 @@ export default function SearchPanel({ original, cities, setShowData }) {
     setCitiesSelected(newAr);
   };
 
+  //Function to add selected tag to selectedTag array
   const addTagToSrch = (ele) => {
     const newAr = tagsSelected;
     if (tagsSelected.find((e) => e == ele)) {
@@ -33,17 +45,8 @@ export default function SearchPanel({ original, cities, setShowData }) {
     setArtgLen(newAr.length);
     setTagsSelected(newAr);
   };
-  function applyFilters(data, filters) {
-    return data.filter(function (item) {
-      return Object.entries(filters).every(function ([key, value]) {
-        if (!item.hasOwnProperty(key)) {
-          return false;
-        }
-        return item[key] === value;
-      });
-    });
-  }
 
+  //This effect triggered when user changes one of the filters so the data can be filtered.
   useEffect(() => {
     const newAr = [];
     original.forEach((item) => {
@@ -53,13 +56,24 @@ export default function SearchPanel({ original, cities, setShowData }) {
         (tagsSelected.length == 0 ||
           tagsSelected.find((ts) => item.tags.find((tt) => tt == ts))) &&
         (qry == "" ||
-          ((item.description && item.description.startsWith(qry)) || item.title.startsWith(qry)))
+          (item.description && item.description.startsWith(qry)) ||
+          item.title.startsWith(qry))
       )
         newAr.push(item);
     });
     setShowData(newAr);
-  }, [arLen, artgLen, qry]);
+  }, [arLen, artgLen, qry, original]);
 
+  //This hook is triggered at first to check the url query parameters
+  useEffect(() => {
+
+    //filtering based on the tag id passed in the URI
+    if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
+      const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;
+      setTagsSelected([tagFromId]);
+      setArtgLen(1);
+    }
+  }, [query]);
 
   return (
     <div>
@@ -84,13 +98,13 @@ export default function SearchPanel({ original, cities, setShowData }) {
         <div className={styles.tagsDiv}>
           {tags.map((ele, idx) => (
             <div
-              onClick={() => addTagToSrch(ele)}
+              onClick={() => addTagToSrch(ele.tag)}
               className={
-                tagsSelected.find((e) => e == ele) ? styles.active : ""
+                tagsSelected.find((e) => e == ele.tag) ? styles.active : ""
               }
               key={idx}
             >
-              <p> {ele}</p>
+              <p> {ele.tag}</p>
             </div>
           ))}
         </div>

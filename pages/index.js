@@ -2,6 +2,7 @@ import Head from "next/head";
 import axios from "axios";
 import Header from "../Component/Header/Header";
 
+
 import { NextSeo } from "next-seo";
 import Suggestions from "../Component/Suggestions/Suggestions";
 
@@ -15,7 +16,7 @@ export default function Home() {
             <Header />
           </div>
         </div>
-        {/* <Suggestions /> */}
+        <Suggestions />
       </div>
     </>
   );

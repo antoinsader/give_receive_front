@@ -128,10 +128,10 @@ export default function Cards({ receive }) {
         {tags.map((ele, idx) => (
           <div
             key={idx}
-            onClick={() => addTagsSel(ele)}
-            className={tagsSelected.find((e) => e == ele) ? styles.active : {}}
+            onClick={() => addTagsSel(ele.tag)}
+            className={tagsSelected.find((e) => e == ele.tag) ? styles.active : {}}
           >
-            <p>{ele}</p>
+            <p>{ele.tag}</p>
           </div>
         ))}
       </div>
