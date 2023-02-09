@@ -18,6 +18,7 @@ export const tags = [
   "فحص زلازل",
   "متطوعين"
 ];
+
 export const cities = [
   "حلب",
   "حمص",

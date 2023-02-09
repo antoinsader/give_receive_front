@@ -63,7 +63,7 @@ export default function Give({ data }) {
 
 
         <div className="cardsGlobalWrapper">
-          {showData ? (
+          {showData ? (   
             <Cards
               original={original}
               title="التبرعات المتاحة"

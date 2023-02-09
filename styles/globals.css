@@ -157,7 +157,7 @@ justify-content: center;
   }
   .homeMainDiv > div{
     width: 100%;
-    height: 90vh !important;
+    /* height: 90vh !important; */
   }
   .homeRoot{
     height: auto !important; 
