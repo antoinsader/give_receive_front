@@ -7,7 +7,7 @@ import SearchPanel from "../SeacrchPanel/SearchPanel";
 import { tags } from "../../apiConfig";
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
-const CardItem = ({ ele, deleteItem, idx }) => {
+const CardItem = ({ ele, deleteItem, addFeedback, addFlag, idx }) => {
   return (
     <div key={idx} className={styles.card}>
       <div className={styles.header}>
@@ -30,19 +30,39 @@ const CardItem = ({ ele, deleteItem, idx }) => {
       {ele.details ? <p> {ele.details}</p> : ""}
 
       {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
-
+      {ele.deletable ? (
+        <button
+          className={styles.feedbackbtn}
+          onClick={() => addFeedback(ele._id)}
+        >
+          👍
+          {ele.feedbacked}
+        </button>
+      ) : (
+        ""
+      )}
       <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
         اتصال{" "}
       </a>
-      {/* 
-      //The deletable attribute is only true if the id of the item exists in the local storage */}
+    {/* 
+      //The deletable attribute are only true if the id of the item exists in the local storage */}
       {ele.deletable ? (
         <button
-          style={{ background: "red", marginTop: 10 }}
-          className={styles.call}
+          className={styles.deletebtn}
           onClick={() => deleteItem(ele._id)}
         >
           ازالة
+        </button>
+      ) : (
+        ""
+      )}
+      {ele.deletable ? (
+        <button
+          className={styles.flagbtn}
+          onClick={() => addFlag(ele._id)}
+        >
+          👎
+          {ele.flagged}
         </button>
       ) : (
         ""
@@ -55,8 +75,11 @@ export default function Cards({
   showData,
   title,
   deleteItem,
+  addFeedback,
+  addFlag,
   original,
   setShowData,
+  hideFFButton,
 }) {
   //Get the query parameters from url
   const router = useRouter();
@@ -108,7 +131,7 @@ export default function Cards({
 
       <div className={styles.cardsWrapper + " "} ref={myRef}>
         {showData.map((ele, idx) => (
-          <CardItem idx={idx} ele={ele} deleteItem={deleteItem} />
+          <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} />
         ))}
       </div>
     </div>

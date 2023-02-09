@@ -12,7 +12,8 @@ export default function Cards({ receive }) {
   const [city, setCity] = useState("حلب");
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tagIdx, setTagIdx] = useState(0);
-
+  const [flagged, setFlagged] = useState(0);
+  const [feedbacked, setFeedbacked] = useState(0);
   const [loading, setLoading] = useState(false);
 
   //This state to control the collapse of the add form
@@ -24,6 +25,8 @@ export default function Cards({ receive }) {
       title,
       details,
       phoneNumber,
+      flagged,
+      feedbacked,
       city,
       tags: tagsSelected,
     };

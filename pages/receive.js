@@ -54,6 +54,32 @@ export default function Receive() {
       }
     }
   };
+
+  const addFeedback = async (id) => {
+    const prevData = localStorage.getItem("receive")
+      ? JSON.parse(localStorage.getItem("receive"))
+      : [];
+    if (prevData.find((ee) => ee == id)) {
+      const { data } = await axios.post(API_URL + "receive/feedback", { _id: id });
+      if (data) {
+        window.location.reload();
+      }
+    }
+  };
+
+  const addFlag = async (id) => {
+    const prevData = localStorage.getItem("receive")
+      ? JSON.parse(localStorage.getItem("receive"))
+      : [];
+    if (prevData.find((ee) => ee == id)) {
+      const { data } = await axios.post(API_URL + "receive/flag", { _id: id });
+      if (data) {
+        window.location.reload();
+      }
+    }
+  };
+
+
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
@@ -76,6 +102,8 @@ export default function Receive() {
             <Cards
               original={original}
               deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              addFlag={addFlag}
               title="طلبات من محتاجين للمساعدة"
               showData={showData}
               setShowData={setShowData}
