@@ -1,8 +1,8 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 
-const ONLINE =false;
+const ONLINE =true;
 
-const ONLINE_API_URL  = ""
+const ONLINE_API_URL  = "https://givereceive-api-testing.onrender.com"
 const Offline_api = "http://localhost:5931/";
 
 const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
