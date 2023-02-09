@@ -13,6 +13,7 @@ export default function Give({ data }) {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
+  
   useEffect(() => {
     const func = async () => {
       let { data } = await axios.get(API_URL + "give/");
@@ -73,6 +74,7 @@ export default function Give({ data }) {
               showData={showData}
               setShowData={setShowData}
               center
+
             />
           ) : (
             <p> الرجاء الانتظار !</p>

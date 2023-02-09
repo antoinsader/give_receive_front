@@ -4,6 +4,7 @@ import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
 import { useState } from "react";
+import {tags} from '../../apiConfig'
 
 const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
@@ -45,6 +46,17 @@ const NavMobile = () => {
             <Link href={"/give"} onClick={() => setMobileListOpen(false)}>
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
+            <ul className={styles.subMenu}>
+              {tags.filter(t => t.showInSub ).map((t,idx)=> (
+
+                <Link key={idx} href={`/give?tag=${t.id}`} onClick={() => setMobileListOpen(false)}>
+                  <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
+                </Link>
+
+              ))}
+
+            </ul>
+
           </li>
           <li>
             <Link href={"/receive"}>

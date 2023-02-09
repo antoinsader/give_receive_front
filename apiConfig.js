@@ -1,5 +1,5 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
-export const ONLINE = true;
+export const ONLINE = false;
 const ONLINE_API_URL = "https://givereceivesyria.onrender.com/";
 const Offline_api = "http://localhost:5931/";
 
@@ -8,20 +8,19 @@ export const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
 //The ids and the tags are connected and if you need to change the structure please leave the id related to the tag 
 //because in suggestions we have related for example حرامات to id 1
 export const tags = [
-  {id: 1, tag: "حرامات"},
-  {id: 2, tag: "البسة"},
+  {id: 1, tag: "حرامات", showInSub: true},
+  {id: 2, tag: "البسة" , showInSub: true},
   {id: 3, tag: "حليب"},
   {id: 4, tag: "حفوض"},
   {id: 5, tag: "ماء"},
-  {id: 6, tag: "سكن"},
+  {id: 6, tag: "سكن", showInSub: true},
   {id: 7, tag: "مال"},
   {id: 8, tag: "نقل"},
   {id: 9, tag: "غذاء"},
   {id: 10, tag: "ادوية"},
-  {id: 11, tag: "فحص زلازل"},
-  {id: 12, tag: "متطوعين"},
+  {id: 11, tag: "فحص زلازل", },
+  {id: 12, tag: "متطوعين" },
 ];
-
 
 
 //type 1 is for people who wants to give, type 2 is for people who wants to get: 

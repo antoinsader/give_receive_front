@@ -76,7 +76,7 @@ export default function SearchPanel({ original, cities, setShowData }) {
   }, [query]);
 
   return (
-    <div>
+    <div  >
       <div>
         <p>البحث عن المدينة </p>
         <div className={styles.citiesDiv}>
@@ -123,6 +123,7 @@ export default function SearchPanel({ original, cities, setShowData }) {
           <label className={styles.form__label}>كلمة </label>
         </div>
       </div>
+      
     </div>
   );
 }

@@ -71,7 +71,7 @@ export default function Cards({ receive }) {
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {receive ? <h1>تسجيل طلب مساعدة </h1> : <h1> تسجيل طلب تبرع </h1>}
+            {receive ? <h1>تسجيل  مساعدة </h1> : <h1> تسجيل  تبرع </h1>}
           </button>
         </div>
       )}
