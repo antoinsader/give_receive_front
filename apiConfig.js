@@ -1,7 +1,6 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 export const ONLINE = true;
 
-
 const ONLINE_API_URL = "https://givereceivesyria.onrender.com/";
 const Offline_api = "http://localhost:5931/";
 
