@@ -2,9 +2,10 @@
 export const ONLINE = true;
 
 const ONLINE_API_URL = "https://givereceivesyria.onrender.com/";
+const TESTING_API_URL = "https://syrgiveapi-test.onrender.com/"
 const Offline_api = "http://localhost:5931/";
 
-export const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
+export const API_URL = TESTING_API_URL
 
 //The ids and the tags are connected and if you need to change the structure please leave the id related to the tag 
 //because in suggestions we have related for example حرامات to id 1
