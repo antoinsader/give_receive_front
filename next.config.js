@@ -2,7 +2,7 @@
 
 const ONLINE =true;
 
-const ONLINE_API_URL  = "https://givereceive-api-testing.onrender.com"
+const ONLINE_API_URL = "https://givereceivesyria.onrender.com/";
 const Offline_api = "http://localhost:5931/";
 
 const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
