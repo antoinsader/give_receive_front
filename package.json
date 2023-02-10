@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "NODE_ENV=local next dev",
+    "build-testing": "NODE_ENV=testing yarn build; yarn next export",
     "build": "next build",
     "buid:testing": "NODE_ENV=testing yarn build; yarn next export",
     "start": "next start",
