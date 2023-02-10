@@ -3,7 +3,7 @@ import axios from "axios";
 
 import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
-
+console.log("API URL IN ADD PANel is ", API_URL);
 export default function Cards({ receive, }) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
