@@ -16,6 +16,9 @@ const NavDesktop = () => (
         <Link href={"/"}> الرئيسية </Link>
       </li>
       <li>
+        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+      </li>
+      <li>
         <Link href={"/give"}> تبرع </Link>
       </li>
       <li>
@@ -42,6 +45,11 @@ const NavMobile = () => {
           <li>
             <Link href={"/"} onClick={() => setMobileListOpen(false)}>
               <a onClick={() => setMobileListOpen(false)}>رئيسية</a>
+            </Link>
+          </li>
+          <li>
+            <Link href={"https://syr-shelters.onrender.com/"} onClick={() => setMobileListOpen(false)}> 
+              <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
             </Link>
           </li>
           <li>

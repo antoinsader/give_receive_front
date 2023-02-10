@@ -92,7 +92,8 @@ p {
 }
 
 .homeMainDiv {
-  width: "100%";
+  width: 100%;
+  z-index: 0;
   display: flex;
   margin: 0 auto;
   flex-wrap: nowrap;

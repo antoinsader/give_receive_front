@@ -4,7 +4,7 @@ import axios from "axios";
 import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
 
-export default function Cards({ receive }) {
+export default function Cards({ receive, }) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -150,7 +150,7 @@ export default function Cards({ receive }) {
 
         <div className={styles.tags}>
           <p>ماذا تخص المادة ؟</p>
-          {tags.map((ele, idx) => (
+          {tags && tags.map((ele, idx) => (
             <div
               key={idx}
               onClick={() => { addTagsSel(ele.tag)}}
@@ -184,3 +184,14 @@ export default function Cards({ receive }) {
     </div>
   );
 }
+
+
+// export async function getStaticProps() {
+//   const {data} = await axios.get(API_URL + "Tags/getAll")
+//   console.log("tags: " , data);
+//   return {
+//     props: {
+//       tags:data,
+//     },
+//   }
+// }

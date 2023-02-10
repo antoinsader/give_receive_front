@@ -1,17 +1,17 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useRouter } from "next/router";
-import { FaArrowDown } from "react-icons/fa";
+import React, { useEffect, useState, useRef } from 'react';
+import { useRouter } from 'next/router';
+import { FaArrowDown } from 'react-icons/fa';
 
-import styles from "./Cards.module.css";
-import SearchPanel from "../SeacrchPanel/SearchPanel";
-import { tags } from "../../apiConfig";
+import styles from './Cards.module.css';
+import SearchPanel from '../SeacrchPanel/SearchPanel';
+import { tags } from '../../apiConfig';
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
 const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) => {
   return (
     <div key={idx} className={styles.card}>
       <div className={styles.header}>
-        {ele.title ? <h3>{ele.title} </h3> : ""}
+        {ele.title ? <h3 style={{color:'#1E90FF'}}>{ele.title} </h3> : ''}
         {ele.tags ? (
           <div className={styles.tags}>
             {ele.tags.map((ee, idx) => (
@@ -21,13 +21,13 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
             ))}
           </div>
         ) : (
-          ""
+          ''
         )}
       </div>
 
-      {ele.city ? <h5> {ele.city}</h5> : ""}
+      {ele.city ? <h5 style={{color: "#FF8C00"}}> {ele.city}</h5> : ''}
 
-      {ele.details ? <p> {ele.details}</p> : ""}
+      {ele.details ? <p > {ele.details}</p> : ''}
 
       {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
         <div className="divfeedback">
@@ -63,7 +63,7 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
           ازالة
         </button>
       ) : (
-        ""
+        ''
       )}
       </div>
   );
@@ -88,10 +88,10 @@ export default function Cards({
   const myRef = useRef(null);
   //If there is a tag inside the query parameters, scroll down to results
   useEffect(() => {
-    if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
+    if (query['tag'] && tags.find((ele) => ele.id == query['tag'])) {
       window.scrollTo({
         top: myRef.current.offsetTop,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     }
   }, [query]);
@@ -111,15 +111,14 @@ export default function Cards({
 
   return (
     <div className={styles.mainDiv}>
-      <div style={{ position: "relative" }}>
+      <div style={{ position: 'relative' }}>
         <h1 className={styles.title}> {title}: </h1>
         <div
           className="scroll-down-arrow-container"
-          style={{ bottom: "-45px !important", left: "-10% !important" }}
+          style={{ bottom: '-45px !important', left: '-10% !important' }}
         >
           <FaArrowDown className="scroll-down-arrow" />
         </div>
-        
       </div>
 
       <SearchPanel
@@ -128,7 +127,7 @@ export default function Cards({
         setShowData={setShowData}
       />
 
-      <div className={styles.cardsWrapper + " "} ref={myRef}>
+      <div className={styles.cardsWrapper + ' '} ref={myRef}>
         {showData.map((ele, idx) => (
           <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} markCalled={markCalled} />
         ))}
