@@ -48,6 +48,11 @@ const NavMobile = () => {
             </Link>
           </li>
           <li>
+            <Link href={"https://syr-shelters.onrender.com/"} onClick={() => setMobileListOpen(false)}> 
+              <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
+            </Link>
+          </li>
+          <li>
             <Link href={"/give"} onClick={() => setMobileListOpen(false)}>
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
