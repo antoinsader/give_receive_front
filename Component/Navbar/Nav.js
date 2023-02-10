@@ -16,6 +16,9 @@ const NavDesktop = () => (
         <Link href={"/"}> الرئيسية </Link>
       </li>
       <li>
+        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+      </li>
+      <li>
         <Link href={"/give"}> تبرع </Link>
       </li>
       <li>
