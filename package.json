@@ -2,8 +2,10 @@
   "name": "next-app",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_ENV=local next dev",
+    "build-testing": "NODE_ENV=testing yarn build; yarn next export",
     "build": "next build",
+    "buid:testing": "NODE_ENV=testing yarn build; yarn next export",
     "start": "next start",
     "lint": "next lint"
   },
