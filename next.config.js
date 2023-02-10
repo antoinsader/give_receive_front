@@ -1,8 +1,8 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 
-const env = process.env.NODE_ENV || 'local'
+const env = process.env.NODE_ENV;
 
-console.log("process env variable is ", env);
+console.log("process env in next.config variable is ", env);
 
 let API_URL = "http://localhost:5931/";
 
@@ -12,11 +12,13 @@ if (env === 'production') {
   API_URL = "https://syrgiveapi-test.onrender.com/"
 }
 
-
 // const API_URL = ONLINE ? ONLINE_API_URL : Offline_api;
 
 module.exports = {
   reactStrictMode: true,
+  env: {
+    abc: env
+  },
   async rewrites() {
     return [
       {

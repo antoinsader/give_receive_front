@@ -1,12 +1,16 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
-const env = process.env.NODE_ENV || 'local'
-let API_URL = "http://localhost:5931/";
+export const ONLINE = true;
+
+const env = process.env.abc;
+let API_URLs = "http://localhost:5931/";
 
 if (env === 'production') {
-  API_URL = "https://givereceivesyria.onrender.com/"
+  API_URLs = "https://givereceivesyria.onrender.com/"
 } else if (env === 'testing') {
-  API_URL = "https://syrgiveapi-test.onrender.com/"
+  API_URLs = "https://syrgiveapi-test.onrender.com/"
 }
+
+export const API_URL = API_URLs;
 
 //The ids and the tags are connected and if you need to change the structure please leave the id related to the tag 
 //because in suggestions we have related for example حرامات to id 1
