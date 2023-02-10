@@ -7,7 +7,7 @@ import SearchPanel from "../SeacrchPanel/SearchPanel";
 import { tags } from "../../apiConfig";
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
-const CardItem = ({ ele, deleteItem, addFeedback, addFlag, idx }) => {
+const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) => {
   return (
     <div key={idx} className={styles.card}>
       <div className={styles.header}>
@@ -30,20 +30,29 @@ const CardItem = ({ ele, deleteItem, addFeedback, addFlag, idx }) => {
       {ele.details ? <p> {ele.details}</p> : ""}
 
       {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
-      {ele.deletable ? (
-        <button
-          className={styles.feedbackbtn}
-          onClick={() => addFeedback(ele._id)}
-        >
-          👍
-          {ele.feedbacked}
-        </button>
-      ) : (
-        ""
-      )}
-      <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
+        <div className="divfeedback">
+        {
+          <button 
+          className={ ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter }
+            onClick={ ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+          >
+            👍
+            {ele.feedbacked}
+          </button>
+        }
+        {
+          <button
+            className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
+            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+          >
+            👎
+            {ele.flagged}
+          </button>
+        }
+        </div>
+      <button className={styles.call} onClick={() => {location.href=`tel:${ele.phoneNumber}`; markCalled(ele._id)}} >
         اتصال{" "}
-      </a>
+      </button>
     {/* 
       //The deletable attribute are only true if the id of the item exists in the local storage */}
       {ele.deletable ? (
@@ -56,18 +65,7 @@ const CardItem = ({ ele, deleteItem, addFeedback, addFlag, idx }) => {
       ) : (
         ""
       )}
-      {ele.deletable ? (
-        <button
-          className={styles.flagbtn}
-          onClick={() => addFlag(ele._id)}
-        >
-          👎
-          {ele.flagged}
-        </button>
-      ) : (
-        ""
-      )}
-    </div>
+      </div>
   );
 };
 
@@ -77,6 +75,7 @@ export default function Cards({
   deleteItem,
   addFeedback,
   addFlag,
+  markCalled,
   original,
   setShowData,
   hideFFButton,
@@ -131,7 +130,7 @@ export default function Cards({
 
       <div className={styles.cardsWrapper + " "} ref={myRef}>
         {showData.map((ele, idx) => (
-          <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} />
+          <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} markCalled={markCalled} />
         ))}
       </div>
     </div>

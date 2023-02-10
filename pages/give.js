@@ -12,7 +12,8 @@ export default function Give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
-  const [hideFFButtons, setHideFFButtons] = useState(false);
+  const [hideFFButtons, setHideFFButtons] = useState([]);
+  const [alreadyCalled, setAlreadyCalled] = useState([]);
 
   useEffect(() => {
     const func = async () => {
@@ -22,14 +23,39 @@ export default function Give() {
       const prevData = localStorage.getItem("give")
         ? JSON.parse(localStorage.getItem("give"))
         : [];
-      setPrev(prevData);
+        setPrev(prevData);
+        data.forEach((ele) => {
+          if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+          ele.isFeedbackable = false
+        });
 
-      data.forEach((ele) => {
-        if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-      });
+        const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+        ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+        : new Array();
+        setAlreadyCalled(alreadyCalledData)
+        Array.isArray(alreadyCalledData) ?
+        alreadyCalledData.forEach((hid) => {
+          data.forEach((ele) => {
+            if (ele._id == hid) ele.isFeedbackable = true
+          });
+        }) : "";
+
+      const hideFFButtonsData = localStorage.getItem("feedbackedlist")
+        ? JSON.parse(localStorage.getItem("feedbackedlist"))
+        : new Array();
+        setHideFFButtons(hideFFButtonsData);
+      Array.isArray(hideFFButtonsData) ?
+      hideFFButtonsData.forEach((hid) => {
+        data.forEach((ele) => {
+          if (ele._id == hid) ele.isFeedbackable = false
+        });
+      }) : "";
+      
+
       setOriginal(data);
 
       setShowData(data);
+      
     };
     func();
   }, []);
@@ -48,14 +74,22 @@ export default function Give() {
     }
   };
 
+  const markCalled = async (id) => {
+    alreadyCalled.push(id)
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled))
+    window.location.reload();
+  };
+  
   const addFeedback = async (id) => {
     const prevData = localStorage.getItem("give")
       ? JSON.parse(localStorage.getItem("give"))
       : [];
-    if (prevData.find((ee) => ee == id)) {
+      const ee = prevData.find((ee) => ee == id)
+      if (ee) {
       const { data } = await axios.post(API_URL + "give/feedback", { _id: id });
       if (data) {
-        setHideFFButtons(true)
+        hideFFButtons.push(id)
+        localStorage.setItem("feedbackedlist", JSON.stringify(hideFFButtons))
         window.location.reload();
       }
     }
@@ -65,10 +99,12 @@ export default function Give() {
     const prevData = localStorage.getItem("give")
       ? JSON.parse(localStorage.getItem("give"))
       : [];
-    if (prevData.find((ee) => ee == id)) {
+    const ee = prevData.find((ee) => ee == id)
+    if (ee) {
       const { data } = await axios.post(API_URL + "give/flag", { _id: id });
       if (data) {
-        setHideFFButtons(true)
+        hideFFButtons.push(id) 
+        localStorage.setItem("feedbackedlist", JSON.stringify(hideFFButtons))
         window.location.reload();
       }
     }
@@ -98,6 +134,7 @@ export default function Give() {
               deleteItem={deleteItem}
               addFeedback={addFeedback}
               addFlag={addFlag}
+              markCalled={markCalled}
               hideFFButtons={hideFFButtons}
               showData={showData}
               setShowData={setShowData}
