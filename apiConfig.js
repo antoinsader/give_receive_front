@@ -1,7 +1,7 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 export const ONLINE = true;
 
-const env = process.env.abc;
+const env = process.env.abc || 'local';
 let API_URLs = "http://localhost:5931/";
 
 if (env === 'production') {

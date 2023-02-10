@@ -1,6 +1,6 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 
-const env = process.env.NODE_ENV;
+const env = process.env.NODE_ENV || 'local';
 
 console.log("process env in next.config variable is ", env);
 
