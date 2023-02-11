@@ -7,27 +7,7 @@ import SearchPanel from '../SeacrchPanel/SearchPanel';
 import { tags } from '../../apiConfig';
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
-const CardItem = ({ ele, deleteItem, idx }) => {
-  const formatDate = (originalDate) => {
-    try {
-      let date = new Date(originalDate);
-      date.setHours(date.getHours() + 1);
-      const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
-      //to show the date in English numbers replace ar-SY with fr_FR
-      const dateString = new Date(date).toLocaleDateString('ar-SY', options);
-      const timeString = new Date(date).toLocaleTimeString('ar-SY', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      });
-      let fullDateString = `الساعة : ${timeString} اليوم : ${dateString} `;
-      return fullDateString;
-    } catch (err) {
-      console.log(err);
-      return null;
-    }
-  };
-
+const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) => {
   return (
     <div key={idx} className={styles.card}>
     <div className={styles.header}>
@@ -107,6 +87,9 @@ export default function Cards({
   showData,
   title,
   deleteItem,
+  addFeedback,
+  addFlag,
+  markCalled,
   original,
   setShowData,
 }) {
@@ -159,7 +142,7 @@ export default function Cards({
 
       <div className={styles.cardsWrapper + ' '} ref={myRef}>
         {showData.map((ele, idx) => (
-          <CardItem idx={idx} ele={ele} deleteItem={deleteItem} />
+          <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} markCalled={markCalled} />
         ))}
       </div>
     </div>

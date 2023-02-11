@@ -14,6 +14,8 @@ export default function Receive() {
 
   //This to store the items that has been inserted by the same user
   const [prev, setPrev] = useState([]);
+  const [alreadyFeedbacked, setAlreadyFeedbacked] = useState([]);
+  const [alreadyCalled, setAlreadyCalled] = useState([]);
 
   //This is triggered at first load to get data from the API
   useEffect(() => {
@@ -30,7 +32,27 @@ export default function Receive() {
       data.forEach((ele) => {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
       });
-
+      const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+      ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+      : new Array();
+      setAlreadyCalled(alreadyCalledData)
+      Array.isArray(alreadyCalledData) ?
+      alreadyCalledData.forEach((e) => {
+        data.forEach((ele) => {
+          if (ele._id == e) ele.isFeedbackable = true
+        });
+      }) : {};
+      console.log(data)
+    const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+      ? JSON.parse(localStorage.getItem("feedbackedlist"))
+      : new Array();
+      setAlreadyFeedbacked(alreadyFeedbackedData);
+    Array.isArray(alreadyFeedbackedData) ?
+    alreadyFeedbackedData.forEach((e) => {
+      data.forEach((ele) => {
+        if (ele._id == e) ele.isFeedbackable = false
+      });
+    }) : {};
       setOriginal(data);
       setShowData(data);
     };
@@ -54,11 +76,37 @@ export default function Receive() {
       }
     }
   };
+
+  
+  const markCalled = async (id) => {
+    alreadyCalled.push(id)
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled))
+    window.location.reload();
+  };
+  
+
+  const addFeedback = async (id) => {
+      const { data } = await axios.post(API_URL + "receive/feedback", { _id: id });
+      if (data) {
+        alreadyFeedbacked.push(id)
+        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
+        window.location.reload();
+      }
+  };
+
+  const addFlag = async (id) => {
+      const { data } = await axios.post(API_URL + "receive/flag", { _id: id });
+      if (data) {
+        alreadyFeedbacked.push(id) 
+        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
+        window.location.reload();
+      }
+  };
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-          من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
+                   لديك طلبات عدد : {prev.length}  <br></br> اذا تمت التلبية الرجاء الإزالة
         </p>
       ) : (
         ""
@@ -76,6 +124,9 @@ export default function Receive() {
             <Cards
               original={original}
               deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              markCalled={markCalled}
+              addFlag={addFlag}
               title="طلبات من محتاجين للمساعدة"
               showData={showData}
               setShowData={setShowData}

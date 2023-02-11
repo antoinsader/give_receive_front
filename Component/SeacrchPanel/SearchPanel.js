@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 
-import { tags } from "../../apiConfig";
+import { API_URL, tags } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
+import axios from "axios";
 
 export default function SearchPanel({ original, cities, setShowData }) {
   //This is an array of cities selected by the filter
@@ -95,7 +96,7 @@ export default function SearchPanel({ original, cities, setShowData }) {
       <div>
         <p>البحث عن طريق كلمات مفتاحية </p>
         <div className={styles.tagsDiv}>
-          {tags.map((ele, idx) => (
+          {tags && tags.map((ele, idx) => (
             <div
               onClick={() => addTagToSrch(ele.tag)}
               className={
@@ -125,3 +126,14 @@ export default function SearchPanel({ original, cities, setShowData }) {
     </div>
   );
 }
+
+
+// export async function getStaticProps() {
+//   const {data} = await axios.get(API_URL + "Tags/getAll")
+
+//   return {
+//     props: {
+//       tags:data,
+//     },
+//   }
+// }

@@ -3,8 +3,8 @@ import axios from "axios";
 
 import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
-
-export default function Cards({ receive }) {
+console.log("API URL IN ADD PANel is ", API_URL);
+export default function Cards({ receive, lost, found, give}) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -12,7 +12,8 @@ export default function Cards({ receive }) {
   const [city, setCity] = useState("حلب");
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tagIdx, setTagIdx] = useState(0);
-
+  const [flagged, setFlagged] = useState(0);
+  const [feedbacked, setFeedbacked] = useState(0);
   const [loading, setLoading] = useState(false);
 
   //This state to control the collapse of the add form
@@ -24,6 +25,8 @@ export default function Cards({ receive }) {
       title,
       details,
       phoneNumber,
+      flagged,
+      feedbacked,
       city,
       tags: tagsSelected,
     };
@@ -42,7 +45,31 @@ export default function Cards({ receive }) {
           localStorage.setItem("receive", JSON.stringify(prevData));
           window.location.reload();
         }
-      } else {
+      } else if (found) {
+        const { data } = await axios.post(API_URL + "found/", body);
+        if (data._id) {
+          //if the insertion was successfull, add the inserted item's id to the localstorage
+          const prevData = localStorage.getItem("found")
+            ? JSON.parse(localStorage.getItem("found"))
+            : [];
+          prevData.push(data._id);
+          localStorage.setItem("found", JSON.stringify(prevData));
+          window.location.reload();
+        }
+    } else if (lost) {
+      const { data } = await axios.post(API_URL + "lost/", body);
+      if (data._id) {
+        //if the insertion was successfull, add the inserted item's id to the localstorage
+        const prevData = localStorage.getItem("lost")
+          ? JSON.parse(localStorage.getItem("lost"))
+          : [];
+        prevData.push(data._id);
+        localStorage.setItem("lost", JSON.stringify(prevData));
+        window.location.reload();
+      }
+    }
+      else
+      {
         const { data } = await axios.post(API_URL + "give/", body);
         if (data._id) {
           const prevData = localStorage.getItem("give")
@@ -82,13 +109,21 @@ export default function Cards({ receive }) {
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {receive ? <h1>تسجيل مساعدة </h1> : <h1> تسجيل تبرع </h1>}
+            {give ? <h1>تبرع: </h1> :  ""}
+            {receive ? <h1>تسجيل مساعدة </h1> : ""}
+            {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
+            {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
           </button>
         </div>
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
-        <div>{receive ? <h1>طلب مساعدة: </h1> : <h1> تبرع: </h1>}</div>
+        <div>
+          {give ? <h1>تبرع: </h1> :  ""}
+          {receive ? <h1>طلب مساعدة: </h1> :  ""}
+          {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
+          {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
+        </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
             type="input"
@@ -147,7 +182,7 @@ export default function Cards({ receive }) {
 
         <div className={styles.tags}>
           <p>ماذا تخص المادة ؟</p>
-          {tags.map((ele, idx) => (
+          {tags && tags.map((ele, idx) => (
             <div
               key={idx}
               onClick={() => { addTagsSel(ele.tag)}}
@@ -181,3 +216,14 @@ export default function Cards({ receive }) {
     </div>
   );
 }
+
+
+// export async function getStaticProps() {
+//   const {data} = await axios.get(API_URL + "Tags/getAll")
+//   console.log("tags: " , data);
+//   return {
+//     props: {
+//       tags:data,
+//     },
+//   }
+// }

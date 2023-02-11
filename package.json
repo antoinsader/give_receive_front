@@ -2,13 +2,16 @@
   "name": "next-app",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_ENV=local next dev",
+    "build-testing": "NODE_ENV=testing yarn build; yarn next export",
     "build": "next build",
+    "buid:testing": "NODE_ENV=testing yarn build; yarn next export",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
     "axios": "^0.25.0",
+    "dotenv": "^16.0.3",
     "next": "12.0.10",
     "next-seo": "^5.1.0",
     "react": "17.0.2",
