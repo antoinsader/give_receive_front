@@ -12,6 +12,8 @@ export default function Give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
+  const [alreadyFeedbacked, setAlreadyFeedbacked] = useState([]);
+  const [alreadyCalled, setAlreadyCalled] = useState([]);
 
   useEffect(() => {
     const func = async () => {
@@ -21,37 +23,78 @@ export default function Give() {
       const prevData = localStorage.getItem("give")
         ? JSON.parse(localStorage.getItem("give"))
         : [];
-      setPrev(prevData);
+        setPrev(prevData);
+        data.forEach((ele) => {
+          if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+          ele.isFeedbackable = false
+        });
 
-      data.forEach((ele) => {
-        if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-      });
+        const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+        ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+        : new Array();
+        setAlreadyCalled(alreadyCalledData)
+        Array.isArray(alreadyCalledData) ?
+        alreadyCalledData.forEach((e) => {
+          data.forEach((ele) => {
+            if (ele._id == e) ele.isFeedbackable = true
+          });
+        }) : {};
+        console.log(data)
+      const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+        ? JSON.parse(localStorage.getItem("feedbackedlist"))
+        : new Array();
+        setAlreadyFeedbacked(alreadyFeedbackedData);
+      Array.isArray(alreadyFeedbackedData) ?
+      alreadyFeedbackedData.forEach((e) => {
+        data.forEach((ele) => {
+          if (ele._id == e) ele.isFeedbackable = false
+        });
+      }) : {};
       setOriginal(data);
 
       setShowData(data);
+      
     };
     func();
   }, []);
   const deleteItem = async (id) => {
-    const prevData = localStorage.getItem("give")
-      ? JSON.parse(localStorage.getItem("give"))
-      : [];
-    if (prevData.find((ee) => ee == id)) {
       const { data } = await axios.post(API_URL + "give/delete", { _id: id });
       const newStrg = prev.filter((el) => el != id);
       localStorage.setItem("give", JSON.stringify(newStrg));
-
       if (data) {
         window.location.reload();
       }
-    }
+    };
+
+  const markCalled = async (id) => {
+    alreadyCalled.push(id)
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled))
+    window.location.reload();
+  };
+  
+  const addFeedback = async (id) => {
+      const { data } = await axios.post(API_URL + "give/feedback", { _id: id });
+      if (data) {
+        alreadyFeedbacked.push(id)
+        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
+        window.location.reload();
+      }
+  };
+
+  const addFlag = async (id) => {
+      const { data } = await axios.post(API_URL + "give/flag", { _id: id });
+      if (data) {
+        alreadyFeedbacked.push(id) 
+        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
+        window.location.reload();
+      }
   };
 
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-          من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
+                   لديك عروض عدد : {prev.length}  <br></br> اذا نفذت الكمية الرجاء الإزالة
         </p>
       ) : (
         ""
@@ -69,6 +112,10 @@ export default function Give() {
               original={original}
               title="التبرعات المتاحة"
               deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              addFlag={addFlag}
+              markCalled={markCalled}
+              alreadyFeedbacked={alreadyFeedbacked}
               showData={showData}
               setShowData={setShowData}
               center

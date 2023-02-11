@@ -1,82 +1,37 @@
-# Thanks for previewing this!
+# Don't test on Prod Data
+# لا تجربو عالبيانات الموجودة
 
-Hi, 
+This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Getting Started
 
-To clone the project please use:
+First, run the development server:
 
-    git clone https://gitlab.com/antoin.sader/givereceive_front.git
+```bash
+npm run dev
+# or
+yarn dev
+```
 
-Right now, the branch master is connected to the api. The API offline and online are connected to the prod data. So please do not test on this data unless you are sure you are connecting the test API which is connected to the test database.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-# Configurations:
-api.config.js, next.config.js
-!!! both those files in the root folder contains configurations for connecting to the api:
-		
+You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
 
-    export  const ONLINE = true;
+[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
 
-!!!! This is so important, in the local environment make sure this variable in both files is false 
-before pushing to the repository PLEASE MAKE SURE TO RETURN IT TRUE.
+The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
-api.config.js have some static arrays that we are planning to make them dynamic.
+## Learn More
 
-api.config.js and next.config.js have the API_URL. So please make sure to not code the api url in code. Instead, import it from here.
-# Pages
+To learn more about Next.js, take a look at the following resources:
 
-**index.js:** 
----------This is the main page of the website.
-----------------
-    <div  className="scroll-down-arrow-container">
-    	<FaArrowDown  className="scroll-down-arrow"  />
-    </div>
-   can be removed if we don't want the arrow.
- 
- -----------------
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-    <Header  />
-   Is a component that contains the title and description of the website.
-   
-   ------------------
-   
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-The background is set here:
+## Deploy on Vercel
 
-    <div  className="homeRoot"  style={{ backgroundImage: "url('bg.webp')" }}>
------
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-    <Suggestions  />
-   Is a component that shows the quick search options which can be clicked and move to one of the pages give/receive
-The suggestions are now in api.config.js
-
-
-
-**give.js, receive:** 
----------Those pages are so simillar.
----
-The comments in receive.js explaining the code.
-
------
-
-    <AddPanel  />
-This component shows the "insertion" form with the search panel inside it.
-
-----
-
-    <Cards
-    original={original}
-    deleteItem={deleteItem}
-    title="طلبات من محتاجين للمساعدة"
-    showData={showData}
-    setShowData={setShowData}
-    center
-    />
-
-The cards component is showing the data in the form of cards. 
-We are passing:
-	
-
- - Original: the original data that will not be filtered
- - showData: the data that will be filtered 
- - deleteItem: is a function that is triggered when user delete a service. 
-
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.

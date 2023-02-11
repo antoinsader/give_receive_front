@@ -7,27 +7,7 @@ import SearchPanel from '../SeacrchPanel/SearchPanel';
 import { tags } from '../../apiConfig';
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
-const CardItem = ({ ele, deleteItem, idx }) => {
-  const formatDate = (originalDate) => {
-    try {
-      let date = new Date(originalDate);
-      date.setHours(date.getHours() + 1);
-      const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
-      //to show the date in English numbers replace ar-SY with fr_FR
-      const dateString = new Date(date).toLocaleDateString('ar-SY', options);
-      const timeString = new Date(date).toLocaleTimeString('ar-SY', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      });
-      let fullDateString = `الساعة : ${timeString} اليوم : ${dateString} `;
-      return fullDateString;
-    } catch (err) {
-      console.log(err);
-      return null;
-    }
-  };
-
+const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) => {
   return (
     <div key={idx} className={styles.card}>
       <div className={styles.header}>
@@ -49,18 +29,35 @@ const CardItem = ({ ele, deleteItem, idx }) => {
 
       {ele.details ? <p > {ele.details}</p> : ''}
 
-      {ele.phoneNumber ? <p>{ele.phoneNumber}</p> : ''}
-
-      {ele.createdAt ? <p>{formatDate(ele.createdAt)}</p> : ''}
-      <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
-        اتصال{' '}
-      </a>
-      {/* 
-      //The deletable attribute is only true if the id of the item exists in the local storage */}
+      {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
+        <div className="divfeedback">
+        {
+          <button 
+          className={ ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter }
+            onClick={ ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+          >
+            👍
+            {ele.feedbacked}
+          </button>
+        }
+        {
+          <button
+            className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
+            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+          >
+            👎
+            {ele.flagged}
+          </button>
+        }
+        </div>
+      <button className={styles.call} onClick={() => {location.href=`tel:${ele.phoneNumber}`; markCalled(ele._id)}} >
+        اتصال{" "}
+      </button>
+    {/* 
+      //The deletable attribute are only true if the id of the item exists in the local storage */}
       {ele.deletable ? (
         <button
-          style={{ background: 'red', marginTop: 10 }}
-          className={styles.call}
+          className={styles.deletebtn}
           onClick={() => deleteItem(ele._id)}
         >
           ازالة
@@ -68,7 +65,7 @@ const CardItem = ({ ele, deleteItem, idx }) => {
       ) : (
         ''
       )}
-    </div>
+      </div>
   );
 };
 
@@ -76,6 +73,9 @@ export default function Cards({
   showData,
   title,
   deleteItem,
+  addFeedback,
+  addFlag,
+  markCalled,
   original,
   setShowData,
 }) {
@@ -128,7 +128,7 @@ export default function Cards({
 
       <div className={styles.cardsWrapper + ' '} ref={myRef}>
         {showData.map((ele, idx) => (
-          <CardItem idx={idx} ele={ele} deleteItem={deleteItem} />
+          <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} markCalled={markCalled} />
         ))}
       </div>
     </div>

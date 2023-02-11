@@ -13,16 +13,19 @@ const NavDesktop = () => (
     <Slogan />
     <ul>
       <li>
-        <Link href={"/"}> الرئيسية </Link>
+        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
       </li>
       <li>
-        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+        <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
       </li>
       <li>
         <Link href={"/give"}> تبرع </Link>
       </li>
       <li>
         <Link href={"/receive"}> طلب </Link>
+      </li>
+      <li>
+        <Link href={"/"}> الرئيسية </Link>
       </li>
     </ul>
   </nav>

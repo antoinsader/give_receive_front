@@ -14,7 +14,11 @@
 .cardsWrapper.center {
   justify-content: center;
 }
-
+.divfeedback{
+  Display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
 .card {
   width: 350px;
   /* height: 400px; */
@@ -78,7 +82,71 @@
     opacity: 1;
   }
 }
-
+.deletebtn {
+  width: 90%;
+  display: block;
+  align-self: center;
+  justify-self: center;
+  justify-content: center;
+  align-items: center;
+  background: red;
+  cursor: pointer;
+  color: white;
+  border-radius: 9px;
+  margin-top: 2%;
+  padding: 15px;
+}
+.feedbackbtn {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: darkolivegreen;
+  cursor: pointer;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.feedbackcounter {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: dodgerblue;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.flagbtn {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: red;
+  cursor: pointer;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.flagcounter {
+  display:flex;
+  flex:1;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: black;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
 .call {
   width: 100%;
   display: flex;
@@ -87,7 +155,9 @@
   background: dodgerblue;
   color: white;
   border-radius: 9px;
-  padding: 15px;
+  padding: 15px;  
+  cursor: pointer;
+  margin-top: 1%;
 }
 @media only screen and (max-width: 900px) {
   .mainDiv {
