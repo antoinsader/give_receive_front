@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import axios from "axios";
-import { NextSeo } from "next-seo";
 
 import { API_URL } from "../apiConfig";
+import UrgentTimer from '../Component/UrgentTimer/UrgentTimer';
+import UrgentTimerSy from '../Component/UrgentTimer/UrgentTimerSy';
+
 const initialData = [
   { id: 1, name: 'John Doe', city:'', info:'', contact: 'john@example.com' },
   { id: 2, name: 'Jane Doe', city:'', info:'', contact: 'jane@example.com' },
@@ -25,6 +27,7 @@ function AddData({ data, setData }) {
     setData([...data, { id: data.length + 1, ...newData }]);
     setNewData({ name: '', contact: '', city:'', info:''  });
   };
+
 
   return (
     <form onSubmit={handleSubmit} className="tablertl">
@@ -93,8 +96,10 @@ export default function Home() {
 
   return (
     <div className='tablertl'>
+      <UrgentTimerSy></UrgentTimerSy>
       <AddData data={data} setData={setData} />
       <DataTable data={data} />
+      <UrgentTimer></UrgentTimer>
     </div>
   );
 }
