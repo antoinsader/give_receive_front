@@ -39,7 +39,6 @@ export default function Lost() {
             if (ele._id == e) ele.isFeedbackable = true
           });
         }) : {};
-        console.log(data)
       const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
         ? JSON.parse(localStorage.getItem("feedbackedlist"))
         : new Array();
