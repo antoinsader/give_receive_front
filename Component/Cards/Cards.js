@@ -27,7 +27,7 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
       )}
     </div>
 
-    {ele.city ? <h5 style={styles.city}> {ele.city}</h5> : ''}
+    {ele.city ? <h5 className={styles.city}> {ele.city}</h5> : ''}
 
     {ele.details ? <p > {ele.details}</p> : ''}
 
