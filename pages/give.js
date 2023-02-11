@@ -8,7 +8,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function give() {
+export default function Give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
