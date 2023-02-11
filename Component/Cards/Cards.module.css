@@ -11,10 +11,18 @@
   margin: 8px auto;
   width: 100%;
 }
+.buttonsContainer{
+  display: flex;
+  justify-content: space-around;
+}
 .cardsWrapper.center {
   justify-content: center;
 }
-
+.divfeedback{
+  Display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
 .card {
   width: 350px;
   /* height: 400px; */
@@ -78,7 +86,77 @@
     opacity: 1;
   }
 }
-
+.deletebtn {
+  width: 100%;
+  display: block;
+  align-self: center;
+  justify-self: center;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 9px;
+  margin-top: 1%;
+  padding: 15px;
+}
+.feedbackbtn {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: darkolivegreen;
+  cursor: pointer;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.feedbackcounter {
+  display:flex;
+  justify-content: space-between;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: dodgerblue;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.flagbtn {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: red;
+  cursor: pointer;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.flagcounter {
+  display:flex;
+  width:50px;
+  height:50px;
+  line-height:20px;
+  border: 2px solid #f5f5f5;
+  border-radius: 50%;
+  color:white;
+  background: black;
+  box-shadow: 0 0 3px gray;
+  font-weight:bold;
+}
+.iconsContainer{
+  margin-top: 15px;
+  text-align: center;
+}
+.icons{
+  margin-left: 2px;
+}
 .call {
   width: 100%;
   display: flex;
@@ -86,8 +164,12 @@
   align-items: center;
   background: dodgerblue;
   color: white;
+  font-size: 20px;
   border-radius: 9px;
-  padding: 15px;
+  padding: 15px;  
+  cursor: pointer;
+  margin-top: 1%;
+  margin-bottom: 5px;
 }
 @media only screen and (max-width: 900px) {
   .mainDiv {
@@ -109,12 +191,14 @@
 .header {
   display: flex;
   justify-content: space-between;
-  width: 100%;
+}
+.header h3 {
+  color: #1E90FF;
 }
 
 .tags {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
 }
 
 .tags div {
@@ -125,7 +209,6 @@
 
   padding: 0px 25px;
   color: white !important;
-  min-width: 90px !important;
   width: auto !important;
   padding: 10px 15px;
 }

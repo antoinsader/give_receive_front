@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { FaArrowDown } from 'react-icons/fa';
-
+import { BiPhoneCall , BiTrash , BiLike , BiDislike} from "react-icons/bi";
 import styles from './Cards.module.css';
 import SearchPanel from '../SeacrchPanel/SearchPanel';
 import { tags } from '../../apiConfig';
@@ -30,46 +30,77 @@ const CardItem = ({ ele, deleteItem, idx }) => {
 
   return (
     <div key={idx} className={styles.card}>
-      <div className={styles.header}>
-        {ele.title ? <h3 style={{color:'#1E90FF'}}>{ele.title} </h3> : ''}
-        {ele.tags ? (
-          <div className={styles.tags}>
-            {ele.tags.map((ee, idx) => (
-              <div key={idx} className={styles.active}>
-                {ee}
-              </div>
-            ))}
-          </div>
-        ) : (
-          ''
-        )}
+    <div className={styles.header}>
+      {ele.title ? <h3>{ele.title} </h3> : ""}
       </div>
-
-      {ele.city ? <h5 style={{color: "#FF8C00"}}> {ele.city}</h5> : ''}
-
-      {ele.details ? <p > {ele.details}</p> : ''}
-
-      {ele.phoneNumber ? <p>{ele.phoneNumber}</p> : ''}
-
-      {ele.createdAt ? <p>{formatDate(ele.createdAt)}</p> : ''}
-      <a className={styles.call} href={`tel:${ele.phoneNumber}`}>
-        اتصال{' '}
-      </a>
-      {/* 
-      //The deletable attribute is only true if the id of the item exists in the local storage */}
-      {ele.deletable ? (
-        <button
-          style={{ background: 'red', marginTop: 10 }}
-          className={styles.call}
-          onClick={() => deleteItem(ele._id)}
-        >
-          ازالة
-        </button>
+      <div>
+      {ele.tags ? (
+        <div className={styles.tags}>
+          {ele.tags.map((ee, idx) => (
+            <div key={idx} className={styles.active}>
+              {ee}
+            </div>
+          ))}
+        </div>
       ) : (
         ''
       )}
     </div>
-  );
+
+    {ele.city ? <h5 style={{color: "#FF8C00"}}> {ele.city}</h5> : ''}
+
+    {ele.details ? <p > {ele.details}</p> : ''}
+
+    {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
+      <div className={styles.divfeedback}>
+      {
+        <button 
+        className={ ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter }
+          onClick={ ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+        >
+          <div className={styles.iconsContainer}>
+          <BiLike className={styles.icons}/>  
+          {ele.feedbacked}
+          
+          </div>
+        </button>
+      }
+      {
+        <button
+          className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
+          onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+        >
+           
+           <div className={styles.iconsContainer}>
+           
+           <BiDislike className={styles.icons} />
+           {ele.flagged}
+           </div>
+           
+        </button>
+      }
+      </div>
+
+      
+    <button className={styles.call} onClick={() => {location.href=`tel:${ele.phoneNumber}`; markCalled(ele._id)}} >
+      اتصال{" "}
+      <BiPhoneCall/>
+    </button>
+  {/* 
+    //The deletable attribute are only true if the id of the item exists in the local storage */}
+    {ele.deletable ? (
+      <button
+        className={styles.deletebtn}
+        onClick={() => deleteItem(ele._id)}
+      >
+        ازالة 
+        <BiTrash/>
+      </button>
+    ) : (
+      ''
+    )}
+    </div>
+);
 };
 
 export default function Cards({
