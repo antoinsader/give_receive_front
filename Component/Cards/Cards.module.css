@@ -47,6 +47,10 @@
 .card svg {
   margin-right: 8px;
 }
+
+.city{
+  color: "#FF8C00" ;
+}
 /* .card h5{
     font-size: 18px;
     font-weight: 700;

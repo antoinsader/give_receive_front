@@ -47,7 +47,7 @@ const CardItem = ({ ele, deleteItem, idx }) => {
       )}
     </div>
 
-    {ele.city ? <h5 style={{color: "#FF8C00"}}> {ele.city}</h5> : ''}
+    {ele.city ? <h5 style={styles.city}> {ele.city}</h5> : ''}
 
     {ele.details ? <p > {ele.details}</p> : ''}
 
