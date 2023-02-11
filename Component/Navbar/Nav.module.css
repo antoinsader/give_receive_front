@@ -117,3 +117,36 @@
     padding-top: 5px !important;
   }
 }
+
+.lidanger {
+  background-color: #933535;
+  border: 3px solid red;
+  animation: border-pulse 5s linear infinite, background-blink 5s linear infinite;
+  padding: auto;
+  margin-right: 100px;
+}
+
+@keyframes border-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes background-blink {
+  0% {
+    background-color: #ffcccc;
+  }
+  50% {
+    background-color: white;
+  }
+  100% {
+    background-color: #ffcccc;
+  }
+}
+

@@ -12,6 +12,12 @@ const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
     <Slogan />
     <ul>
+     <li className={styles.lidanger}>
+        <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
+      </li>
+      <li>
+        <Link href={"/reclaim"}> شكاوي </Link>
+      </li>
       <li>
         <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
       </li>

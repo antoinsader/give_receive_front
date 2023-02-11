@@ -3,8 +3,7 @@ import axios from "axios";
 
 import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
-console.log("API URL IN ADD PANel is ", API_URL);
-export default function Cards({ receive, lost, found, give}) {
+export default function Cards({ receive, lost, found, give, reclaim}) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -67,9 +66,18 @@ export default function Cards({ receive, lost, found, give}) {
         localStorage.setItem("lost", JSON.stringify(prevData));
         window.location.reload();
       }
-    }
-      else
-      {
+    } else if (reclaim) {
+      const { data } = await axios.post(API_URL + "reclaim/", body);
+      if (data._id) {
+        //if the insertion was successfull, add the inserted item's id to the localstorage
+        const prevData = localStorage.getItem("reclaim")
+          ? JSON.parse(localStorage.getItem("reclaim"))
+          : [];
+        prevData.push(data._id);
+        localStorage.setItem("reclaim", JSON.stringify(prevData));
+        window.location.reload();
+      }
+    } else {
         const { data } = await axios.post(API_URL + "give/", body);
         if (data._id) {
           const prevData = localStorage.getItem("give")
@@ -88,7 +96,6 @@ export default function Cards({ receive, lost, found, give}) {
 
   //When a user click on a tag in the "insert" form
   const addTagsSel = (ele) => {
-    console.log("ele: " , ele);
     const newAr = tagsSelected;
     if (tagsSelected.find((e) => e == ele)) {
       const idx = tagsSelected.indexOf(ele);
@@ -113,6 +120,7 @@ export default function Cards({ receive, lost, found, give}) {
             {receive ? <h1>تسجيل مساعدة </h1> : ""}
             {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
             {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
+            {reclaim ? <h1>تسجيل شكوى </h1> : ""}
           </button>
         </div>
       )}
@@ -123,6 +131,7 @@ export default function Cards({ receive, lost, found, give}) {
           {receive ? <h1>طلب مساعدة: </h1> :  ""}
           {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
           {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
+          {reclaim ? <h1>تسجيل شكوى </h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input

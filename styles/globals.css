@@ -196,6 +196,7 @@ p {
   
 }
 
+
 @keyframes changeColor {
   0% {
     opacity: 100%;
@@ -219,4 +220,12 @@ p {
   100% {
     transform: translateY(10px);
   }
+}
+
+.tablertl {
+  direction: rtl;
+  text-align: center;
+  justify-self: right;
+  align-self: right;
+  align-items: right;
 }
