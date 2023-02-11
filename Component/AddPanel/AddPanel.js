@@ -4,7 +4,7 @@ import axios from "axios";
 import styles from "./AddPanel.module.css";
 import { API_URL, tags, cities } from "../../apiConfig";
 console.log("API URL IN ADD PANel is ", API_URL);
-export default function Cards({ receive, }) {
+export default function Cards({ receive, lost, found, give}) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -45,7 +45,31 @@ export default function Cards({ receive, }) {
           localStorage.setItem("receive", JSON.stringify(prevData));
           window.location.reload();
         }
-      } else {
+      } else if (found) {
+        const { data } = await axios.post(API_URL + "found/", body);
+        if (data._id) {
+          //if the insertion was successfull, add the inserted item's id to the localstorage
+          const prevData = localStorage.getItem("found")
+            ? JSON.parse(localStorage.getItem("found"))
+            : [];
+          prevData.push(data._id);
+          localStorage.setItem("found", JSON.stringify(prevData));
+          window.location.reload();
+        }
+    } else if (lost) {
+      const { data } = await axios.post(API_URL + "lost/", body);
+      if (data._id) {
+        //if the insertion was successfull, add the inserted item's id to the localstorage
+        const prevData = localStorage.getItem("lost")
+          ? JSON.parse(localStorage.getItem("lost"))
+          : [];
+        prevData.push(data._id);
+        localStorage.setItem("lost", JSON.stringify(prevData));
+        window.location.reload();
+      }
+    }
+      else
+      {
         const { data } = await axios.post(API_URL + "give/", body);
         if (data._id) {
           const prevData = localStorage.getItem("give")
@@ -85,13 +109,21 @@ export default function Cards({ receive, }) {
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {receive ? <h1>تسجيل مساعدة </h1> : <h1> تسجيل تبرع </h1>}
+            {give ? <h1>تبرع: </h1> :  ""}
+            {receive ? <h1>تسجيل مساعدة </h1> : ""}
+            {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
+            {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
           </button>
         </div>
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
-        <div>{receive ? <h1>طلب مساعدة: </h1> : <h1> تبرع: </h1>}</div>
+        <div>
+          {give ? <h1>تبرع: </h1> :  ""}
+          {receive ? <h1>طلب مساعدة: </h1> :  ""}
+          {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
+          {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
+        </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
             type="input"

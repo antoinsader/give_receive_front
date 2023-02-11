@@ -29,8 +29,14 @@ module.exports = {
         source: '/receive',
         destination: API_URL + 'receive',
       },
-      
-
+      {
+        source: '/lost',
+        destination: API_URL + 'lost',
+      },
+      {
+        source: '/found',
+        destination: API_URL + 'found',
+      },
     ]
   },
 }

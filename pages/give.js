@@ -8,7 +8,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Give() {
+export default function give() {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
@@ -103,7 +103,7 @@ export default function Give() {
       <div className="givePageRoot" style={{}}>
         <NextSeo title="Syrian GIVE & GET " />
         <div className="addPanelWrap" style={{}}>
-          <AddPanel />
+          <AddPanel give/>
         </div>
 
         <div className="cardsGlobalWrapper">

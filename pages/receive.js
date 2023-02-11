@@ -86,7 +86,7 @@ export default function Receive() {
   
 
   const addFeedback = async (id) => {
-      const { data } = await axios.post(API_URL + "give/feedback", { _id: id });
+      const { data } = await axios.post(API_URL + "receive/feedback", { _id: id });
       if (data) {
         alreadyFeedbacked.push(id)
         localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
@@ -95,7 +95,7 @@ export default function Receive() {
   };
 
   const addFlag = async (id) => {
-      const { data } = await axios.post(API_URL + "give/flag", { _id: id });
+      const { data } = await axios.post(API_URL + "receive/flag", { _id: id });
       if (data) {
         alreadyFeedbacked.push(id) 
         localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))

@@ -19,6 +19,12 @@ const NavDesktop = () => (
         <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
       </li>
       <li>
+        <Link href={"/found"}>  عثرت على </Link>
+      </li>
+      <li>
+        <Link href={"/lost"}> مفقودات </Link>
+      </li>
+      <li>
         <Link href={"/give"}> تبرع </Link>
       </li>
       <li>
