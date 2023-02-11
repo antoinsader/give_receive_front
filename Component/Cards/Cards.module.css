@@ -11,13 +11,17 @@
   margin: 8px auto;
   width: 100%;
 }
+.buttonsContainer{
+  display: flex;
+  justify-content: space-around;
+}
 .cardsWrapper.center {
   justify-content: center;
 }
 .divfeedback{
   Display: flex;
-  width: 100%;
-  justify-content: space-between;
+  justify-content: space-around;
+  margin-bottom: 10px;
 }
 .card {
   width: 350px;
@@ -42,6 +46,10 @@
 }
 .card svg {
   margin-right: 8px;
+}
+
+.city{
+  color: "#FF8C00" ;
 }
 /* .card h5{
     font-size: 18px;
@@ -83,17 +91,16 @@
   }
 }
 .deletebtn {
-  width: 90%;
+  width: 100%;
   display: block;
   align-self: center;
   justify-self: center;
   justify-content: center;
   align-items: center;
-  background: red;
   cursor: pointer;
-  color: white;
+  font-size: 20px;
   border-radius: 9px;
-  margin-top: 2%;
+  margin-top: 1%;
   padding: 15px;
 }
 .feedbackbtn {
@@ -111,6 +118,7 @@
 }
 .feedbackcounter {
   display:flex;
+  justify-content: space-between;
   width:50px;
   height:50px;
   line-height:20px;
@@ -136,7 +144,6 @@
 }
 .flagcounter {
   display:flex;
-  flex:1;
   width:50px;
   height:50px;
   line-height:20px;
@@ -147,6 +154,13 @@
   box-shadow: 0 0 3px gray;
   font-weight:bold;
 }
+.iconsContainer{
+  margin-top: 15px;
+  text-align: center;
+}
+.icons{
+  margin-left: 2px;
+}
 .call {
   width: 100%;
   display: flex;
@@ -154,10 +168,12 @@
   align-items: center;
   background: dodgerblue;
   color: white;
+  font-size: 20px;
   border-radius: 9px;
   padding: 15px;  
   cursor: pointer;
   margin-top: 1%;
+  margin-bottom: 5px;
 }
 @media only screen and (max-width: 900px) {
   .mainDiv {
@@ -179,12 +195,14 @@
 .header {
   display: flex;
   justify-content: space-between;
-  width: 100%;
+}
+.header h3 {
+  color: #1E90FF;
 }
 
 .tags {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
 }
 
 .tags div {
@@ -195,7 +213,6 @@
 
   padding: 0px 25px;
   color: white !important;
-  min-width: 90px !important;
   width: auto !important;
   padding: 10px 15px;
 }
