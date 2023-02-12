@@ -21,7 +21,7 @@ const UrgentTimer = () => {
   return (
     <div>
        <p className={styles.tablertl}>
-       مضى على الزلزال بتوقيت سوريا {days} يوم, {hours} ساعة, {minutes} دقيقة, {seconds} ثواني 
+       مضى على الزلزال بتوقيت سوريا {days} أيام, {hours} ساعة, {minutes} دقيقة, {seconds} ثواني 
          شباط 6, 04:17 UTC+3. 
       </p>
     </div>
