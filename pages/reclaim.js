@@ -8,7 +8,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Reclaim() {
+export default function Reclaim({ tags, cities }) {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
@@ -90,9 +90,9 @@ export default function Reclaim() {
       )}
 
       <div className="reclaimPageRoot" style={{}}>
-        <NextSeo title="Syrian lost & GET " />
+        <NextSeo title="Syrian GIVE & GET " />
         <div className="addPanelWrap" style={{}}>
-          <AddPanel reclaim/>
+          <AddPanel  tags={tags} cities={cities} reclaim/>
         </div>
 
         <div className="cardsGlobalWrapper">
@@ -107,6 +107,7 @@ export default function Reclaim() {
               alreadyFeedbacked={alreadyFeedbacked}
               showData={showData}
               setShowData={setShowData}
+              tags={tags}
               center
             />
           ) : (
@@ -116,4 +117,15 @@ export default function Reclaim() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  const resTags = await axios.get(API_URL + "Tags/getAll");
+  const resCities = await axios.get(API_URL + "City/getAll");
+  return {
+    props: {
+      tags: resTags.data,
+      cities: resCities.data,
+    },
+  };
 }
