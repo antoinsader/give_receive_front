@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import styles from "./AddPanel.module.css";
-import { API_URL, tags, cities } from "../../apiConfig";
-export default function Cards({ receive, lost, found, give, reclaim}) {
+import { API_URL } from "../../apiConfig";
+export default function Cards({ receive, lost, found, give, reclaim, tags, cities}) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -18,15 +18,6 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
   //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
 
-  //all tags and cities from the api
-  // const [tags, setTags] = useState([]);
-  // const [cities, setCities] = useState([]);
-  // useEffect(() => {
-  //   const func = async () => {
-
-  //   };
-  //   func();
-  // }, []);
 
   //Function to send post request with the body to add a document
   const addForm = async () => {

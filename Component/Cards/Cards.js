@@ -5,7 +5,6 @@ import { BiPhoneCall, BiTrash, BiLike, BiDislike } from "react-icons/bi";
 import styles from "./Cards.module.css";
 import SearchPanel from "../SeacrchPanel/SearchPanel";
 import moment from 'moment';
-import { tags } from "../../apiConfig";
 import 'moment/locale/ar';
 
 const arabicMonths = [
@@ -119,6 +118,7 @@ export default function Cards({
   markCalled,
   original,
   setShowData,
+  tags,
 }) {
   //Get the query parameters from url
   const router = useRouter();
@@ -166,6 +166,7 @@ export default function Cards({
         cities={cities}
         original={original}
         setShowData={setShowData}
+        tags={tags}
       />
 
       <div className={styles.cardsWrapper + ' '} ref={myRef}>
