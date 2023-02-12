@@ -48,7 +48,7 @@ const CardItem = ({
             className={
               ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter
             }
-            onClick={ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+            onClick={ele.isFeedbackable ? () => addFeedback(ele._id) : () => { }}
           >
             <div
               title={
@@ -66,7 +66,7 @@ const CardItem = ({
         {
           <button
             className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
-            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => { }}
           >
             <div
               title={
@@ -169,7 +169,8 @@ export default function Cards({
       />
 
       <div className={styles.cardsWrapper + " "} ref={myRef}>
-        {showData.map((ele, idx) => (
+        {showData.length > 0 ? showData.map((ele, idx) => (
+
           <CardItem
             key={idx}
             ele={ele}
@@ -178,7 +179,7 @@ export default function Cards({
             addFlag={addFlag}
             markCalled={markCalled}
           />
-        ))}
+        )) : "لا توجد نتائج حاليا"}
       </div>
     </div>
   );
