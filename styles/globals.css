@@ -53,6 +53,16 @@ p {
   display: flex;
   direction: rtl;
 }
+.foundPageRoot {
+  width: 100%;
+  display: flex;
+  direction: rtl;
+}
+.lostPageRoot {
+  width: 100%;
+  display: flex;
+  direction: rtl;
+}
 
 .cardsGlobalWrapper {
   width: 60%;
@@ -160,6 +170,12 @@ p {
     margin-bottom: 10px;
   }
   .givePageRoot {
+    flex-direction: column;
+  }
+  .foundPageRoot {
+    flex-direction: column;
+  }
+  .lostPageRoot {
     flex-direction: column;
   }
   .addPanelWrap {
