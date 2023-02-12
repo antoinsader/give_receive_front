@@ -110,7 +110,7 @@ export default function Found({ tags, cities }) {
           {showData ? (
             <Cards
               original={original}
-              title="تم العثور"
+              title="موجودات"
               deleteItem={deleteItem}
               addFeedback={addFeedback}
               addFlag={addFlag}

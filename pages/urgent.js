@@ -1,39 +1,56 @@
 import React, { useState,useEffect } from 'react';
 import axios from "axios";
-import Head from 'next/head'
 import styles from "./urgent.module.css";
 import { API_URL } from "../apiConfig";
 import UrgentTimer from '../Component/UrgentTimer/UrgentTimer';
 import UrgentTimerSy from '../Component/UrgentTimer/UrgentTimerSy';
-import MapPicker from '../Component/MapPicker/MapPicker';
+import moment from 'moment';
+import 'moment/locale/ar';
+
+const arabicMonths = [
+  "كانون الثاني",
+  "شباط",
+  "آذار",
+  "نيسان",
+  "أيار",
+  "حزيران",
+  "تموز",
+  "آب",
+  "أيلول",
+  "تشرين الأول",
+  "تشرين الثاني",
+  "كانون الأول"
+];
 
 export default function Urgent() {
   const [initialData, setInitialData] = useState([]);
   const [showData, setShowData] = useState([]);
-
+  const [data, setData] = useState(initialData);
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
+    moment.updateLocale('ar', { months: arabicMonths });
     const getData = async () => {
-      let { data } = await axios.get(API_URL + "urgent/");
+      let response = await axios.get(API_URL + "urgent/");
+      let data = response.data;
       setInitialData(data);
       setShowData(data.filter(item =>
-        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+        item.name.toLowerCase().includes(searchTerm.toLowerCase()) || item.details.toLowerCase().includes(searchTerm.toLowerCase())
       ));
     }
     getData();
   }, [searchTerm]);
   
-  function AddData({ data, setData }) {
-    const [newData, setNewData] = useState({ name: '', phoneNumber: '', city:'', details:'' });
-  
+  function AddData() {
+    const [newData, setNewData] = useState({ id:'', name: '', phoneNumber: '', city:'', details:'' });
+
     const handleChange = (event) => {
       setNewData({ ...newData, [event.target.name]: event.target.value });
     };
 
     let handleSubmit = async (event) => {
       event.preventDefault();
-      setData([...data, { id: data.length + 1, ...newData }]);
+      setData([...data, { id: initialData.length + 1, ...newData }]);
   
       try {
         await axios.post(API_URL + "urgent/", newData);
@@ -41,7 +58,7 @@ export default function Urgent() {
         console.error(error);
       }
   
-      setNewData({ name: '', phoneNumber: '', city: '', details: '' });
+      setNewData({ id: initialData.length + 1, name: '', phoneNumber: '', city: '', details: '' });
     };
   
     return (
@@ -95,7 +112,7 @@ export default function Urgent() {
         <tbody className={styles.tbody}>
           {data.map((item) => (
             <tr key={item.id} className={styles.tr}>
-              <td className={styles.td}>{item.id} </td>
+              <td className={styles.td}>{moment(item.createdAt).locale('ar').format('DD MMMM ، الساعة: h:mm a')} </td>
               <td className={styles.td}>{item.name}</td>
               <td className={styles.td}>{item.city}</td>
             <td className={styles.td}>{item.phoneNumber}</td>
@@ -106,7 +123,6 @@ export default function Urgent() {
     </table>
   );
 }
-const [data, setData] = useState(initialData);
 
 return (
   <div>
