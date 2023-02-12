@@ -58,7 +58,7 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
         
         <button 
         className={ ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter }
-          onClick={ ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+            onClick={ele.isFeedbackable ? () => addFeedback(ele._id) : () => { }}
         >
           <div className={styles.iconsContainer}>
           <BiLike className={styles.icons}/>
@@ -72,7 +72,7 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
       {
         <button
           className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
-          onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => { }}
         >
            
            <div className={styles.iconsContainer}>
@@ -166,12 +166,14 @@ export default function Cards({
         cities={cities}
         original={original}
         setShowData={setShowData}
+        tags={tags}
       />
 
       <div className={styles.cardsWrapper + ' '} ref={myRef}>
-        {showData.map((ele, idx) => (
+        {showData.length > 0 ? showData.map((ele, idx) => (
+
           <CardItem key={idx} ele={ele} deleteItem={deleteItem} addFeedback={addFeedback} addFlag={addFlag} markCalled={markCalled} />
-        ))}
+        )) : "لا توجد نتائج حاليا"}
       </div>
     </div>
   );
