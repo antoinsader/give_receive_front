@@ -38,10 +38,10 @@ export default function Receive({ tags, cities }) {
       setAlreadyCalled(alreadyCalledData);
       Array.isArray(alreadyCalledData)
         ? alreadyCalledData.forEach((e) => {
-            data.forEach((ele) => {
-              if (ele._id == e) ele.isFeedbackable = true;
-            });
-          })
+          data.forEach((ele) => {
+            if (ele._id == e) ele.isFeedbackable = true;
+          });
+        })
         : {};
       const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
         ? JSON.parse(localStorage.getItem("feedbackedlist"))
@@ -49,10 +49,10 @@ export default function Receive({ tags, cities }) {
       setAlreadyFeedbacked(alreadyFeedbackedData);
       Array.isArray(alreadyFeedbackedData)
         ? alreadyFeedbackedData.forEach((e) => {
-            data.forEach((ele) => {
-              if (ele._id == e) ele.isFeedbackable = false;
-            });
-          })
+          data.forEach((ele) => {
+            if (ele._id == e) ele.isFeedbackable = false;
+          });
+        })
         : {};
       setOriginal(data);
       setShowData(data);
@@ -145,7 +145,7 @@ export default function Receive({ tags, cities }) {
 }
 
 export async function getStaticProps() {
-  const resTags = await axios.get(API_URL + "Tags/getAll");
+  const resTags = await axios.get(API_URL + "Tags/getByType/giveAndReceive");
   const resCities = await axios.get(API_URL + "City/getAll");
   return {
     props: {
