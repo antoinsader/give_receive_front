@@ -18,6 +18,16 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
   //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
 
+  //all tags and cities from the api
+  // const [tags, setTags] = useState([]);
+  // const [cities, setCities] = useState([]);
+  // useEffect(() => {
+  //   const func = async () => {
+
+  //   };
+  //   func();
+  // }, []);
+
   //Function to send post request with the body to add a document
   const addForm = async () => {
     const body = {
@@ -104,9 +114,8 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
       newAr.push(ele);
     }
 
-
     setTagsSelected(newAr);
-    setTagIdx(newAr.length)
+    setTagIdx(newAr.length);
   };
 
   return (
@@ -116,7 +125,7 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {give ? <h1>تبرع: </h1> :  ""}
+            {give ? <h1>تبرع: </h1> : ""}
             {receive ? <h1>تسجيل مساعدة </h1> : ""}
             {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
             {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
@@ -127,8 +136,8 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
         <div>
-          {give ? <h1>تبرع: </h1> :  ""}
-          {receive ? <h1>طلب مساعدة: </h1> :  ""}
+          {give ? <h1>تبرع: </h1> : ""}
+          {receive ? <h1>طلب مساعدة: </h1> : ""}
           {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
           {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
           {reclaim ? <h1>تسجيل شكوى </h1> : ""}
@@ -168,11 +177,16 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
               setCity(e.target.value);
             }}
           >
-            {cities.map((cit) => (
-              <option className={styles.option} value={cit}>
-                {cit}
-              </option>
-            ))}
+            {cities &&
+              cities.map((cit, idx) => (
+                <option
+                  key={idx}
+                  className={styles.option}
+                  value={cit.city_name}
+                >
+                  {cit.city_name}
+                </option>
+              ))}
           </select>
         </div>
 
@@ -191,18 +205,20 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
 
         <div className={styles.tags}>
           <p>ماذا تخص المادة ؟</p>
-          {tags && tags.map((ele, idx) => (
-            <div
-              key={idx}
-              onClick={() => { addTagsSel(ele.tag)}}
-              className={
-                tagsSelected.find((e) => e == ele.tag) ? styles.active : {}
-              }
-            >
-              <p
-              >{ele.tag}</p>
-            </div>
-          ))}
+          {tags &&
+            tags.map((ele, idx) => (
+              <div
+                key={idx}
+                onClick={() => {
+                  addTagsSel(ele.tag);
+                }}
+                className={
+                  tagsSelected.find((e) => e == ele.tag) ? styles.active : {}
+                }
+              >
+                <p>{ele.tag}</p>
+              </div>
+            ))}
         </div>
 
         <div>
@@ -226,13 +242,3 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
   );
 }
 
-
-// export async function getStaticProps() {
-//   const {data} = await axios.get(API_URL + "Tags/getAll")
-//   console.log("tags: " , data);
-//   return {
-//     props: {
-//       tags:data,
-//     },
-//   }
-// }
