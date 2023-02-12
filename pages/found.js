@@ -8,7 +8,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Found() {
+export default function Found({ tags, cities }) {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
@@ -23,78 +23,78 @@ export default function Found() {
       const prevData = localStorage.getItem("found")
         ? JSON.parse(localStorage.getItem("found"))
         : [];
-        setPrev(prevData);
-        data.forEach((ele) => {
-          if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-          ele.isFeedbackable = false
-        });
+      setPrev(prevData);
+      data.forEach((ele) => {
+        if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+        ele.isFeedbackable = false;
+      });
 
-        const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+      const alreadyCalledData = localStorage.getItem("alreadycalledlist")
         ? JSON.parse(localStorage.getItem("alreadycalledlist"))
         : new Array();
-        setAlreadyCalled(alreadyCalledData)
-        Array.isArray(alreadyCalledData) ?
-        alreadyCalledData.forEach((e) => {
-          data.forEach((ele) => {
-            if (ele._id == e) ele.isFeedbackable = true
-          });
-        }) : {};
-        console.log(data)
+      setAlreadyCalled(alreadyCalledData);
+      Array.isArray(alreadyCalledData)
+        ? alreadyCalledData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = true;
+            });
+          })
+        : {};
       const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
         ? JSON.parse(localStorage.getItem("feedbackedlist"))
         : new Array();
-        setAlreadyFeedbacked(alreadyFeedbackedData);
-      Array.isArray(alreadyFeedbackedData) ?
-      alreadyFeedbackedData.forEach((e) => {
-        data.forEach((ele) => {
-          if (ele._id == e) ele.isFeedbackable = false
-        });
-      }) : {};
+      setAlreadyFeedbacked(alreadyFeedbackedData);
+      Array.isArray(alreadyFeedbackedData)
+        ? alreadyFeedbackedData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = false;
+            });
+          })
+        : {};
       setOriginal(data);
 
       setShowData(data);
-      
     };
     func();
   }, []);
   const deleteItem = async (id) => {
-      const { data } = await axios.post(API_URL + "found/delete", { _id: id });
-      const newStrg = prev.filter((el) => el != id);
-      localStorage.setItem("found", JSON.stringify(newStrg));
-      if (data) {
-        window.location.reload();
-      }
-    };
+    const { data } = await axios.post(API_URL + "found/delete", { _id: id });
+    const newStrg = prev.filter((el) => el != id);
+    localStorage.setItem("found", JSON.stringify(newStrg));
+    if (data) {
+      window.location.reload();
+    }
+  };
 
   const markCalled = async (id) => {
-    alreadyCalled.push(id)
-    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled))
+    alreadyCalled.push(id);
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled));
     window.location.reload();
   };
-  
+
   const addFeedback = async (id) => {
-      const { data } = await axios.post(API_URL + "found/feedback", { _id: id });
-      if (data) {
-        alreadyFeedbacked.push(id)
-        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
-        window.location.reload();
-      }
+    const { data } = await axios.post(API_URL + "found/feedback", { _id: id });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
+    }
   };
 
   const addFlag = async (id) => {
-      const { data } = await axios.post(API_URL + "found/flag", { _id: id });
-      if (data) {
-        alreadyFeedbacked.push(id) 
-        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
-        window.location.reload();
-      }
+    const { data } = await axios.post(API_URL + "found/flag", { _id: id });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
+    }
   };
 
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-                   لديك أغراض عدد : {prev.length}  <br></br> اذا تم العثور الرجاء الإزالة
+          لديك أغراض عدد : {prev.length} <br></br> اذا تم العثور الرجاء الإزالة
         </p>
       ) : (
         ""
@@ -103,7 +103,7 @@ export default function Found() {
       <div className="foundPageRoot" style={{}}>
         <NextSeo title="Syrian found & GET " />
         <div className="addPanelWrap" style={{}}>
-          <AddPanel found/>
+          <AddPanel tags={tags} cities={cities} found />
         </div>
 
         <div className="cardsGlobalWrapper">
@@ -118,6 +118,7 @@ export default function Found() {
               alreadyFeedbacked={alreadyFeedbacked}
               showData={showData}
               setShowData={setShowData}
+              tags={tags}
               center
             />
           ) : (
@@ -127,4 +128,15 @@ export default function Found() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  const resTags = await axios.get(API_URL + "Tags/getAll");
+  const resCities = await axios.get(API_URL + "City/getAll");
+  return {
+    props: {
+      tags: resTags.data,
+      cities: resCities.data,
+    },
+  };
 }

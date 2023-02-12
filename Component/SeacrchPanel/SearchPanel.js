@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 
-import { API_URL, tags } from "../../apiConfig";
+import { API_URL } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
-import axios from "axios";
 
-export default function SearchPanel({ original, cities, setShowData }) {
+export default function SearchPanel({ original, cities, setShowData, tags }) {
   //This is an array of cities selected by the filter
   const [citiesSelected, setCitiesSelected] = useState([]);
   //This is the array of tags that are selected by the filter
@@ -67,13 +66,15 @@ export default function SearchPanel({ original, cities, setShowData }) {
 
   //This hook is triggered at first to check the url query parameters
   useEffect(() => {
-    //filtering based on the tag id passed in the URI
-    if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
-      const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;
-      setTagsSelected([tagFromId]);
-      setArtgLen(1);
+    if (tags.length > 0) {
+      //filtering based on the tag id passed in the URI
+      if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
+        const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;
+        setTagsSelected([tagFromId]);
+        setArtgLen(1);
+      }
     }
-  }, [query]);
+  }, [query, tags]);
 
   return (
     <div>
@@ -96,17 +97,18 @@ export default function SearchPanel({ original, cities, setShowData }) {
       <div>
         <p>البحث عن طريق كلمات مفتاحية </p>
         <div className={styles.tagsDiv}>
-          {tags && tags.map((ele, idx) => (
-            <div
-              onClick={() => addTagToSrch(ele.tag)}
-              className={
-                tagsSelected.find((e) => e == ele.tag) ? styles.active : ""
-              }
-              key={idx}
-            >
-              <p> {ele.tag}</p>
-            </div>
-          ))}
+          {tags &&
+            tags.map((ele, idx) => (
+              <div
+                onClick={() => addTagToSrch(ele.tag)}
+                className={
+                  tagsSelected.find((e) => e == ele.tag) ? styles.active : ""
+                }
+                key={idx}
+              >
+                <p> {ele.tag}</p>
+              </div>
+            ))}
         </div>
       </div>
       <div>
@@ -126,7 +128,6 @@ export default function SearchPanel({ original, cities, setShowData }) {
     </div>
   );
 }
-
 
 // export async function getStaticProps() {
 //   const {data} = await axios.get(API_URL + "Tags/getAll")

@@ -7,7 +7,7 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Receive() {
+export default function Receive({ tags, cities }) {
   //The first array is to store the data that will be shown to the user, the second array is to save the original data without filters.
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
@@ -33,26 +33,27 @@ export default function Receive() {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
       });
       const alreadyCalledData = localStorage.getItem("alreadycalledlist")
-      ? JSON.parse(localStorage.getItem("alreadycalledlist"))
-      : new Array();
-      setAlreadyCalled(alreadyCalledData)
-      Array.isArray(alreadyCalledData) ?
-      alreadyCalledData.forEach((e) => {
-        data.forEach((ele) => {
-          if (ele._id == e) ele.isFeedbackable = true
-        });
-      }) : {};
-      console.log(data)
-    const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
-      ? JSON.parse(localStorage.getItem("feedbackedlist"))
-      : new Array();
+        ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+        : new Array();
+      setAlreadyCalled(alreadyCalledData);
+      Array.isArray(alreadyCalledData)
+        ? alreadyCalledData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = true;
+            });
+          })
+        : {};
+      const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+        ? JSON.parse(localStorage.getItem("feedbackedlist"))
+        : new Array();
       setAlreadyFeedbacked(alreadyFeedbackedData);
-    Array.isArray(alreadyFeedbackedData) ?
-    alreadyFeedbackedData.forEach((e) => {
-      data.forEach((ele) => {
-        if (ele._id == e) ele.isFeedbackable = false
-      });
-    }) : {};
+      Array.isArray(alreadyFeedbackedData)
+        ? alreadyFeedbackedData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = false;
+            });
+          })
+        : {};
       setOriginal(data);
       setShowData(data);
     };
@@ -77,36 +78,37 @@ export default function Receive() {
     }
   };
 
-  
   const markCalled = async (id) => {
-    alreadyCalled.push(id)
-    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled))
+    alreadyCalled.push(id);
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled));
     window.location.reload();
   };
-  
 
   const addFeedback = async (id) => {
-      const { data } = await axios.post(API_URL + "receive/feedback", { _id: id });
-      if (data) {
-        alreadyFeedbacked.push(id)
-        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
-        window.location.reload();
-      }
+    const { data } = await axios.post(API_URL + "receive/feedback", {
+      _id: id,
+    });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
+    }
   };
 
   const addFlag = async (id) => {
-      const { data } = await axios.post(API_URL + "receive/flag", { _id: id });
-      if (data) {
-        alreadyFeedbacked.push(id) 
-        localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked))
-        window.location.reload();
-      }
+    const { data } = await axios.post(API_URL + "receive/flag", { _id: id });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
+    }
   };
   return (
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-                   لديك طلبات عدد : {prev.length}  <br></br> اذا تمت التلبية الرجاء الإزالة
+          لديك طلبات عدد : {prev.length} <br></br> اذا تمت التلبية الرجاء
+          الإزالة
         </p>
       ) : (
         ""
@@ -116,7 +118,7 @@ export default function Receive() {
         <NextSeo title="Syrian Give & Receive " />
 
         <div className="addPanelWrap" style={{}}>
-          <AddPanel receive />
+          <AddPanel tags={tags} cities={cities} receive />
         </div>
 
         <div className="cardsGlobalWrapper">
@@ -130,6 +132,7 @@ export default function Receive() {
               title="طلبات من محتاجين للمساعدة"
               showData={showData}
               setShowData={setShowData}
+              tags={tags}
               center
             />
           ) : (
@@ -139,4 +142,15 @@ export default function Receive() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  const resTags = await axios.get(API_URL + "Tags/getAll");
+  const resCities = await axios.get(API_URL + "City/getAll");
+  return {
+    props: {
+      tags: resTags.data,
+      cities: resCities.data,
+    },
+  };
 }
