@@ -105,13 +105,13 @@
 }
 .feedbackbtn {
   display:flex;
-  width:50px;
-  height:50px;
+  width:55px;
+  height:55px;
   line-height:20px;
   border: 2px solid #f5f5f5;
   border-radius: 50%;
   color:white;
-  background: darkolivegreen;
+  background: dodgerblue;
   cursor: pointer;
   box-shadow: 0 0 3px gray;
   font-weight:bold;
@@ -119,42 +119,46 @@
 .feedbackcounter {
   display:flex;
   justify-content: space-between;
-  width:50px;
-  height:50px;
+  width:55px;
+  height:55px;
   line-height:20px;
   border: 2px solid #f5f5f5;
   border-radius: 50%;
   color:white;
   background: dodgerblue;
+  opacity: 0.6;
   box-shadow: 0 0 3px gray;
   font-weight:bold;
 }
 .flagbtn {
   display:flex;
-  width:50px;
-  height:50px;
+  width:55px;
+  height:55px;
   line-height:20px;
   border: 2px solid #f5f5f5;
   border-radius: 50%;
   color:white;
-  background: red;
+  background: black;
   cursor: pointer;
   box-shadow: 0 0 3px gray;
   font-weight:bold;
 }
 .flagcounter {
   display:flex;
-  width:50px;
-  height:50px;
+  width:55px;
+  height:55x;
   line-height:20px;
   border: 2px solid #f5f5f5;
   border-radius: 50%;
   color:white;
   background: black;
+  opacity: 0.6;
   box-shadow: 0 0 3px gray;
   font-weight:bold;
 }
 .iconsContainer{
+  display: flex;
+  text-align: center;
   margin-top: 15px;
   text-align: center;
 }

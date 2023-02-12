@@ -13,6 +13,12 @@ const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
     <Slogan />
     <ul>
+     <li className={styles.lidanger}>
+        <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
+      </li>
+      <li>
+        <Link href={"/reclaim"}> شكاوي </Link>
+      </li>
       <li>
         <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
       </li>
@@ -20,7 +26,7 @@ const NavDesktop = () => (
         <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
       </li>
       <li>
-        <Link href={"/found"}>  عثرت على </Link>
+        <Link href={"/found"}>  موجودات </Link>
       </li>
       <li>
         <Link href={"/lost"}> مفقودات </Link>
@@ -89,6 +95,12 @@ const NavMobile = ({tags}) => {
         </ul>
       </div>
     </nav>
+  );
+};
+
+const Iframe = () => {
+  return (
+    <iframe src="https://www.example.com/" width="100%" height="100%"></iframe>
   );
 };
 

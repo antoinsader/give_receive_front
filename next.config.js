@@ -2,8 +2,6 @@
 
 const env = process.env.NODE_ENV || 'local';
 
-console.log("process env in next.config variable is ", env);
-
 let API_URL = "http://localhost:5931/";
 
 if (env === 'production') {
@@ -36,6 +34,10 @@ module.exports = {
       {
         source: '/found',
         destination: API_URL + 'found',
+      },
+      {
+        source: '/reclaim',
+        destination: API_URL + 'reclaim',
       },
     ]
   },

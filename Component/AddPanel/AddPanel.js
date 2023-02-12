@@ -2,10 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import styles from "./AddPanel.module.css";
-import { API_URL } from "../../apiConfig";
-function Cards({ receive, lost, found, give, cities, tags }) {
-  console.log("API URL IN ADD PANel is ", API_URL);
-
+import { API_URL, tags, cities } from "../../apiConfig";
+export default function Cards({ receive, lost, found, give, reclaim}) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -67,18 +65,29 @@ function Cards({ receive, lost, found, give, cities, tags }) {
           localStorage.setItem("found", JSON.stringify(prevData));
           window.location.reload();
         }
-      } else if (lost) {
-        const { data } = await axios.post(API_URL + "lost/", body);
-        if (data._id) {
-          //if the insertion was successfull, add the inserted item's id to the localstorage
-          const prevData = localStorage.getItem("lost")
-            ? JSON.parse(localStorage.getItem("lost"))
-            : [];
-          prevData.push(data._id);
-          localStorage.setItem("lost", JSON.stringify(prevData));
-          window.location.reload();
-        }
-      } else {
+    } else if (lost) {
+      const { data } = await axios.post(API_URL + "lost/", body);
+      if (data._id) {
+        //if the insertion was successfull, add the inserted item's id to the localstorage
+        const prevData = localStorage.getItem("lost")
+          ? JSON.parse(localStorage.getItem("lost"))
+          : [];
+        prevData.push(data._id);
+        localStorage.setItem("lost", JSON.stringify(prevData));
+        window.location.reload();
+      }
+    } else if (reclaim) {
+      const { data } = await axios.post(API_URL + "reclaim/", body);
+      if (data._id) {
+        //if the insertion was successfull, add the inserted item's id to the localstorage
+        const prevData = localStorage.getItem("reclaim")
+          ? JSON.parse(localStorage.getItem("reclaim"))
+          : [];
+        prevData.push(data._id);
+        localStorage.setItem("reclaim", JSON.stringify(prevData));
+        window.location.reload();
+      }
+    } else {
         const { data } = await axios.post(API_URL + "give/", body);
         if (data._id) {
           const prevData = localStorage.getItem("give")
@@ -120,6 +129,7 @@ function Cards({ receive, lost, found, give, cities, tags }) {
             {receive ? <h1>تسجيل مساعدة </h1> : ""}
             {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
             {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
+            {reclaim ? <h1>تسجيل شكوى </h1> : ""}
           </button>
         </div>
       )}
@@ -130,6 +140,7 @@ function Cards({ receive, lost, found, give, cities, tags }) {
           {receive ? <h1>طلب مساعدة: </h1> : ""}
           {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
           {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
+          {reclaim ? <h1>تسجيل شكوى </h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -231,5 +242,3 @@ function Cards({ receive, lost, found, give, cities, tags }) {
   );
 }
 
-
-export default Cards;
