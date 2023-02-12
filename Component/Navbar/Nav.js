@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
-import axios from 'axios'
+import axios from "axios";
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
@@ -13,7 +13,7 @@ const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
     <Slogan />
     <ul>
-     <li className={styles.lidanger}>
+      <li className={styles.lidanger}>
         <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
       </li>
       <li>
@@ -26,7 +26,7 @@ const NavDesktop = () => (
         <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
       </li>
       <li>
-        <Link href={"/found"}>  موجودات </Link>
+        <Link href={"/found"}> موجودات </Link>
       </li>
       <li>
         <Link href={"/lost"}> مفقودات </Link>
@@ -44,7 +44,7 @@ const NavDesktop = () => (
   </nav>
 );
 
-const NavMobile = ({tags}) => {
+const NavMobile = ({ tags }) => {
   const [MobileListOpen, setMobileListOpen] = useState(false);
   return (
     <nav className={styles.navMobile}>
@@ -68,17 +68,18 @@ const NavMobile = ({tags}) => {
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
             <ul className={styles.subMenu}>
-              {tags && tags
-                .filter((t) => t.showInSub)
-                .map((t, idx) => (
-                  <Link
-                    key={idx}
-                    href={`/give?tag=${t.id}`}
-                    onClick={() => setMobileListOpen(false)}
-                  >
-                    <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
-                  </Link>
-                ))}
+              {tags &&
+                tags
+                  .filter((t) => t.showInSub)
+                  .map((t, idx) => (
+                    <Link
+                      key={idx}
+                      href={`/give?tag=${t.id}`}
+                      onClick={() => setMobileListOpen(false)}
+                    >
+                      <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
+                    </Link>
+                  ))}
             </ul>
           </li>
           <li>
@@ -86,12 +87,45 @@ const NavMobile = ({tags}) => {
               <a onClick={() => setMobileListOpen(false)}>طلب</a>
             </Link>
           </li>
+
           <li>
-            <Link href={"https://syr-shelters.onrender.com/"} onClick={() => setMobileListOpen(false)}> 
+            <Link
+              href={"https://syr-shelters.onrender.com/"}
+              onClick={() => setMobileListOpen(false)}
+            >
               <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
             </Link>
           </li>
-         
+
+          <li>
+            <Link href={"/reclaim"} onClick={() => setMobileListOpen(false)}>
+              <a onClick={() => setMobileListOpen(false)}> شكاوي</a>
+            </Link>
+          </li>
+          <li>
+            <Link href={"https://earthquake23.info/"}>
+              {" "}
+              البحث عن المفقودين{" "}
+            </Link>
+          </li>
+          <li>
+            <Link href={"/found"}>
+              <a onClick={() => setMobileListOpen(false)}> موجودات</a>
+            </Link>
+          </li>
+          <li>
+            <Link href={"/lost"}>
+              <a onClick={() => setMobileListOpen(false)}>مفقودات </a>
+            </Link>
+          </li>
+
+          <li className={styles.lidanger}>
+            <Link href={"/urgent"}>
+              <a onClick={() => setMobileListOpen(false)}>
+                إبلاغ عن شخص تحت الأنقاض
+              </a>
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>
@@ -105,21 +139,20 @@ const Iframe = () => {
 };
 
 const Nav = () => {
+  //all tags and cities from the api
+  const [tags, setTags] = useState([]);
+  useEffect(() => {
+    const func = async () => {
+      try {
+        const resTags = await axios.get(API_URL + "Tags/getAll");
+        setTags(resTags.data);
+      } catch (ex) {
+        console.error("ex: ", ex);
+      }
+    };
+    func();
+  }, []);
 
-    //all tags and cities from the api
-    const [tags, setTags] = useState([]);
-    useEffect(() => {
-      const func = async () => {
-        try {
-          const resTags = await axios.get(API_URL + "Tags/getAll");
-          setTags(resTags.data);
-        } catch (ex) {
-          console.error("ex: ", ex);
-        }
-      };
-      func();
-    }, []);
-  
   return (
     <>
       <NavDesktop />
