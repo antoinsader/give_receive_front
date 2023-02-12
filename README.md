@@ -1,23 +1,32 @@
-# Don't test on Prod Data
-# لا تجربو عالبيانات الموجودة
-# Thanks for previewing this!
+# Syria GIVE AND GET
+Discord Server: https://discord.com/invite/Q8dCqHVkNz
 
 Hi, 
 
-
 To clone the project please use:
+```bash
+    git clone -b testing https://gitlab.com/antoin.sader/givereceive_front.git
+```
+Then make your own feature branch,
+Please make sure to clone from testing and then commit to the pre-testing first.
+if you feel sure about your modifications commit to testing. 
+Tony Sader will see the changes and deploy it to the master.
 
-    git clone -b pre-testing https://gitlab.com/antoin.sader/givereceive_front.git
-
-Please make sure to clone from pre-testing and read the README on the pre-testing branch, after you commit to the testing. Tony Sader will see the changes and deploy it to the master.
 PLEASE DO NOT CLONE, PUSH OR PULL TO/FROM THE MASTER.
 If you have any question about this, please ask @Emil, @Shawky or @Tony
 
-## SETUP: 
-
+## SETUP:
+First time:
+on linux:
+```bash
+    npm install dotenv
     npm install 
-
-
+```
+on Windows:
+```bash
+    npm install -g win-node-env
+    npm install
+```
 ## Getting Started
 
 First, run the development server:
@@ -28,28 +37,33 @@ npm run dev
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-#Common error 
-If you have an issue showing the following: 
-`'NODE_ENV' is not recognized as an internal or external command,`
-Please install win-node-env
-`npm install -g win-node-env`
+Open [http://localhost:3000](http://localhost:3000) with your browser to run the frontend.
 
 
-## Testing Deployment
-When you push your code to the `testing` or `pre-testing` it will be atuomatically deployed to the following URLs respectively `https://givereceivetest.onrender.com` `https://givereceive-beta.onrender.com` Also you can make a PR to the `pre-testing` branch your app will be deployed `https://givereceive-beta-pr-[pr-number].onrender.com`
+## Testing Deployment and Workflows
 
-    git clone -b pre-testing https://gitlab.com/antoin.sader/givereceive_front.git
+When you push your code to the `testing` or `pre-testing` branches it will be atuomatically deployed online to the following URLs respectively 
+testing:
+`https://givereceivetest.onrender.com` 
+pre-testing:
+`https://givereceive-beta.onrender.com` 
 
-Please make sure to clone from pre-testing and read the README on the pre-testing branch, after you commit to the testing. Tony Sader will see the changes and deploy it to the master.
+Also you can make a MR to the `pre-testing` branch that will cause render to deploy your feature branch on a test link:
+ `https://givereceive-beta-pr-[pr-number].onrender.com`
+
+that you will get as well inside the comments on your MR
+    git clone -b testing https://gitlab.com/antoin.sader/givereceive_front.git
+
+Please make sure to clone from testing branch and start your own feature branch then after you commit back to the testing if you feel sure about your changes.
+or pre-testing otherwise.
+
+Tony Sader will see the changes on testing and deploy it to the master.
 PLEASE DO NOT CLONE, PUSH OR PULL TO/FROM THE MASTER.
 If you have any question about this, please ask @Emil, @Shawky or @Tony
 
 
-# Pages
+## Pages
+The project is using Next JS and the following is a quick overview:
 
 **index.js:** 
 ---------This is the main page of the website.
@@ -111,4 +125,4 @@ When you push your code to the `testing` or `pre-testing` it will be atuomatical
  - deleteItem: is a function that is triggered when user delete a service. 
 
 ## If you have any problems
-Please do not hesitate to contact @Emile, @Shawky or @TonySader
+Please do not hesitate to contact the team on the team's discord server.
