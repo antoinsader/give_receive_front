@@ -66,7 +66,7 @@ export default function SearchPanel({ original, cities, setShowData, tags }) {
 
   //This hook is triggered at first to check the url query parameters
   useEffect(() => {
-    if (tags.length > 0) {
+    if (tags && tags.length > 0) {
       //filtering based on the tag id passed in the URI
       if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
         const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;

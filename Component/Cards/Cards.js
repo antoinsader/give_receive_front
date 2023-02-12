@@ -1,10 +1,27 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { useRouter } from 'next/router';
-import { FaArrowDown } from 'react-icons/fa';
-import { BiPhoneCall , BiTrash , BiLike , BiDislike} from "react-icons/bi";
-import styles from './Cards.module.css';
-import SearchPanel from '../SeacrchPanel/SearchPanel';
-import { tags } from '../../apiConfig';
+import React, { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/router";
+import { FaArrowDown } from "react-icons/fa";
+import { BiPhoneCall, BiTrash, BiLike, BiDislike } from "react-icons/bi";
+import styles from "./Cards.module.css";
+import SearchPanel from "../SeacrchPanel/SearchPanel";
+import moment from 'moment';
+import { tags } from "../../apiConfig";
+import 'moment/locale/ar';
+
+const arabicMonths = [
+  "كانون الثاني",
+  "شباط",
+  "آذار",
+  "نيسان",
+  "أيار",
+  "حزيران",
+  "تموز",
+  "آب",
+  "أيلول",
+  "تشرين الأول",
+  "تشرين الثاني",
+  "كانون الأول"
+];
 
 //This is not the main component, the CardItem is just a component to represent an item with the card
 const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) => {
@@ -14,18 +31,22 @@ const CardItem = ({ ele, deleteItem, addFeedback, markCalled, addFlag, idx }) =>
       {ele.title ? <h3>{ele.title} </h3> : ""}
       </div>
       <div>
-      {ele.tags ? (
-        <div className={styles.tags}>
-          {ele.tags.map((ee, idx) => (
-            <div key={idx} className={styles.active}>
-              {ee}
-            </div>
-          ))}
-        </div>
-      ) : (
-        ''
-      )}
-    </div>
+        {ele.tags ? (
+          <div className={styles.tags}>
+            {ele.tags.map((ee, idx) => (
+              <div key={idx} className={styles.active}>
+                {ee}
+              </div>
+            ))}
+          </div>
+        ) : (
+          ""
+        )}
+      </div>
+
+      {ele.createdAt ? <p> تم النشر: {moment(ele.createdAt).locale('ar').format('DD MMMM ، الساعة: h:mm a')} </p> : ""}
+
+      {ele.city ? <h5 className={styles.city}> {ele.city}</h5> : ""}
 
     {ele.city ? <h5 className={styles.city}> {ele.city}</h5> : ''}
 
@@ -107,7 +128,8 @@ export default function Cards({
   const myRef = useRef(null);
   //If there is a tag inside the query parameters, scroll down to results
   useEffect(() => {
-    if (query['tag'] && tags.find((ele) => ele.id == query['tag'])) {
+    moment.updateLocale('ar', { months: arabicMonths });
+    if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
       window.scrollTo({
         top: myRef.current.offsetTop,
         behavior: 'smooth',

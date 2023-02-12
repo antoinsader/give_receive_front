@@ -101,7 +101,7 @@ export default function Found({ tags, cities }) {
       )}
 
       <div className="foundPageRoot" style={{}}>
-        <NextSeo title="Syrian found & GET " />
+      <NextSeo title="Syrian GIVE & GET " />
         <div className="addPanelWrap" style={{}}>
           <AddPanel tags={tags} cities={cities} found />
         </div>
@@ -110,7 +110,7 @@ export default function Found({ tags, cities }) {
           {showData ? (
             <Cards
               original={original}
-              title="تم العثور"
+              title="موجودات"
               deleteItem={deleteItem}
               addFeedback={addFeedback}
               addFlag={addFlag}
