@@ -5,23 +5,13 @@ Hi,
 
 To clone the project please use:
 
-    git clone https://gitlab.com/antoin.sader/givereceive_front.git
+    git clone -b pre-testing https://gitlab.com/antoin.sader/givereceive_front.git
 
-Right now, the branch master is connected to the api. The API offline and online are connected to the prod data. So please do not test on this data unless you are sure you are connecting the test API which is connected to the test database.
+Please make sure to clone from pre-testing and read the README on the pre-testing branch, after you commit to the testing. Tony Sader will see the changes and deploy it to the master.
+PLEASE DO NOT CLONE, PUSH OR PULL TO/FROM THE MASTER.
+If you have any question about this, please ask @Emil, @Shawky or @Tony
 
-# Configurations:
-api.config.js, next.config.js
-!!! both those files in the root folder contains configurations for connecting to the api:
-		
 
-    export  const ONLINE = true;
-
-!!!! This is so important, in the local environment make sure this variable in both files is false 
-before pushing to the repository PLEASE MAKE SURE TO RETURN IT TRUE.
-
-api.config.js have some static arrays that we are planning to make them dynamic.
-
-api.config.js and next.config.js have the API_URL. So please make sure to not code the api url in code. Instead, import it from here.
 # Pages
 
 **index.js:** 
