@@ -96,11 +96,18 @@ const NavMobile = () => {
   );
 };
 
+const Iframe = () => {
+  return (
+    <iframe src="https://www.example.com/" width="100%" height="100%"></iframe>
+  );
+};
+
 const Nav = () => {
   return (
     <>
       <NavDesktop />
       <NavMobile />
+      <Iframe></Iframe>
     </>
   );
 };

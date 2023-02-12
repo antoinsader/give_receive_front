@@ -1,0 +1,9 @@
+.tablertl{
+    direction: rtl;
+    color: red;
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+    font-size: x-large;
+    font-weight: bold;
+  }

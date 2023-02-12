@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import styles from "./UrgentTimers.module.css";
 
 const UrgentTimer = () => {
   const [time, setTime] = useState(new Date());
@@ -19,7 +20,7 @@ const UrgentTimer = () => {
 
   return (
     <div>
-      <p className='tablertl'>
+       <p className={styles.tablertl}>
        مضى على الزلزال بتوقيت سوريا {days} يوم, {hours} ساعة, {minutes} دقيقة, {seconds} ثواني 
          شباط 6, 04:17 UTC+3. 
       </p>

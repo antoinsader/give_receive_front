@@ -1,105 +1,127 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import axios from "axios";
-
+import Head from 'next/head'
+import styles from "./urgent.module.css";
 import { API_URL } from "../apiConfig";
 import UrgentTimer from '../Component/UrgentTimer/UrgentTimer';
 import UrgentTimerSy from '../Component/UrgentTimer/UrgentTimerSy';
+import MapPicker from '../Component/MapPicker/MapPicker';
 
-const initialData = [
-  { id: 1, name: 'John Doe', city:'', info:'', contact: 'john@example.com' },
-  { id: 2, name: 'Jane Doe', city:'', info:'', contact: 'jane@example.com' },
-];
+export default function Urgent() {
+  const [initialData, setInitialData] = useState([]);
+  const [showData, setShowData] = useState([]);
 
-  const getdata = async () => {
-    let { data } = await axios.get(API_URL + "urgent/");
+  const [searchTerm, setSearchTerm] = useState('');
+
+  useEffect(() => {
+    const getData = async () => {
+      let { data } = await axios.get(API_URL + "urgent/");
+      setInitialData(data);
+      setShowData(data.filter(item =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      ));
+    }
+    getData();
+  }, [searchTerm]);
+  
+  function AddData({ data, setData }) {
+    const [newData, setNewData] = useState({ name: '', phoneNumber: '', city:'', details:'' });
+  
+    const handleChange = (event) => {
+      setNewData({ ...newData, [event.target.name]: event.target.value });
+    };
+
+    let handleSubmit = async (event) => {
+      event.preventDefault();
+      setData([...data, { id: data.length + 1, ...newData }]);
+  
+      try {
+        await axios.post(API_URL + "urgent/", newData);
+      } catch (error) {
+        console.error(error);
+      }
+  
+      setNewData({ name: '', phoneNumber: '', city: '', details: '' });
+    };
+  
+    return (
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <input className={styles.input}
+          type="text"
+          name="name"
+          placeholder="الإسم"
+          value={newData.name}
+          onChange={handleChange}
+        />
+        <input className={styles.input}
+          id="phoneNumber"
+          type="text"
+          name="phoneNumber"
+          placeholder="هاتف"
+          value={newData.phoneNumber}
+          onChange={handleChange}
+        />
+         <input className={styles.input}
+          type="text"
+          name="city"
+          placeholder="المدينة"
+          value={newData.city}
+          onChange={handleChange}
+        />
+         <input className={styles.input}
+          type="text"
+          name="details"
+          placeholder="معلومات إضافية"
+          value={newData.details}
+          onChange={handleChange}
+        />
+        <button className={styles.button} type="submit">إضافة</button>
+      </form>
+    );
   }
-  getdata();
-
-function AddData({ data, setData }) {
-  const [newData, setNewData] = useState({ name: '', contact: '', city:'', info:'' });
-
-  const handleChange = (event) => {
-    setNewData({ ...newData, [event.target.name]: event.target.value });
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setData([...data, { id: data.length + 1, ...newData }]);
-    setNewData({ name: '', contact: '', city:'', info:''  });
-  };
-
-
-  return (
-    <form onSubmit={handleSubmit} className="tablertl">
-      <input
-        type="name"
-        name="name"
-        placeholder="الإسم"
-        value={newData.name}
-        onChange={handleChange}
-      />
-      <input
-        type="contact"
-        name="contact"
-        placeholder="هاتف"
-        value={newData.contact}
-        onChange={handleChange}
-      />
-       <input
-        type="city"
-        name="city"
-        placeholder="المدينة"
-        value={newData.contact}
-        onChange={handleChange}
-      />
-       <input
-        type="info"
-        name="info"
-        placeholder="معلومات إضافية"
-        value={newData.contact}
-        onChange={handleChange}
-      />
-      <button type="submit">إضافة</button>
-    </form>
-  );
-}
-
-function DataTable({ data }) {
-  return (
-    <table className="tablertl">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>الإسم</th>
-          <th>المدينة</th>
-          <th>هاتف</th>
-          <th>معلومات إضافية</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((item) => (
-          <tr key={item.id}>
-            <td>{item.id}</td>
-            <td>{item.name}</td>
-            <td>{item.city}</td>
-            <td>{item.contact}</td>
-            <td>{item.info}</td>
+  
+  function DataTable({ data }) {
+    return (
+      <table className={styles.table}>
+        <thead>
+          <tr className={styles.tr}>
+            <th className={styles.th}>#</th>
+            <th className={styles.th}>الإسم</th>
+            <th className={styles.th}>المدينة</th>
+            <th className={styles.th}>هاتف</th>
+            <th className={styles.th}>معلومات إضافية</th>
+          </tr>
+        </thead>
+        <tbody className={styles.tbody}>
+          {data.map((item) => (
+            <tr key={item.id} className={styles.tr}>
+              <td className={styles.td}>{item.id} </td>
+              <td className={styles.td}>{item.name}</td>
+              <td className={styles.td}>{item.city}</td>
+            <td className={styles.td}>{item.phoneNumber}</td>
+            <td className={styles.td}>{item.details}</td>
           </tr>
         ))}
       </tbody>
     </table>
   );
 }
+const [data, setData] = useState(initialData);
 
-export default function Home() {
-  const [data, setData] = useState(initialData);
-
-  return (
-    <div className='tablertl'>
-      <UrgentTimerSy></UrgentTimerSy>
-      <AddData data={data} setData={setData} />
-      <DataTable data={data} />
-      <UrgentTimer></UrgentTimer>
-    </div>
-  );
+return (
+  <div>
+    <UrgentTimerSy></UrgentTimerSy>
+    <h1 className={styles.h1s}>الموقع يضع المعلومات في أيادي المبادرات فقط</h1><h1 className={styles.warn}>وغير مسؤول عن الإستجابة للبلاغات</h1>
+    <h2>هذه الصفحة للمساعدة في تجميع المعلومات حول الضحايا الأحياء العالقين تحت الركام </h2>
+    <AddData data={data} setData={setData} />
+    <input className={styles.input}
+        type="text"
+        placeholder="بحث"
+        value={searchTerm}
+        onChange={e => setSearchTerm(e.target.value)}
+      />
+    <DataTable data={showData} />
+    <UrgentTimer className={styles.timer}></UrgentTimer>
+  </div>
+);
 }
