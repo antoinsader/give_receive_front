@@ -8,10 +8,12 @@ import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
-export default function Give() {
+export default function Give({ tags, cities }) {
   const [showData, setShowData] = useState([]);
   const [original, setOriginal] = useState([]);
   const [prev, setPrev] = useState([]);
+  const [alreadyFeedbacked, setAlreadyFeedbacked] = useState([]);
+  const [alreadyCalled, setAlreadyCalled] = useState([]);
 
   useEffect(() => {
     const func = async () => {
@@ -22,10 +24,33 @@ export default function Give() {
         ? JSON.parse(localStorage.getItem("give"))
         : [];
       setPrev(prevData);
-
       data.forEach((ele) => {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+        ele.isFeedbackable = false;
       });
+
+      const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+        ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+        : new Array();
+      setAlreadyCalled(alreadyCalledData);
+      Array.isArray(alreadyCalledData)
+        ? alreadyCalledData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = true;
+            });
+          })
+        : {};
+      const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+        ? JSON.parse(localStorage.getItem("feedbackedlist"))
+        : new Array();
+      setAlreadyFeedbacked(alreadyFeedbackedData);
+      Array.isArray(alreadyFeedbackedData)
+        ? alreadyFeedbackedData.forEach((e) => {
+            data.forEach((ele) => {
+              if (ele._id == e) ele.isFeedbackable = false;
+            });
+          })
+        : {};
       setOriginal(data);
 
       setShowData(data);
@@ -33,17 +58,35 @@ export default function Give() {
     func();
   }, []);
   const deleteItem = async (id) => {
-    const prevData = localStorage.getItem("give")
-      ? JSON.parse(localStorage.getItem("give"))
-      : [];
-    if (prevData.find((ee) => ee == id)) {
-      const { data } = await axios.post(API_URL + "give/delete", { _id: id });
-      const newStrg = prev.filter((el) => el != id);
-      localStorage.setItem("give", JSON.stringify(newStrg));
+    const { data } = await axios.post(API_URL + "give/delete", { _id: id });
+    const newStrg = prev.filter((el) => el != id);
+    localStorage.setItem("give", JSON.stringify(newStrg));
+    if (data) {
+      window.location.reload();
+    }
+  };
 
-      if (data) {
-        window.location.reload();
-      }
+  const markCalled = async (id) => {
+    alreadyCalled.push(id);
+    localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled));
+    window.location.reload();
+  };
+
+  const addFeedback = async (id) => {
+    const { data } = await axios.post(API_URL + "give/feedback", { _id: id });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
+    }
+  };
+
+  const addFlag = async (id) => {
+    const { data } = await axios.post(API_URL + "give/flag", { _id: id });
+    if (data) {
+      alreadyFeedbacked.push(id);
+      localStorage.setItem("feedbackedlist", JSON.stringify(alreadyFeedbacked));
+      window.location.reload();
     }
   };
 
@@ -51,7 +94,7 @@ export default function Give() {
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-          من قبل، قمت باضافة {prev.length} طلب، اذا تمت التلبية الرجاء ازالته
+          لديك عروض عدد : {prev.length} <br></br> اذا نفذت الكمية الرجاء الإزالة
         </p>
       ) : (
         ""
@@ -60,7 +103,7 @@ export default function Give() {
       <div className="givePageRoot" style={{}}>
         <NextSeo title="Syrian GIVE & GET " />
         <div className="addPanelWrap" style={{}}>
-          <AddPanel />
+          <AddPanel tags={tags} cities={cities} give />
         </div>
 
         <div className="cardsGlobalWrapper">
@@ -69,8 +112,13 @@ export default function Give() {
               original={original}
               title="التبرعات المتاحة"
               deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              addFlag={addFlag}
+              markCalled={markCalled}
+              alreadyFeedbacked={alreadyFeedbacked}
               showData={showData}
               setShowData={setShowData}
+              tags={tags}
               center
             />
           ) : (
@@ -80,4 +128,15 @@ export default function Give() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps() {
+  const resTags = await axios.get(API_URL + "Tags/getAll");
+  const resCities = await axios.get(API_URL + "City/getAll");
+  return {
+    props: {
+      tags: resTags.data,
+      cities: resCities.data,
+    },
+  };
 }

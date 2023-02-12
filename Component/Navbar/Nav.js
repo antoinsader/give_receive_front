@@ -1,22 +1,29 @@
 //In this code, we have two components: navdesktop and navmobile
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
+import axios from 'axios'
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
-import { tags } from "../../apiConfig";
+import { API_URL } from "../../apiConfig";
 
 const NavDesktop = () => (
   <nav className={styles.nav + " " + styles.navDesktop}>
     <Slogan />
     <ul>
       <li>
-        <Link href={"/"}> الرئيسية </Link>
+        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
       </li>
       <li>
-        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+        <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
+      </li>
+      <li>
+        <Link href={"/found"}>  عثرت على </Link>
+      </li>
+      <li>
+        <Link href={"/lost"}> مفقودات </Link>
       </li>
       <li>
         <Link href={"/give"}> تبرع </Link>
@@ -24,11 +31,14 @@ const NavDesktop = () => (
       <li>
         <Link href={"/receive"}> طلب </Link>
       </li>
+      <li>
+        <Link href={"/"}> الرئيسية </Link>
+      </li>
     </ul>
   </nav>
 );
 
-const NavMobile = () => {
+const NavMobile = ({tags}) => {
   const [MobileListOpen, setMobileListOpen] = useState(false);
   return (
     <nav className={styles.navMobile}>
@@ -48,16 +58,11 @@ const NavMobile = () => {
             </Link>
           </li>
           <li>
-            <Link href={"https://syr-shelters.onrender.com/"} onClick={() => setMobileListOpen(false)}> 
-              <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
-            </Link>
-          </li>
-          <li>
             <Link href={"/give"} onClick={() => setMobileListOpen(false)}>
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
             <ul className={styles.subMenu}>
-              {tags
+              {tags && tags
                 .filter((t) => t.showInSub)
                 .map((t, idx) => (
                   <Link
@@ -75,6 +80,12 @@ const NavMobile = () => {
               <a onClick={() => setMobileListOpen(false)}>طلب</a>
             </Link>
           </li>
+          <li>
+            <Link href={"https://syr-shelters.onrender.com/"} onClick={() => setMobileListOpen(false)}> 
+              <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
+            </Link>
+          </li>
+         
         </ul>
       </div>
     </nav>
@@ -82,10 +93,25 @@ const NavMobile = () => {
 };
 
 const Nav = () => {
+
+    //all tags and cities from the api
+    const [tags, setTags] = useState([]);
+    useEffect(() => {
+      const func = async () => {
+        try {
+          const resTags = await axios.get(API_URL + "Tags/getAll");
+          setTags(resTags.data);
+        } catch (ex) {
+          console.error("ex: ", ex);
+        }
+      };
+      func();
+    }, []);
+  
   return (
     <>
       <NavDesktop />
-      <NavMobile />
+      <NavMobile tags={tags} />
     </>
   );
 };
