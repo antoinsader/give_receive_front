@@ -8,7 +8,7 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [city, setCity] = useState("حلب");
+  const [city, setCity] = useState("");
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tagIdx, setTagIdx] = useState(0);
   const [flagged, setFlagged] = useState(0);
@@ -167,27 +167,16 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
           <label className={styles.form__label}>رقم الهاتف</label>
         </div>
 
-        <div className={styles.selectField}>
-          <label>المدينة</label>
-
-          <select
-            className={styles.select}
+        <div className={styles.form__group + " " + styles.field}>
+          <textarea
+            type="text"
             value={city}
-            onChange={(e) => {
-              setCity(e.target.value);
-            }}
-          >
-            {cities &&
-              cities.map((cit, idx) => (
-                <option
-                  key={idx}
-                  className={styles.option}
-                  value={cit.city_name}
-                >
-                  {cit.city_name}
-                </option>
-              ))}
-          </select>
+            onChange={(e) => setCity(e.target.value)}
+            className={styles.form__field}
+            placeholder="City"
+            required
+          />
+          <label className={styles.form__label}>المدينة</label>
         </div>
 
         <div className={styles.form__group + " " + styles.field}>
@@ -228,6 +217,7 @@ export default function Cards({ receive, lost, found, give, reclaim}) {
               phoneNumber == "" ||
               phoneNumber.length < 4 ||
               details == "" ||
+              city == "" ||
               loading
             }
             onClick={addForm}
