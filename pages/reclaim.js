@@ -119,13 +119,26 @@ export default function Reclaim({ tags, cities }) {
   );
 }
 
+
+
+
 export async function getStaticProps() {
-  const resTags = await axios.get(API_URL + "Tags/getAll");
-  const resCities = await axios.get(API_URL + "City/getAll");
+  let tags = [];
+  let cities = [];
+  try{
+    const resTags = await axios.get(API_URL + "Tags/getAll");
+    tags = resTags.data;
+    const resCities = await axios.get(API_URL + "City/getAll");
+    cities = resCities.data;
+
+  }catch{}
+  
+  
   return {
     props: {
-      tags: resTags.data,
-      cities: resCities.data,
+      tags,
+      cities,
     },
   };
 }
+

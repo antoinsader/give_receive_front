@@ -132,12 +132,21 @@ export default function Lost({ tags, cities }) {
 }
 
 export async function getStaticProps() {
-  const resTags = await axios.get(API_URL + "Tags/getByType/lostAndFound");
-  const resCities = await axios.get(API_URL + "City/getAll");
+  let tags = [];
+  let cities = [];
+  try{
+    const resTags = await axios.get(API_URL + "Tags/getByType/lostAndFound");
+    tags = resTags.data;
+    const resCities = await axios.get(API_URL + "City/getAll");
+    cities = resCities.data;
+
+  }catch{}
+  
+  
   return {
     props: {
-      tags: resTags.data,
-      cities: resCities.data,
+      tags,
+      cities,
     },
   };
 }
