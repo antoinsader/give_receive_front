@@ -10,6 +10,7 @@ export default function Suggestions() {
   return (
     <div className={styles.sugs}>
       <h5>بحث تلقائي</h5>
+      <div className={styles.questions}>
       {suggestions.map((ele, idx) => (
         <div className={styles.sug} key={idx}>
           <div>
@@ -21,6 +22,7 @@ export default function Suggestions() {
           </Link>
         </div>
       ))}
+    </div>
     </div>
   );
 }
