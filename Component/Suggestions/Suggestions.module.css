@@ -5,9 +5,15 @@
   flex-direction: column;
   direction: rtl;
 }
-
+.questions{
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 0;
+  justify-content: space-between;
+}
 .sug {
-  width: 90%;
+  list-style: none;
+  flex: 0 0 30%;
   background-color: white;
   border-radius: 10px;
   display: flex;
