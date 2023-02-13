@@ -104,8 +104,11 @@ const NavMobile = ({ tags }) => {
           </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
-              {" "}
-              البحث عن المفقودين{" "}
+              <a onClick={() => setMobileListOpen(false)}>
+              البحث عن المفقودين
+
+              </a>
+
             </Link>
           </li>
           <li>
