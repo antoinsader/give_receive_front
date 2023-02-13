@@ -6,7 +6,6 @@ import { NextSeo } from "next-seo";
 
 import { API_URL } from "../apiConfig";
 import Cards from "../Component/Cards/Cards";
-import AddPanel from "../Component/AddPanel/AddPanel";
 
 // Component to hold all the related cards based on the users request.
 export default function Related({ type, city, tags }) {
@@ -100,6 +99,8 @@ export default function Related({ type, city, tags }) {
       )}
 
       <div className="givePageRoot" style={{}}>
+        <NextSeo title="Syrian GIVE & GET " />
+
         <div className="cardsGlobalWrapper">
           {showData ? (
             <Cards
