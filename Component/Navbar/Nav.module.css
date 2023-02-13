@@ -150,3 +150,67 @@
   }
 }
 
+@media only screen and (max-width: 900px) {
+  .navDesktop {
+  display: none;
+  }
+  .navMobile {
+  display: flex;
+  z-index: 9999999999999;
+  height: 80px;
+  }
+  .mobList {
+  height: 100vh;
+  background: white;
+  box-shadow: 1px 0px 7px rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70%;
+  max-width: 400px;
+  z-index: 200;
+  transform: translateX(-105%);
+  transition: transform 0.3s ease-out;
+  }
+  .mobList.open {
+  transform: translateX(0);
+  }
+  .close {
+  position: absolute;
+  top: 1%;
+  right: 1%;
+  font-size: 30px;
+  }
+  .mobList ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 20%;
+  }
+  .mobList ul li {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  width: 100%;
+  border-bottom: 1px solid #0000002e;
+  }
+  .mobList ul li a {
+  font-weight: 500;
+  }
+  
+  .subMenu {
+  padding-top: 5px !important;
+  }
+  .lidanger {
+    max-width:max-content;
+    max-height: max-content;
+    border: 1px;
+  }
+  .dropdown .subMenu {
+    display: none;
+  }
+  
+  .dropdown:hover .subMenu {
+    display: flex;
+  }
+  }
