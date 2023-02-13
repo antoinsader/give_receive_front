@@ -83,7 +83,7 @@ export default function Reclaim({ tags, cities }) {
     <div style={{ width: "100%" }}>
       {prev && prev.length > 0 ? (
         <p className="notice">
-                   لديك شكاوي عدد : {prev.length}  <br></br> اذا تم الحل الرجاء الإزالة
+                   لديك شكاوى عدد : {prev.length}  <br></br> اذا تم الحل الرجاء الإزالة
         </p>
       ) : (
         ""
@@ -99,7 +99,7 @@ export default function Reclaim({ tags, cities }) {
           {showData ? (
             <Cards
               original={original}
-              title="شكاوي وفساد"
+              title="شكاوى وفساد"
               deleteItem={deleteItem}
               addFeedback={addFeedback}
               addFlag={addFlag}

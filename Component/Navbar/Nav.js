@@ -17,7 +17,7 @@ const NavDesktop = () => (
         <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
       </li>
       <li>
-        <Link href={"/reclaim"}> شكاوي </Link>
+        <Link href={"/reclaim"}> شكاوى </Link>
       </li>
       <li>
         <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
@@ -99,7 +99,7 @@ const NavMobile = ({ tags }) => {
 
           <li>
             <Link href={"/reclaim"} onClick={() => setMobileListOpen(false)}>
-              <a onClick={() => setMobileListOpen(false)}> شكاوي</a>
+              <a onClick={() => setMobileListOpen(false)}> شكاوى</a>
             </Link>
           </li>
           <li>
