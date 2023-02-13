@@ -145,8 +145,8 @@ export async function getStaticProps() {
   
   return {
     props: {
-      tags: resTags.data,
-      cities: resCities.data,
+      tags,
+      cities,
     },
   };
 }
