@@ -63,6 +63,9 @@ If you have any question about this, please ask @Emil, @Shawky or @Tony
 
 
 ## Pages
+PLEASE DO NOT ADD ANY .css, .module.css TO THE pages FOLDER. According to next.js, only page components are allowed in the pages folder.
+PLEASE do not change the name of the files. THANKS!
+
 The project is using Next JS and the following is a quick overview:
 
 **index.js:** 
@@ -116,13 +119,6 @@ This component shows the "insertion" form with the search panel inside it.
 The cards component is showing the data in the form of cards. 
 We are passing:
 	
-## Testing Deployment
-When you push your code to the `testing` or `pre-testing` it will be atuomatically deployed to the following URLs respectively `https://givereceivetest.onrender.com` `https://givereceive-beta.onrender.com` Also you can make a PR to the `pre-testing` branch your app will be deployed `https://givereceive-beta-pr-[pr-number].onrender.com`
-
-
- - Original: the original data that will not be filtered
- - showData: the data that will be filtered 
- - deleteItem: is a function that is triggered when user delete a service. 
 
 ## If you have any problems
 Please do not hesitate to contact the team on the team's discord server.

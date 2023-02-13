@@ -118,8 +118,8 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
           <button className="btn" onClick={() => setMobileCollapse(true)}>
             {give ? <h1>تبرع: </h1> : ""}
             {receive ? <h1>تسجيل مساعدة </h1> : ""}
-            {lost ? <h1>تسجيل غرض مفقود </h1> : ""}
-            {found ? <h1>تسجيل غرض عثرت عليه </h1> : ""}
+            {lost ? <h1>تسجيل مادة مفقودة </h1> : ""}
+            {found ? <h1>تسجيل مادة عثرت عليها </h1> : ""}
             {reclaim ? <h1>تسجيل شكوى </h1> : ""}
           </button>
         </div>
@@ -129,8 +129,8 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
         <div>
           {give ? <h1>تبرع: </h1> : ""}
           {receive ? <h1>طلب مساعدة: </h1> : ""}
-          {found ? <h1>تسجيل غرض عثرت عليه: </h1> : ""}
-          {lost ? <h1>تسجيل غرض مفقود: </h1> : ""}
+          {found ? <h1>تسجيل مادة عثرت عليها: </h1> : ""}
+          {lost ? <h1>تسجيل مادة مفقودة: </h1> : ""}
           {reclaim ? <h1>تسجيل شكوى </h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
@@ -184,7 +184,7 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
         </div>
 
         <div className={styles.tags}>
-          <p>ماذا تخص المادة ؟</p>
+          <p>بمَ تتعلق المادة؟</p>
           {tags &&
             tags.map((ele, idx) => (
               <div

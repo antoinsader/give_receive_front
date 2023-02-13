@@ -17,7 +17,7 @@ const NavDesktop = () => (
         <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
       </li>
       <li>
-        <Link href={"/reclaim"}> شكاوي </Link>
+        <Link href={"/reclaim"}> شكاوى </Link>
       </li>
       <li>
         <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
@@ -59,12 +59,12 @@ const NavMobile = ({ tags }) => {
         />
         <ul>
           <li>
-            <Link href={"/"} onClick={() => setMobileListOpen(false)}>
+            <Link href={"/"}>
               <a onClick={() => setMobileListOpen(false)}>رئيسية</a>
             </Link>
           </li>
           <li>
-            <Link href={"/give"} onClick={() => setMobileListOpen(false)}>
+            <Link href={"/give"}>
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
             <ul className={styles.subMenu}>
@@ -72,11 +72,7 @@ const NavMobile = ({ tags }) => {
                 tags
                   .filter((t) => t.showInSub)
                   .map((t, idx) => (
-                    <Link
-                      key={idx}
-                      href={`/give?tag=${t.id}`}
-                      onClick={() => setMobileListOpen(false)}
-                    >
+                    <Link key={idx} href={`/give?tag=${t.id}`}>
                       <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
                     </Link>
                   ))}
@@ -89,23 +85,19 @@ const NavMobile = ({ tags }) => {
           </li>
 
           <li>
-            <Link
-              href={"https://syr-shelters.onrender.com/"}
-              onClick={() => setMobileListOpen(false)}
-            >
+            <Link href={"https://syr-shelters.onrender.com/"}>
               <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
             </Link>
           </li>
 
           <li>
-            <Link href={"/reclaim"} onClick={() => setMobileListOpen(false)}>
+            <Link href={"/reclaim"}>
               <a onClick={() => setMobileListOpen(false)}> شكاوي</a>
             </Link>
           </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
-              {" "}
-              البحث عن المفقودين{" "}
+              <a onClick={() => setMobileListOpen(false)}>البحث عن المفقودين</a>
             </Link>
           </li>
           <li>
@@ -129,12 +121,6 @@ const NavMobile = ({ tags }) => {
         </ul>
       </div>
     </nav>
-  );
-};
-
-const Iframe = () => {
-  return (
-    <iframe src="https://www.example.com/" width="100%" height="100%"></iframe>
   );
 };
 
