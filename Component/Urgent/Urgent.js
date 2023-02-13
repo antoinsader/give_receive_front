@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import styles from "../styles/urgent.module.css";
-
-import { API_URL } from "../apiConfig";
-import UrgentTimer from "../Component/UrgentTimer/UrgentTimer";
-import UrgentTimerSy from "../Component/UrgentTimer/UrgentTimerSy";
-import moment from "moment";
 import "moment/locale/ar";
+import moment from "moment";
+
+import styles from "./urgent.module.css";
+import { API_URL } from "../../apiConfig";
+import UrgentTimer from "../UrgentTimer/UrgentTimer";
+import UrgentTimerSy from "../UrgentTimer/UrgentTimerSy";
 
 const arabicMonths = [
   "كانون الثاني",
