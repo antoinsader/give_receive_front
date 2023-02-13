@@ -9,7 +9,7 @@ import Cards from "../Component/Cards/Cards";
 import AddPanel from "../Component/AddPanel/AddPanel";
 
 // Component to hold all the related cards based on the users request.
-export default function Related({ type, city }) {
+export default function Related({ type, city, tags }) {
   // Array is to store the data that will be shown to the user.
   const [showData, setShowData] = useState([]);
   // Array to save the original data without filters.
@@ -88,4 +88,37 @@ export default function Related({ type, city }) {
       window.location.reload();
     }
   };
+  return (
+    <div style={{ width: "100%" }}>
+      {prev && prev.length > 0 ? (
+        <p className="notice">
+          لديك طلبات عدد : {prev.length} <br></br> اذا تمت التلبية الرجاء
+          الإزالة
+        </p>
+      ) : (
+        ""
+      )}
+
+      <div className="givePageRoot" style={{}}>
+        <div className="cardsGlobalWrapper">
+          {showData ? (
+            <Cards
+              original={original}
+              deleteItem={deleteItem}
+              addFeedback={addFeedback}
+              markCalled={markCalled}
+              addFlag={addFlag}
+              title={reqType === "Donations" ? "التبرعات المتاحة" : "طلبات من محتاجين للمساعدة"}
+              showData={showData}
+              setShowData={setShowData}
+              tags={tags}
+              center
+            />
+          ) : (
+            <p> الرجاء الانتظار !</p>
+          )}
+        </div>
+      </div>
+    </div>
+  )
 }
