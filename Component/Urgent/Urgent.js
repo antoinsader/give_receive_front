@@ -3,7 +3,7 @@ import axios from "axios";
 import "moment/locale/ar";
 import moment from "moment";
 
-import styles from "./urgent.module.css";
+import styles from "./Urgent.module.css";
 import { API_URL } from "../../apiConfig";
 import UrgentTimer from "../UrgentTimer/UrgentTimer";
 import UrgentTimerSy from "../UrgentTimer/UrgentTimerSy";
