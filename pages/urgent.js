@@ -1,6 +1,7 @@
 import React, { useState,useEffect } from 'react';
 import axios from "axios";
-import styles from "./urgent.module.css";
+import "../styles/urgent.css";
+
 import { API_URL } from "../apiConfig";
 import UrgentTimer from '../Component/UrgentTimer/UrgentTimer';
 import UrgentTimerSy from '../Component/UrgentTimer/UrgentTimerSy';
