@@ -63,7 +63,14 @@ const NavMobile = ({ tags }) => {
               <a onClick={() => setMobileListOpen(false)}>رئيسية</a>
             </Link>
           </li>
-          <li>
+          <li className={styles.lidanger}>
+            <Link href={"/urgent"}>
+              <a onClick={() => setMobileListOpen(false)}>
+                إبلاغ عن شخص تحت الأنقاض
+              </a>
+            </Link>
+          </li>
+          <li className={styles.dropdown}>
             <Link href={"/give"}>
               <a onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
@@ -108,14 +115,6 @@ const NavMobile = ({ tags }) => {
           <li>
             <Link href={"/lost"}>
               <a onClick={() => setMobileListOpen(false)}>مفقودات </a>
-            </Link>
-          </li>
-
-          <li className={styles.lidanger}>
-            <Link href={"/urgent"}>
-              <a onClick={() => setMobileListOpen(false)}>
-                إبلاغ عن شخص تحت الأنقاض
-              </a>
             </Link>
           </li>
         </ul>

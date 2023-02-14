@@ -111,7 +111,7 @@ export default function SearchPanel({ original, cities, setShowData, tags }) {
             ))}
         </div>
       </div>
-      <div>
+      <div className={styles.form_wrapper}>
         <p>البحث عن كلمة </p>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -122,7 +122,6 @@ export default function SearchPanel({ original, cities, setShowData, tags }) {
             placeholder="كلمة"
             required
           />
-          <label className={styles.form__label}>كلمة </label>
         </div>
       </div>
     </div>
