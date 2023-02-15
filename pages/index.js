@@ -20,7 +20,7 @@ export default function Home() {
     </Head>
 
       <div className="homeMainDiv">
-        <NextSeo title="Syrian GIVE & GET" description="Syrian GIVE & GET." />
+        <NextSeo title="Syrian GIVE & Receive" description="Syrian GIVE & Receive." />
         <div className="homeRoot" style={{ backgroundImage: "url('bg.webp')" }}>
           <div className="homeWhiteBg">
             <Header />

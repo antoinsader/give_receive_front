@@ -6,7 +6,7 @@ const Slogan = ({ mobile }) => {
       <h1 className={styles.title}>
         <Link href={"/"}>
           <a>
-            Syrian <span> GIVE & GET </span>
+            Syrian <span> GIVE & Receive </span>
           </a>
         </Link>
       </h1>
