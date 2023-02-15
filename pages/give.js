@@ -101,7 +101,7 @@ export default function Give({ tags, cities }) {
       )}
 
       <div className="givePageRoot" style={{}}>
-        <NextSeo title="Syrian GIVE & GET " />
+        <NextSeo title="Syrian GIVE & Receive " />
         <div className="addPanelWrap" style={{}}>
           <AddPanel tags={tags} cities={cities} give />
         </div>

@@ -101,7 +101,7 @@ export default function Found({ tags, cities }) {
       )}
 
       <div className="foundPageRoot" style={{}}>
-      <NextSeo title="Syrian GIVE & GET " />
+      <NextSeo title="Syrian GIVE & Receive " />
         <div className="addPanelWrap" style={{}}>
           <AddPanel tags={tags} cities={cities} found />
         </div>

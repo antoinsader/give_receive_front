@@ -102,7 +102,7 @@ export default function Lost({ tags, cities }) {
       )}
 
       <div className="lostPageRoot" style={{}}>
-      <NextSeo title="Syrian GIVE & GET " />
+      <NextSeo title="Syrian GIVE & Receive " />
         <div className="addPanelWrap" style={{}}>
           <AddPanel tags={tags} cities={cities} lost />
         </div>

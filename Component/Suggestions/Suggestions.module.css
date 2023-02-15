@@ -30,3 +30,8 @@
   padding: 15px;
   cursor: pointer;
 }
+@media only screen and (max-width: 900px) {
+  .questions{
+    display: block;
+  }
+}
