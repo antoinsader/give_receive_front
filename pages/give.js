@@ -14,11 +14,13 @@ export default function Give({ tags, cities }) {
   const [prev, setPrev] = useState([]);
   const [alreadyFeedbacked, setAlreadyFeedbacked] = useState([]);
   const [alreadyCalled, setAlreadyCalled] = useState([]);
+  const [myCount, setMyCount] = useState(0);
 
   useEffect(() => {
     const func = async () => {
       let { data } = await axios.get(API_URL + "give/");
       data = data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      var mycount = 0;
 
       const prevData = localStorage.getItem("give")
         ? JSON.parse(localStorage.getItem("give"))
@@ -28,7 +30,6 @@ export default function Give({ tags, cities }) {
         if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
         ele.isFeedbackable = false;
       });
-
       const alreadyCalledData = localStorage.getItem("alreadycalledlist")
         ? JSON.parse(localStorage.getItem("alreadycalledlist"))
         : new Array();
@@ -52,7 +53,7 @@ export default function Give({ tags, cities }) {
         })
         : {};
       setOriginal(data);
-
+      setMyCount(mycount)
       setShowData(data);
     };
     func();
@@ -92,9 +93,9 @@ export default function Give({ tags, cities }) {
 
   return (
     <div style={{ width: "100%" }}>
-      {prev && prev.length > 0 ? (
+      {prev && myCount > 0 ? (
         <p className="notice">
-          لديك عروض عدد : {prev.length} <br></br> اذا نفذت الكمية الرجاء الإزالة
+          لديك عروض عدد : {myCount} <br></br> اذا نفذت الكمية الرجاء الإزالة
         </p>
       ) : (
         ""
