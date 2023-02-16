@@ -1,0 +1,41 @@
+.paginatorbutton {
+    background-color: dodgerblue;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .paginatorbutton:hover {
+    background-color: lightblue;
+  }
+  
+  .currentpage {
+    background-color: lightblue;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  @media screen and (max-width: 600px) {
+    .paginatorbutton,
+    .currentpage {
+      font-size: 14px;
+      padding: 8px 16px;
+      margin: 2px 1px;
+    }
+  }
+  

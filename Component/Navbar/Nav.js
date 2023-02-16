@@ -1,51 +1,59 @@
-//In this code, we have two components: navdesktop and navmobile
-
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 
-const NavDesktop = () => (
-  <nav className={styles.nav + " " + styles.navDesktop}>
-    <Slogan />
-    <ul>
-      <li className={styles.lidanger}>
-        <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
-      </li>
-      <li>
-        <Link href={"/reclaim"}> شكاوى </Link>
-      </li>
-      <li>
-        <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
-      </li>
-      <li>
-        <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
-      </li>
-      <li>
-        <Link href={"/found"}> موجودات </Link>
-      </li>
-      <li>
-        <Link href={"/lost"}> مفقودات </Link>
-      </li>
-      <li>
-        <Link href={"/give"}> تبرع </Link>
-      </li>
-      <li>
-        <Link href={"/receive"}> طلب </Link>
-      </li>
-      <li>
-        <Link href={"/"}> الرئيسية </Link>
-      </li>
-    </ul>
-  </nav>
-);
+const NavDesktop = () => {
+  const router = useRouter();
+  const currentPath = router.pathname;
+
+  return (
+    <nav className={styles.nav + " " + styles.navDesktop}>
+      <Slogan />
+      <ul>
+        <li className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger}>
+          <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
+        </li>
+        <li className={currentPath === "/reclaim" ? styles.active : ""}>
+          <Link href={"/reclaim"}> شكاوى </Link>
+        </li>
+        <li className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""}>
+          <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+        </li>
+        <li className={currentPath === "https://earthquake23.info/" ? styles.active : ""}>
+          <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
+        </li>
+        <li className={currentPath === "/found" ? styles.active : ""}>
+          <Link href={"/found"}> موجودات </Link>
+        </li>
+        <li className={currentPath === "/lost" ? styles.active : ""}>
+          <Link href={"/lost"}> مفقودات </Link>
+        </li>
+        <li className={currentPath === "/give" ? styles.active : ""}>
+          <Link href={"/give"}> تبرع </Link>
+        </li>
+        <li className={currentPath === "/receive" ? styles.active : ""}>
+          <Link href={"/receive"}> طلب </Link>
+        </li>
+        <li className={currentPath === "/" ? styles.active : ""}>
+          <Link href={"/"}> الرئيسية </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+}
 
 const NavMobile = ({ tags }) => {
   const [MobileListOpen, setMobileListOpen] = useState(false);
+
+  const router = useRouter();
+  const currentPath = router.pathname;
+
   return (
     <nav className={styles.navMobile}>
       <IoMenu onClick={() => setMobileListOpen(true)} />
@@ -60,19 +68,23 @@ const NavMobile = ({ tags }) => {
         <ul>
           <li>
             <Link href={"/"}>
-              <a onClick={() => setMobileListOpen(false)}>رئيسية</a>
+              <a
+                className={currentPath === "/" ? styles.active : ""}
+                onClick={() => setMobileListOpen(false)}
+              >
+                رئيسية</a>
             </Link>
           </li>
           <li className={styles.lidanger}>
             <Link href={"/urgent"}>
-              <a onClick={() => setMobileListOpen(false)}>
+              <a className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger} onClick={() => setMobileListOpen(false)}>
                 إبلاغ عن شخص تحت الأنقاض
               </a>
             </Link>
           </li>
           <li className={styles.dropdown}>
             <Link href={"/give"}>
-              <a onClick={() => setMobileListOpen(false)}>تبرع</a>
+              <a className={currentPath === "/give" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>تبرع</a>
             </Link>
             <ul className={styles.subMenu}>
               {tags &&
@@ -87,34 +99,34 @@ const NavMobile = ({ tags }) => {
           </li>
           <li>
             <Link href={"/receive"}>
-              <a onClick={() => setMobileListOpen(false)}>طلب</a>
+              <a className={currentPath === "/receive" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>طلب</a>
             </Link>
           </li>
 
           <li>
             <Link href={"https://syr-shelters.onrender.com/"}>
-              <a onClick={() => setMobileListOpen(false)}>ملاجئ</a>
+              <a className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>ملاجئ</a>
             </Link>
           </li>
 
           <li>
             <Link href={"/reclaim"}>
-              <a onClick={() => setMobileListOpen(false)}> شكاوي</a>
+              <a className={currentPath === "/reclaim" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> شكاوي</a>
             </Link>
           </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
-              <a onClick={() => setMobileListOpen(false)}>البحث عن المفقودين</a>
+              <a className={currentPath === "https://earthquake23.info/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>البحث عن المفقودين</a>
             </Link>
           </li>
           <li>
             <Link href={"/found"}>
-              <a onClick={() => setMobileListOpen(false)}> موجودات</a>
+              <a className={currentPath === "/found" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> موجودات</a>
             </Link>
           </li>
           <li>
             <Link href={"/lost"}>
-              <a onClick={() => setMobileListOpen(false)}>مفقودات </a>
+              <a className={currentPath === "/lost" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>مفقودات </a>
             </Link>
           </li>
         </ul>

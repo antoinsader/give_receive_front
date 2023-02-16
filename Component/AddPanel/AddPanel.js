@@ -12,6 +12,7 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tagIdx, setTagIdx] = useState(0);
   const [flagged, setFlagged] = useState(0);
+  const [submitted, setSubmitted] = useState(0);
   const [feedbacked, setFeedbacked] = useState(0);
   const [loading, setLoading] = useState(false);
 
@@ -33,7 +34,7 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
 
     try {
       setLoading(true);
-
+      setSubmitted(true);
       if (receive) {
         const { data } = await axios.post(API_URL + "receive/", body);
         if (data._id) {
@@ -43,7 +44,6 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
             : [];
           prevData.push(data._id);
           localStorage.setItem("receive", JSON.stringify(prevData));
-          window.location.reload();
         }
       } else if (found) {
         const { data } = await axios.post(API_URL + "found/", body);
@@ -54,7 +54,6 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
             : [];
           prevData.push(data._id);
           localStorage.setItem("found", JSON.stringify(prevData));
-          window.location.reload();
         }
     } else if (lost) {
       const { data } = await axios.post(API_URL + "lost/", body);
@@ -65,7 +64,6 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
           : [];
         prevData.push(data._id);
         localStorage.setItem("lost", JSON.stringify(prevData));
-        window.location.reload();
       }
     } else if (reclaim) {
       const { data } = await axios.post(API_URL + "reclaim/", body);
@@ -76,7 +74,6 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
           : [];
         prevData.push(data._id);
         localStorage.setItem("reclaim", JSON.stringify(prevData));
-        window.location.reload();
       }
     } else {
         const { data } = await axios.post(API_URL + "give/", body);
@@ -86,7 +83,6 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
             : [];
           prevData.push(data._id);
           localStorage.setItem("give", JSON.stringify(prevData));
-          window.location.reload();
         }
       }
       setLoading(false);
@@ -209,7 +205,7 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
               phoneNumber.length < 4 ||
               details == "" ||
               city == "" ||
-              loading
+              loading || submitted
             }
             onClick={addForm}
             className="btn"
