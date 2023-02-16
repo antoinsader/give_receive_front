@@ -1,31 +1,29 @@
 import Link from "next/link";
+import React, { useEffect, useState } from "react";
 
 import styles from "./Header.module.css";
+import axios from "axios";
+import Card from "../Card/Card";
+
+const API_URL = 'https://syrgiveapi-test.onrender.com/'
 
 const Header = () => {
+  const [SearchQuery, SetSearchQuery] = useState("")
+  const [DataByQuery,SetDataByQuery] = useState([])
+  const HandleSearchBtn = async() =>{
+    let search_query = SearchQuery.replace(/\s+/g, "-")
+    await axios.get(`${API_URL}receive/${search_query}`).then(res => SetDataByQuery(res.data)).then(()=>SetSearchQuery(""))
+  }
   return (
     <div className={styles.header}>
-      <h1 className={styles.title}>
-      أعطِ وخذ هو موقع يصل بين من يريد تقديم المساعدة ومن يحتاجها
-        </h1>
-      <p className={styles.description}>
-      إذا كنت متبرعاً لديك خياران: إما الضغط على زر (تبرع) لتضيف الخدمة التي تريد التبرع بها، أو الضغط على (طلب) لتبحث عن طلب تستطيع تلبيته.
-
-
-        </p>
-      <p className={styles.description}>
-      إذا كنت محتاجاً لديك خياران: إما الضغط على زر(طلب) لتطلب خدمة ما، أو الضغط على زر (تبرع) لتبحث عن متبرع يلبي طلبك.
-
-
-        </p>
-      <div style={{ display: "flex" }}>
-        <Link href="/give">
-          <button className={"btn " + styles.btn}> تبرع</button>
-        </Link>
-        <Link href="/receive">
-          <button className={"btn " + styles.btn}> طلب</button>
-        </Link>
+      <h1 className={styles.title}>أعطِ وخذ هو موقع يصل بين من يريد تقديم المساعدة ومن يحتاجها</h1>
+      <div className={styles.searchArea}>
+          <input type="text" className={styles.searchBar} value={SearchQuery} onChange={(e)=>SetSearchQuery(e.target.value)} />
+          <button  onClick={HandleSearchBtn}>بحث</button>
       </div>
+      <ul>
+        {DataByQuery.length > 0 ? DataByQuery.map((item) => (<Card key={item._id} data={item} type={"RECIEVE"} /> )) : (<div><p>لا يوجد نتائج </p></div>)}
+      </ul>
     </div>
   );
 };

@@ -7,7 +7,7 @@ import Head from 'next/head'
 
 import Header from "../Component/Header/Header";
 import Suggestions from "../Component/Suggestions/Suggestions";
-
+import LatestSection from "../Component/LatestSection/LatestSection";
 export default function Home() {
   return (
     <>
@@ -21,15 +21,9 @@ export default function Home() {
 
       <div className="homeMainDiv">
         <NextSeo title="Syrian GIVE & Receive" description="Syrian GIVE & Receive." />
-        <div className="homeRoot" style={{ backgroundImage: "url('bg.webp')" }}>
-          <div className="homeWhiteBg">
-            <Header />
-            <div className="scroll-down-arrow-container">
-              <FaArrowDown className="scroll-down-arrow" />
-            </div>
-          </div>
-        </div>
-        <Suggestions />
+        <Header />
+        <hr/>
+        <LatestSection type={"GIVE"} count={10} />
       </div>
     </>
   );
