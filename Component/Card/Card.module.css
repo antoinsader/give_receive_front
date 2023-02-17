@@ -1,3 +1,133 @@
 .cardContainer{
     background: #fafafa;
+    width: 350px;
+    margin-right: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: white;
+  transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  border: 1px solid #e7ebf0;
 }
+.tags{
+    list-style: none;
+    display: flex;
+}
+.city {
+    color: "#FF8C00";
+  }
+
+.divfeedback {
+    Display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+  }
+  .deletebtn {
+    width: 100%;
+    display: block;
+    align-self: center;
+    justify-self: center;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 9px;
+    margin-top: 1%;
+    padding: 15px;
+  }
+  
+  .feedbackbtn {
+    display: flex;
+    width: 55px;
+    height: 55px;
+    line-height: 20px;
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    color: white;
+    background: dodgerblue;
+    cursor: pointer;
+    box-shadow: 0 0 3px gray;
+    font-weight: bold;
+  }
+  
+  .feedbackcounter {
+    display: flex;
+    justify-content: space-between;
+    width: 55px;
+    height: 55px;
+    line-height: 20px;
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    color: white;
+    background: dodgerblue;
+    opacity: 0.6;
+    box-shadow: 0 0 3px gray;
+    font-weight: bold;
+  }
+  
+  .flagbtn {
+    display: flex;
+    width: 55px;
+    height: 55px;
+    line-height: 20px;
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    color: white;
+    background: black;
+    cursor: pointer;
+    box-shadow: 0 0 3px gray;
+    font-weight: bold;
+  }
+  
+  .flagcounter {
+    display: flex;
+    width: 55px;
+    height: 55x;
+    line-height: 20px;
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    color: white;
+    background: black;
+    opacity: 0.6;
+    box-shadow: 0 0 3px gray;
+    font-weight: bold;
+  }
+  
+  .iconsContainer {
+    display: flex;
+    text-align: center;
+    margin-top: 15px;
+    text-align: center;
+  }
+  
+  .icons {
+    margin-left: 2px;
+  }
+  
+  .call {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: dodgerblue;
+    color: white;
+    font-size: 20px;
+    border-radius: 9px;
+    padding: 15px;
+    cursor: pointer;
+    margin-top: 1%;
+    margin-bottom: 5px;
+  }
+  .buttonsContainer {
+    display: flex;
+    justify-content: space-around;
+  }
+  .divfeedback {
+    Display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+  }
+  .title {
+    margin-bottom: 0px;
+    margin-top: 0px;
+  }

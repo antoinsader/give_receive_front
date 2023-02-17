@@ -110,7 +110,8 @@ p {
   width: 100%;
   z-index: 0;
   display: flex;
-  margin: 0 auto;
+  margin: 0 ;
+  padding: 0;
   flex-wrap: nowrap;
   align-items: center;
   height: 100%;
@@ -128,6 +129,10 @@ p {
 .homeRoot {
   height: 88vh;
   width: 100vw !important;
+
+}
+.homeMainDiv{
+
 }
 .homeMainDiv .myBg {
   position: absolute;

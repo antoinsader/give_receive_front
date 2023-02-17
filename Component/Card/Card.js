@@ -50,11 +50,12 @@ const Card = ({data,type}) => {
 
   return (
     <div className={styles.cardContainer}>
-        <h2>{data.title}</h2>
-        <h4>{data.city}</h4>
+
+        <h2 className={styles.title}>{data.title}</h2>
+        <h4 className={styles.city}>{data.city}</h4>
         <p>{data.details}</p>
         <span>{FormatDate(data.createdAt)}</span>
-        <ul>
+        <ul className={styles.tags}>
         {data.tags.map((tag, index) => (
           <li key={index}>{tag}</li>
         ))}
@@ -64,13 +65,13 @@ const Card = ({data,type}) => {
           {
             type === 'RECIEVE'?(
               <div className={styles.divfeedback}>
-                  <button disabled={!isCalledBefore}  onClick={isCalledBefore && !isFeedBackedBefore ? () => addFeedback() : () => {}}>
+                  <button disabled={!isCalledBefore} className={isCalledBefore && !isFeedBackedBefore ? styles.feedbackbtn : styles.feedbackcounter} onClick={isCalledBefore && !isFeedBackedBefore ? () => addFeedback() : () => {}}>
                       <div className={styles.iconsContainer}>
                         <BiLike className={styles.icons} />
                         <div>{FeedBackCount}</div>
                       </div>
                   </button>
-                  <button disabled={!isCalledBefore} onClick={isCalledBefore && !isFeedBackedBefore ? () => addFlag() : () => {}}>
+                  <button disabled={!isCalledBefore} className={isCalledBefore && !isFeedBackedBefore ? styles.flagbtn : styles.flagcounter} onClick={isCalledBefore && !isFeedBackedBefore ? () => addFlag() : () => {}}>
                       <div className={styles.iconsContainer}>
                           <BiDislike className={styles.icons} />
                           <div>{FlagCount}</div>
@@ -82,7 +83,8 @@ const Card = ({data,type}) => {
           }
         
 
-        <button onClick={()=>MakeCall()}>اتصال</button>
+        <button className={styles.call} onClick={()=>MakeCall()}>اتصال <BiPhoneCall /></button>
+        <button className={styles.deletebtn}>ازالة<BiTrash /></button>
     </div>
   )
 }
