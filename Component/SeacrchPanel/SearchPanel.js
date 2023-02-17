@@ -65,7 +65,7 @@ export default function SearchPanel({ searchData, setShowData }) {
     setCities(cities);
     setTags(tags);
     setShowData(newAr);
-  }, [    arLen,    artgLen,    qry,    searchData,    citiesSelected,    tagsSelected,    panelSearchData,  ]);
+  }, [    artgLen,    qry,    searchData,    citiesSelected,    tagsSelected,    panelSearchData,  ]);
 
   useEffect(() => {
     if (tags && tags.length > 0) {
