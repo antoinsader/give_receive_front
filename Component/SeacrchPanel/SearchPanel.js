@@ -1,85 +1,74 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-
 import { API_URL } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
 
 export default function SearchPanel({ searchData, setShowData }) {
-  //This is an array of cities selected by the filter
   const [citiesSelected, setCitiesSelected] = useState([]);
-  //This is the array of tags that are selected by the filter
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tags, setTags] = useState([]);
   const [cities, setCities] = useState([]);
   const [panelSearchData, setPanelSearchData] = useState(searchData);
-  //The next two counters are just for triggering use effects when the citiesSelected or tagsSelected change
-  const [arLen, setArLen] = useState(0);
   const [artgLen, setArtgLen] = useState(0);
-  //qry is just a string that user types in the third filter
   const [qry, setQry] = useState("");
-  //This hook to find query parameters passed in the URL
   const router = useRouter();
   const { query } = router;
 
-  //This function is when user select a city
   const addCitToSrch = (ele) => {
-    const newAr = citiesSelected;
-    if (citiesSelected.find((e) => e == ele)) {
-      const idx = citiesSelected.indexOf(ele);
-      newAr.splice(idx, 1);
-    } else {
-      newAr.push(ele);
-    }
-
-    setArLen(newAr.length);
-    setCitiesSelected(newAr);
+    setCitiesSelected((selectedCities) => [...selectedCities, ele]);
   };
 
-  //Function to add selected tag to selectedTag array
   const addTagToSrch = (ele) => {
-    const newAr = tagsSelected;
-    if (tagsSelected.find((e) => e == ele)) {
-      const idx = tagsSelected.indexOf(ele);
-      newAr.splice(idx, 1);
-    } else {
-      newAr.push(ele);
-    }
-
-    setArtgLen(newAr.length);
-    setTagsSelected(newAr);
+    setTagsSelected((selectedTags) => {
+      if (selectedTags.find((e) => e === ele)) {
+        return selectedTags.filter((e) => e !== ele);
+      } else {
+        return [...selectedTags, ele];
+      }
+    });
   };
 
-  //This effect triggered when user changes one of the filters so the data can be filtered.
   useEffect(() => {
     setPanelSearchData(searchData);
-    var cities = [];
-    var tags = [];
+    const cities = [];
+    const tags = [];
     const newAr = [];
-    if (Array.isArray(panelSearchData)) {panelSearchData.forEach((item) => {
-      if (
-        (citiesSelected.length == 0 ||
-          citiesSelected.find((c) => c == item.city)) &&
-        (tagsSelected.length == 0 ||
-          tagsSelected.find((ts) => item.tags.find((tt) => tt == ts))) &&
-        (qry == "" ||
-          (item.description && item.description.startsWith(qry)) ||
-          item.title.startsWith(qry))
-          )
-        newAr.push(item);
-        if (item.city.length < 15) {cities.push(city)};
-        if (Array.isArray(item.tags))
-        {item.tags.forEach((tag) => {tags.push(e)})} else {tags.push(item.tags)}
-        cities.push(item.city)
-      })};
-    setCities(cities)
-    setTags(tags)
+    searchData?.forEach((item) => {
+      cities.push(item.city);
+      if (item.city.length < 15) {
+        const city = item.city;
+        cities.push(city);
+      }
+      if (Array.isArray(item.tags)) {
+        item.tags.forEach((tag) => {
+          tags.push(tag);
+        });
+      } else {
+        tags.push(item.tags);
+      }
+    });
+    if (Array.isArray(panelSearchData)) {
+      panelSearchData.forEach((item) => {
+        if (
+          (citiesSelected.length == 0 ||
+            citiesSelected.find((c) => c == item.city)) &&
+          (tagsSelected.length == 0 ||
+            tagsSelected.find((ts) => item.tags.find((tt) => tt == ts))) &&
+          (qry == "" ||
+            (item.description &&
+              item.description.startsWith(qry)) ||
+            item.title.startsWith(qry))
+        )
+          newAr.push(item);
+      });
+    }
+    setCities(cities);
+    setTags(tags);
     setShowData(newAr);
-  }, [arLen, artgLen, qry, searchData]);
+  }, [    arLen,    artgLen,    qry,    searchData,    citiesSelected,    tagsSelected,    panelSearchData,  ]);
 
-  //This hook is triggered at first to check the url query parameters
   useEffect(() => {
     if (tags && tags.length > 0) {
-      //filtering based on the tag id passed in the URI
       if (query["tag"] && tags.find((ele) => ele.id == query["tag"])) {
         const tagFromId = tags.find((ele) => ele.id == query["tag"]).tag;
         setTagsSelected([tagFromId]);
