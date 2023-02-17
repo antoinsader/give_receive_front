@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document'
+import { SiteFooter } from '../Component/Navbar/Nav'
 
 export default function Document() {
   return (
@@ -8,6 +9,7 @@ export default function Document() {
         <Main />
         <NextScript />
       </body>
+      <SiteFooter></SiteFooter>
     </Html>
   )
 }

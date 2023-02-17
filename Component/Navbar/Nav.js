@@ -158,4 +158,19 @@ const Nav = () => {
   );
 };
 
+export function SiteFooter() {
+  return (
+    <footer className={styles.myfooter}>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/js/all.min.js"></script>
+            <Link href={"/privacypolicy"}>
+              <a className={styles.myfooter} onClick={() => setMobileListOpen(false)}> سياسة الخصوصية للمبادرة</a>
+            </Link>
+            <a className={styles.myfb} href="https://www.facebook.com/helpsyr.fb" target="_blank" rel="noopener noreferrer">
+        <i className="fab fa-facebook fa-lg" aria-hidden="true"></i>
+      </a>
+    </footer>
+  );
+}
+
 export default Nav;

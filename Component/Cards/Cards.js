@@ -5,6 +5,7 @@ import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
 import Paginator from "../Paginator/cardPaginator";
+import SearchPanel from "../SeacrchPanel/SearchPanel";
 
 const arabicMonths = [
   "كانون الثاني",
@@ -57,6 +58,11 @@ export default function Cards({
           <FaArrowDown className="scroll-down-arrow" />
         </div>
       </div>
+
+      <SearchPanel
+        items={showData}
+        setShowData={()=>{}}
+      />
 
       <div className={styles.cardsWrapper + " "} ref={myRef}>
         <Paginator

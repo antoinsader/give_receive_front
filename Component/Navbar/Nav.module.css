@@ -221,3 +221,44 @@
     display: flex;
   }
   }
+
+  .myfooter {
+    margin: auto;
+    display: flex;
+    justify-self: right;
+    align-self: right;
+    font-size: 1rem;
+    color: darkgray;
+    padding: 1.1rem;
+    direction: rtl;
+  }
+  
+  .myfooter p {
+    justify-self: right;
+    align-self: right;
+    font-size: 0.1rem;
+    margin: 0;
+  }
+  
+  .myfooter a {
+    justify-self: right;
+    align-self: right;
+    color: #fff;
+  }
+  
+  @media (max-width: 768px) {
+    .myfooter {
+      text-align: right;
+      justify-self: right;
+      align-self: right;
+    }
+  }
+  .myfb{
+    text-align: right;
+    justify-self: right;
+    justify-self: right;
+    align-self: right;
+    background-color: darkblue;
+    margin: auto;
+    color: black;
+  }
