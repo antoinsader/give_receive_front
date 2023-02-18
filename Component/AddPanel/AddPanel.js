@@ -3,24 +3,26 @@ import axios from "axios";
 
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
-export default function Cards({ receive, lost, found, give, reclaim, tags, cities}) {
+export default function AddPanel(cardsType) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [city, setCity] = useState("");
   const [tagsSelected, setTagsSelected] = useState([]);
-  const [tagIdx, setTagIdx] = useState(0);
+  const [tags, setTags] = useState([]);
+  const [tagsNotAdded, setTagsNotAdded] = useState(true);
   const [flagged, setFlagged] = useState(0);
   const [submitted, setSubmitted] = useState(0);
   const [feedbacked, setFeedbacked] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [type, setType] = useState(cardsType.cardsType);
 
   //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
 
 
-  //Function to send post request with the body to add a document
+  // Function to send post request with the body to add a document
   const addForm = async () => {
     const body = {
       title,
@@ -35,57 +37,17 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
     try {
       setLoading(true);
       setSubmitted(true);
-      if (receive) {
-        const { data } = await axios.post(API_URL + "receive/", body);
-        if (data._id) {
-          //if the insertion was successfull, add the inserted item's id to the localstorage
-          const prevData = localStorage.getItem("receive")
-            ? JSON.parse(localStorage.getItem("receive"))
-            : [];
-          prevData.push(data._id);
-          localStorage.setItem("receive", JSON.stringify(prevData));
-        }
-      } else if (found) {
-        const { data } = await axios.post(API_URL + "found/", body);
-        if (data._id) {
-          //if the insertion was successfull, add the inserted item's id to the localstorage
-          const prevData = localStorage.getItem("found")
-            ? JSON.parse(localStorage.getItem("found"))
-            : [];
-          prevData.push(data._id);
-          localStorage.setItem("found", JSON.stringify(prevData));
-        }
-    } else if (lost) {
-      const { data } = await axios.post(API_URL + "lost/", body);
+      const { data } = await axios.post(API_URL + cardsType.cardsType + "/", body);
       if (data._id) {
         //if the insertion was successfull, add the inserted item's id to the localstorage
-        const prevData = localStorage.getItem("lost")
-          ? JSON.parse(localStorage.getItem("lost"))
+        const prevData = localStorage.getItem(cardsType.cardsType)
+          ? JSON.parse(localStorage.getItem(cardsType.cardsType))
           : [];
         prevData.push(data._id);
-        localStorage.setItem("lost", JSON.stringify(prevData));
-      }
-    } else if (reclaim) {
-      const { data } = await axios.post(API_URL + "reclaim/", body);
-      if (data._id) {
-        //if the insertion was successfull, add the inserted item's id to the localstorage
-        const prevData = localStorage.getItem("reclaim")
-          ? JSON.parse(localStorage.getItem("reclaim"))
-          : [];
-        prevData.push(data._id);
-        localStorage.setItem("reclaim", JSON.stringify(prevData));
-      }
-    } else {
-        const { data } = await axios.post(API_URL + "give/", body);
-        if (data._id) {
-          const prevData = localStorage.getItem("give")
-            ? JSON.parse(localStorage.getItem("give"))
-            : [];
-          prevData.push(data._id);
-          localStorage.setItem("give", JSON.stringify(prevData));
-        }
+        localStorage.setItem(cardsType.cardsType, JSON.stringify(prevData));
       }
       setLoading(false);
+      setCity(''); setTitle(''); setDetails(''); setPhoneNumber(''); setTagsSelected([]);
     } catch {
       setLoading(false);
     }
@@ -93,17 +55,31 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
 
   //When a user click on a tag in the "insert" form
   const addTagsSel = (ele) => {
-    const newAr = tagsSelected;
-    if (tagsSelected.find((e) => e == ele)) {
-      const idx = tagsSelected.indexOf(ele);
+    var newAr = [...tagsSelected];
+    const idx = tagsSelected.findIndex((e) => e.tag === ele.tag);
+    if (idx >= 0) {
       newAr.splice(idx, 1);
     } else {
       newAr.push(ele);
     }
-
+    newAr = [...newAr];
     setTagsSelected(newAr);
-    setTagIdx(newAr.length);
   };
+
+  useEffect(() => {
+    const func = async () => {
+      try {
+        const resTags = await axios.get(API_URL + "Tags/getAll");
+        const filteredTags = await resTags.data.filter(tag => tag.type ? false : true);
+        setTags(filteredTags);
+        setTagsNotAdded(false);
+      } catch (ex) {
+        console.error("ex: ", ex);
+      }
+    };
+    if (tagsNotAdded) func();
+  }, [tagsSelected]);
+
 
   return (
     <div>
@@ -112,22 +88,22 @@ export default function Cards({ receive, lost, found, give, reclaim, tags, citie
       ) : (
         <div className={styles.btnMbl}>
           <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {give ? <h1>تبرع: </h1> : ""}
-            {receive ? <h1>تسجيل مساعدة </h1> : ""}
-            {lost ? <h1>تسجيل مادة مفقودة </h1> : ""}
-            {found ? <h1>تسجيل مادة عثرت عليها </h1> : ""}
-            {reclaim ? <h1>تسجيل شكوى </h1> : ""}
+            {{ cardsType } == 'give' ? <h1>تبرع: </h1> : ""}
+            {{ cardsType } == 'receive' ? <h1>تسجيل مساعدة </h1> : ""}
+            {{ cardsType } == 'lost' ? <h1>تسجيل مادة مفقودة </h1> : ""}
+            {{ cardsType } == 'found' ? <h1>تسجيل مادة عثرت عليها </h1> : ""}
+            {{ cardsType } == 'reclaim' ? <h1>تسجيل شكوى </h1> : ""}
           </button>
         </div>
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
         <div>
-          {give ? <h1>تبرع: </h1> : ""}
-          {receive ? <h1>طلب مساعدة: </h1> : ""}
-          {found ? <h1>تسجيل مادة عثرت عليها: </h1> : ""}
-          {lost ? <h1>تسجيل مادة مفقودة: </h1> : ""}
-          {reclaim ? <h1>تسجيل شكوى </h1> : ""}
+          {{ cardsType } == 'give' ? <h1>تبرع: </h1> : ""}
+          {{ cardsType } == 'receive' ? <h1>طلب مساعدة: </h1> : ""}
+          {{ cardsType } == 'found' ? <h1>تسجيل مادة عثرت عليها: </h1> : ""}
+          {{ cardsType } == 'lost' ? <h1>تسجيل مادة مفقودة: </h1> : ""}
+          {{ cardsType } == 'reclaim' ? <h1>تسجيل شكوى </h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input

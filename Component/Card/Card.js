@@ -1,46 +1,37 @@
 import React, { useEffect } from "react";
 import { BiPhoneCall, BiTrash, BiLike, BiDislike } from "react-icons/bi";
-import styles from "../Cards/Cards.module.css";
+import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
-
-const arabicMonths = [
-  "كانون الثاني",
-  "شباط",
-  "آذار",
-  "نيسان",
-  "أيار",
-  "حزيران",
-  "تموز",
-  "آب",
-  "أيلول",
-  "تشرين الأول",
-  "تشرين الثاني",
-  "كانون الأول",
-];
+import { arabicMonths } from "./arabicMonths";
+import { addFlag } from "./CardsHelper";
+import { addFeedback } from "./CardsHelper";
+import { markCalled } from "./CardsHelper";
+import { deleteItem } from "./CardsHelper";
 
 export default function Card({
   key,
-  ele,
-  deleteItem,
-  addFeedback,
-  markCalled,
-  addFlag
-}) 
-{
+  cardData,
+  cardType
+}) {
+  // Update moment.js locale with Arabic month names
   useEffect(() => {
     moment.updateLocale("ar", { months: arabicMonths });
   }, []);
-  
+
+  // Render the card with its elements and buttons
   return (
     <div key={key} className={styles.card}>
+      {/* Card header with title, if available */}
       <div className={styles.header}>
-        { ele.title ? <h3>{ele.title} </h3> : ""}
+        {cardData.title ? <h3>{cardData.title} </h3> : ""}
       </div>
+
+      {/* Tags, if available */}
       <div>
-        {ele.tags? (
+        {cardData.tags ? (
           <div className={styles.tags}>
-            {ele.tags.map((ee, idx) => (
+            {cardData.tags.map((ee, idx) => (
               <div key={idx} className={styles.active}>
                 {ee}
               </div>
@@ -51,11 +42,12 @@ export default function Card({
         )}
       </div>
 
-      {ele.createdAt? (
+      {/* Creation date, if available */}
+      {cardData.createdAt ? (
         <p>
           {" "}
           تم النشر:{" "}
-          {moment(ele.createdAt)
+          {moment(cardData.createdAt)
             .locale("ar")
             .format("DD MMMM ، الساعة: h:mm a")}{" "}
         </p>
@@ -63,53 +55,63 @@ export default function Card({
         ""
       )}
 
-      {ele.city ? <h5 className={styles.city}> {ele.city}</h5> : ""}
+      {/* City, if available */}
+      {cardData.city ? <h5 className={styles.city}> {cardData.city}</h5> : ""}
 
-      {ele.details ? <p> {ele.details}</p> : ""}
+      {/* Details, if available */}
+      {cardData.details ? <p> {cardData.details}</p> : ""}
 
-      {ele.phoneNumber ? <p> {ele.phoneNumber}</p> : ""}
+      {/* Phone number, if available */}
+      {cardData.phoneNumber ? <p> {cardData.phoneNumber}</p> : ""}
+
+      {/* Feedback and flag buttons */}
       <div className={styles.divfeedback}>
         {
+          // Like button, only shown if the card is feedbackable
           <button
             className={
-              ele.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter
+              cardData.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter
             }
-            onClick={ele.isFeedbackable ? () => addFeedback(ele._id) : () => {}}
+            onClick={cardData.isFeedbackable ? () => addFeedback(cardType,cardData._id) : () => {}}
           >
             <div className={styles.iconsContainer}>
               <BiLike className={styles.icons} />
-              <div>{ele.feedbacked}</div>
+              <div>{cardData.feedbacked}</div>
             </div>
           </button>
         }
         {
+          // Dislike button, only shown if the card is feedbackable
           <button
-            className={ele.isFeedbackable ? styles.flagbtn : styles.flagcounter}
-            onClick={ele.isFeedbackable ? () => addFlag(ele._id) : () => {}}
+            className={
+              cardData.isFeedbackable ? styles.flagbtn : styles.flagcounter
+            }
+            onClick={cardData.isFeedbackable ? () => addFlag(cardType,cardData._id) : () => {}}
           >
             <div className={styles.iconsContainer}>
               <BiDislike className={styles.icons} />
-              <div>{ele.flagged}</div>
+              <div>{cardData.flagged}</div>
             </div>
           </button>
         }
       </div>
 
+      {/* Call button */}
       <button
         className={styles.call}
         onClick={() => {
-          location.href = `tel:${ele.phoneNumber}`;
-          markCalled(ele._id);
+          location.href = `tel:${cardData.phoneNumber}`;
+          markCalled(cardData._id);
         }}
       >
         اتصال <BiPhoneCall />
       </button>
       {/* 
     //The deletable attribute are only true if the id of the item exists in the local storage */}
-      {ele.deletable ? (
+      {cardData.deletable ? (
         <button
           className={styles.deletebtn}
-          onClick={() => deleteItem(ele._id)}
+          onClick={() => deleteItem(cardType,cardData._id)}
         >
           ازالة
           <BiTrash />

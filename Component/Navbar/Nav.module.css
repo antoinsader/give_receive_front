@@ -75,11 +75,13 @@
   .navDesktop {
     display: none;
   }
+
   .navMobile {
     display: flex;
     z-index: 9999999999999;
     height: 80px;
   }
+
   .mobList {
     height: 100vh;
     background: white;
@@ -94,15 +96,18 @@
 
     transition: transform 0.3s ease-out;
   }
+
   .mobList.open {
     transform: translateX(0);
   }
+
   .close {
     position: absolute;
     top: 1%;
     right: 1%;
     font-size: 30px;
   }
+
   .mobList ul {
     list-style: none;
     display: flex;
@@ -110,12 +115,14 @@
     align-items: flex-start;
     padding-top: 20%;
   }
+
   .mobList ul li {
     padding-top: 10px;
     padding-bottom: 10px;
     width: 100%;
     border-bottom: 1px solid #0000002e;
   }
+
   .mobList ul li a {
     font-weight: 500;
   }
@@ -137,9 +144,11 @@
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.1);
   }
+
   100% {
     transform: scale(1);
   }
@@ -149,9 +158,11 @@
   0% {
     background-color: #ffcccc;
   }
+
   50% {
     background-color: white;
   }
+
   100% {
     background-color: #ffcccc;
   }
@@ -159,106 +170,113 @@
 
 @media only screen and (max-width: 900px) {
   .navDesktop {
-  display: none;
+    display: none;
   }
+
   .navMobile {
-  display: flex;
-  z-index: 9999999999999;
-  height: 80px;
+    display: flex;
+    z-index: 9999999999999;
+    height: 80px;
   }
+
   .mobList {
-  height: 100vh;
-  background: white;
-  box-shadow: 1px 0px 7px rgba(0, 0, 0, 0.5);
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 70%;
-  max-width: 400px;
-  z-index: 200;
-  transform: translateX(-105%);
-  transition: transform 0.3s ease-out;
+    height: 100vh;
+    background: white;
+    box-shadow: 1px 0px 7px rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 70%;
+    max-width: 400px;
+    z-index: 200;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease-out;
   }
+
   .mobList.open {
-  transform: translateX(0);
+    transform: translateX(0);
   }
+
   .close {
-  position: absolute;
-  top: 1%;
-  right: 1%;
-  font-size: 30px;
+    position: absolute;
+    top: 1%;
+    right: 1%;
+    font-size: 30px;
   }
+
   .mobList ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: 20%;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 20%;
   }
+
   .mobList ul li {
-  padding-top: 10px;
-  padding-bottom: 10px;
-  width: 100%;
-  border-bottom: 1px solid #0000002e;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 100%;
+    border-bottom: 1px solid #0000002e;
   }
+
   .mobList ul li a {
-  font-weight: 500;
+    font-weight: 500;
   }
-  
+
   .subMenu {
-  padding-top: 5px !important;
+    padding-top: 5px !important;
   }
+
   .lidanger {
-    max-width:max-content;
+    max-width: max-content;
     max-height: max-content;
     border: 1px;
   }
+
   .dropdown .subMenu {
     display: none;
   }
-  
+
   .dropdown:hover .subMenu {
     display: flex;
   }
-  }
+}
+.myfooter {
+  padding: 10px 20px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  font-size: 14px;
+}
 
-  .myfooter {
-    margin: auto;
-    display: flex;
-    justify-self: right;
-    align-self: right;
-    font-size: 1rem;
-    color: darkgray;
-    padding: 1.1rem;
-    direction: rtl;
-  }
-  
-  .myfooter p {
-    justify-self: right;
-    align-self: right;
-    font-size: 0.1rem;
-    margin: 0;
-  }
-  
-  .myfooter a {
-    justify-self: right;
-    align-self: right;
-    color: #fff;
-  }
-  
-  @media (max-width: 768px) {
-    .myfooter {
-      text-align: right;
-      justify-self: right;
-      align-self: right;
-    }
-  }
-  .myfb{
-    text-align: right;
-    justify-self: right;
-    justify-self: right;
-    align-self: right;
-    background-color: darkblue;
-    margin: auto;
-    color: black;
-  }
+.footerContainer {
+  display: flex;
+  justify-content: right;
+  margin-right: 10%;
+  margin-bottom: 1%;
+  align-items: right;
+}
+
+.footerLink {
+  color: #444;
+  text-decoration: none;
+}
+
+.socialButtons {
+  display: flex;
+  margin-bottom: 1%;
+  margin-right: 0.5%;
+  justify-content: right;
+  align-items: right;
+}
+
+.myfb {
+  margin-left: 10%;
+}
+
+.footerLine {
+  border-top: 1px solid;
+  border-color: black;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}

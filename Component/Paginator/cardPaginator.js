@@ -1,38 +1,59 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Card from "../Card/Card";
 import styles from "./cardPaginator.module.css";
+import axios from "axios";
+import { API_URL } from "../../apiConfig";
 
-export default function CardPaginator({ items, itemsPerPage, deleteItem, addFeedback,
-  addFlag,
-  markCalled }) {
+export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading}) {
+  // State for the current page number
   const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [currentItems, setCurrentItems] = useState([]);
+  // Get the currentCards for the current page based on the current page number and the number of currentCards per page
 
-  const currentItems = Array.isArray(items)
-    ? items.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
-    : items;
+  // Calculate the total number of pages based on the total number of currentCards and the number of currentCards per page
 
-  const totalPages = Math.ceil(items.length / itemsPerPage);
+  // Handler for clicking a page number button
   const handleClick = (pageNumber) => setCurrentPage(pageNumber);
+
+  // Run the useEffect hook every time the currentPage changes
+  useEffect(() => {
+    // Define an asynchronous function called fetchData
+    async function fetchData() {
+      // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
+      const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage);
+      // Update the currentItems and totalPages states with the result from the API or passed cards if any
+      if (displayedCards?.count > 0)
+        setCurrentItems(displayedCards)
+      else { setCurrentItems(result.data.resultArray) };
+      setTotalPages(result.data.numberOfPages);
+      setDisplayedCards(result.data.resultArray)
+    }
+    // Call the fetchData function
+    fetchData();
+    setIsLoading(false);
+    // Re-run the useEffect hook every time the currentPage value changes
+  }, [currentPage]);
+
 
   return (
     <div>
-      {currentItems.map((item) => (
-        <Card key={item._id}
-          ele={item}
-          deleteItem={deleteItem}
-          addFeedback={addFeedback}
-          addFlag={addFlag}
-          markCalled={markCalled} />
-      ))}
+      {/* Render the cards for the current page */}
+      {Array.isArray(currentItems) ? currentItems.map((item) => (
+        <Card key={item._id} cardData={item} cardType={itemsType} />
+      )) : ''}
 
+      {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (
         <div className={styles.paginator}>
+          {/* Render the previous page button if not on the first page */}
           {currentPage > 1 && (
             <button className={styles.paginatorbutton} onClick={() => setCurrentPage(currentPage - 1)}>
               &lt;
             </button>
           )}
 
+          {/* Render a button for each page */}
           {Array.from(Array(totalPages).keys()).map((pageNumber) => (
             <button
               className={`${styles.paginatorbutton} ${currentPage === pageNumber + 1 ? styles.currentpage : ""}`}
@@ -43,6 +64,7 @@ export default function CardPaginator({ items, itemsPerPage, deleteItem, addFeed
             </button>
           ))}
 
+          {/* Render the next page button if not on the last page */}
           {currentPage < totalPages && (
             <button className={styles.paginatorbutton} onClick={() => setCurrentPage(currentPage + 1)}>
               &gt;
