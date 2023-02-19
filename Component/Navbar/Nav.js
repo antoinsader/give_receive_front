@@ -12,13 +12,10 @@ import { API_URL } from "../../apiConfig";
 // NavDesktop component
 const NavDesktop = () => {
   // Get the current path using useRouter hook
+  const cardPages = ["reclaim", "found", "lost", "receive", "give"];
+  // Render the desktop navigation bar
   const router = useRouter();
   const currentPath = router.pathname;
-  const cardPages = ["reclaim","found","lost","receive","give"];
-  // Render the desktop navigation bar
-  function giveLink(e) {
-   return (currentPath == e)  ?  '#' : e ;
-  }
   return (
     <nav className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
@@ -35,16 +32,11 @@ const NavDesktop = () => {
         </li>
 
         {cardPages.map((page, key) => (
-      <li className={currentPath.includes('/'+page) ? styles.active : ""}>
-       <Link
-         href={`${giveLink(`/page/${page}`)}`}
-         as={`/page/${page}`}
-         key={key}
-       >
-         {title(page)}
-       </Link>
-     </li>
-     ))}
+          //I know this is not working as next standards specify, however I'm unable to debug this for the time being
+          <li className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+            <a href={`/page/${page}`}>{title(page)}</a>
+          </li>
+        ))}
 
         <li className={currentPath === "/" ? styles.active : ""}>
           <Link href={"/"}> الرئيسية </Link>
@@ -78,6 +70,7 @@ const NavMobile = ({ tags }) => {
   // Get the current path using useRouter hook
   const router = useRouter();
   const currentPath = router.pathname;
+  const cardPages = ["reclaim", "found", "lost", "receive", "give"];
 
   // Render the mobile navigation bar
   return (
@@ -96,6 +89,21 @@ const NavMobile = ({ tags }) => {
                 رئيسية</a>
             </Link>
           </li>
+          {cardPages.map((page, key) => (
+            //I know this is not working as next standards specify, however I'm unable to debug this for the time being
+            <li className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+              <a href={`/page/${page}`}>{title(page)}</a>
+            {page==='give' ? <ul className={styles.subMenu}>
+              {tags &&
+                tags
+                  .filter((t) => t.showInSub)
+                  .map((t, idx) => (
+                    <Link key={idx} href={`/page/give?tag=${t.id}`}>
+                      <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
+                    </Link>
+                  ))}</ul> : ''}
+          </li>
+          ))}
           <li className={styles.lidanger}>
             <Link href={"/urgent"}>
               <a className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger} onClick={() => setMobileListOpen(false)}>
@@ -103,51 +111,14 @@ const NavMobile = ({ tags }) => {
               </a>
             </Link>
           </li>
-          <li className={styles.dropdown}>
-            <Link href={"/page/give"}>
-              <a className={currentPath === "/page/give" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>تبرع</a>
-            </Link>
-            <ul className={styles.subMenu}>
-              {tags &&
-                tags
-                  .filter((t) => t.showInSub)
-                  .map((t, idx) => (
-                    <Link key={idx} href={`/give?tag=${t.id}`}>
-                      <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
-                    </Link>
-                  ))}
-            </ul>
-          </li>
-          <li>
-            <Link href={"/page/receive"}>
-              <a className={currentPath === "/page/receive" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>طلب</a>
-            </Link>
-          </li>
-
           <li>
             <Link href={"https://syr-shelters.onrender.com/"}>
               <a className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>ملاجئ</a>
             </Link>
           </li>
-
-          <li>
-            <Link href={"/page/reclaim"}>
-              <a className={currentPath === "/reclaim" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> شكاوي</a>
-            </Link>
-          </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
               <a className={currentPath === "https://earthquake23.info/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>البحث عن المفقودين</a>
-            </Link>
-          </li>
-          <li>
-            <Link href={"/page/found"}>
-              <a className={currentPath === "/found" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> موجودات</a>
-            </Link>
-          </li>
-          <li>
-            <Link href={"/page/lost"}>
-              <a className={currentPath === "/lost" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>مفقودات </a>
             </Link>
           </li>
         </ul>
@@ -161,6 +132,7 @@ const Nav = () => {
   // State variables for all tags from the API
   const [tags, setTags] = useState([]);
   const [tagsNotAdded, setTagsNotAdded] = useState(true);
+  const router = useRouter();
 
   // Function for fetching tags from the API when tagsNotAdded is true
   useEffect(() => {
@@ -174,6 +146,7 @@ const Nav = () => {
       }
     };
     if (tagsNotAdded) func();
+    console.log(router.query.cardsPage)
   }, []);
 
   // Render the desktop and mobile navigation bars
@@ -188,16 +161,16 @@ const Nav = () => {
 // Component for displaying the site footer
 export function SiteFooter() {
   return (
-    
+
     <footer className={styles.myfooter}>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
       <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/js/all.min.js"></script>
       <div className={styles.socialButtons}>
-          <a className={styles.myfb} href="https://www.facebook.com/helpsyr.fb" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-facebook fa-lg" aria-hidden="true"></i>
-          </a>
-        </div>
-        
+        <a className={styles.myfb} href="https://www.facebook.com/helpsyr.fb" target="_blank" rel="noopener noreferrer">
+          <i className="fab fa-facebook fa-lg" aria-hidden="true"></i>
+        </a>
+      </div>
+
       <div className={styles.footerContainer}>
         <Link href={"/privacypolicy"}>
           <a className={styles.footerLink} onClick={() => setMobileListOpen(false)}> سياسة الخصوصية للمبادرة</a>

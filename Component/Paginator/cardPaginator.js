@@ -3,16 +3,19 @@ import Card from "../Card/Card";
 import styles from "./cardPaginator.module.css";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
+import { useRouter } from "next/router";
 
 export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading}) {
   // State for the current page number
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [currentItems, setCurrentItems] = useState([]);
+  const [cardType, setCardType] = useState(itemsType);
+  const router = useRouter();
   // Get the currentCards for the current page based on the current page number and the number of currentCards per page
 
   // Calculate the total number of pages based on the total number of currentCards and the number of currentCards per page
-
+  // Watch for changes in the router.pathname value
   // Handler for clicking a page number button
   const handleClick = (pageNumber) => setCurrentPage(pageNumber);
 
@@ -33,7 +36,7 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
     fetchData();
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
-  }, [currentPage]);
+  }, [currentPage,cardType]);
 
 
   return (

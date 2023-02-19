@@ -17,7 +17,7 @@ export default function Card({
   // Update moment.js locale with Arabic month names
   useEffect(() => {
     moment.updateLocale("ar", { months: arabicMonths });
-  }, []);
+  }, [cardType]);
 
   // Render the card with its elements and buttons
   return (
