@@ -7,7 +7,6 @@ import { arabicMonths } from "./arabicMonths";
 import { addFlag, addFeedback, markCalled, deleteItem} from "./CardsHelper";
 
 export default function Card({
-  key,
   cardData,
   cardType
 }) {
@@ -18,7 +17,7 @@ export default function Card({
 
   // Render the card with its elements and buttons
   return (
-    <div key={key} className={styles.card}>
+    <div key={cardData._id} className={styles.card}>
       {/* Card header with title, if available */}
       <div className={styles.header}>
         {cardData.title ? <h3>{cardData.title} </h3> : ""}

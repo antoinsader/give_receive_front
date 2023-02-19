@@ -8,6 +8,7 @@ import { useRouter } from "next/router";
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
+import { key } from "node_env";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -33,7 +34,7 @@ const NavDesktop = () => {
 
         {cardPages.map((page, key) => (
           //I know this is not working as next standards specify, however I'm unable to debug this for the time being
-          <li className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+          <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
             <a href={`/page/${page}`}>{title(page)}</a>
           </li>
         ))}
@@ -74,7 +75,7 @@ const NavMobile = ({ tags }) => {
 
   // Render the mobile navigation bar
   return (
-    <nav className={styles.navMobile}>
+    <nav key={key} className={styles.navMobile}>
       <IoMenu onClick={() => setMobileListOpen(true)} />
       <Slogan mobile />
       <div className={styles.mobList + " " + (MobileListOpen ? styles.open : "")}>
@@ -91,7 +92,7 @@ const NavMobile = ({ tags }) => {
           </li>
           {cardPages.map((page, key) => (
             //I know this is not working as next standards specify, however I'm unable to debug this for the time being
-            <li className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+            <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
               <a href={`/page/${page}`}>{title(page)}</a>
             {page==='give' ? <ul className={styles.subMenu}>
               {tags &&

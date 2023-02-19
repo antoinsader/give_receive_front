@@ -24,7 +24,6 @@ export default function SearchPanel({
 
   // function to add a city to the selected cities list
   const addCitToSrch = (ele) => {
-    console.log("Adding city to search:", ele);
     setCitiesSelected((prev) =>
       prev.includes(ele) ? prev.filter((e) => e !== ele) : [...prev, ele]
     );
@@ -32,7 +31,6 @@ export default function SearchPanel({
 
   // function to add a tag to the selected tags list
   const addTagToSrch = (ele) => {
-    console.log("Adding tag to search:", ele);
     setTagsSelected((prev) =>
       prev.includes(ele) ? prev.filter((e) => e !== ele) : [...prev, ele]
     );
@@ -40,15 +38,6 @@ export default function SearchPanel({
 
   // effect that runs whenever the user changes the selected cities, tags, or query string
   useEffect(() => {
-    console.log(
-      "Effect triggered with citiesSelected:",
-      citiesSelected,
-      "tagsSelected:",
-      tagsSelected,
-      "qry:",
-      qry
-    );
-
     // filter the displayed cards based on the selected filters
     const newAr = displayedCards.filter((item) => {
       const detailsMatch = item.details
