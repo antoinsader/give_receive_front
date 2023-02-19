@@ -70,7 +70,7 @@ export default function AddPanel(cardsType) {
     const func = async () => {
       try {
         const resTags = await axios.get(API_URL + "Tags/getAll");
-        const filteredTags = await resTags.data.filter(tag => tag.type ? false : true);
+        const filteredTags = await resTags.data.filter(tag => tag.type.toLowerCase().includes(cardsType.cardsType));
         setTags(filteredTags);
         setTagsNotAdded(false);
       } catch (ex) {
