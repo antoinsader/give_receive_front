@@ -1,12 +1,48 @@
 import axios from "axios";
 
+export const checkCardsUserProperty = (data,type) => {
+  const prevData = localStorage.getItem(type)
+  ? JSON.parse(localStorage.getItem(type))
+  : [];
+  data.forEach((ele) => {
+  if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
+  ele.isFeedbackable = false;
+  });
+}
+
+export const checkCalledCards = (data) => {
+const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+? JSON.parse(localStorage.getItem("alreadycalledlist"))
+: new Array();
+Array.isArray(alreadyCalledData)
+? alreadyCalledData.forEach((e) => {
+  data.forEach((ele) => {
+    if (ele._id == e) ele.isFeedbackable = true;
+  });
+})
+: {};
+}
+export const checkFeedbackedCards = (data) => {
+const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+? JSON.parse(localStorage.getItem("feedbackedlist"))
+: new Array();
+Array.isArray(alreadyFeedbackedData)
+? alreadyFeedbackedData.forEach((e) => {
+  data.forEach((ele) => {
+    if (ele._id == e) ele.isFeedbackable = false;
+  });
+})
+: {};
+}
 
 // A function for counting the number of local items of a given type
-export const countLocalOfType = (type) => {
+export const countLocalOfType = (data,type) => {
   const localofType = localStorage.getItem(type)
     ? JSON.parse(localStorage.getItem(type))
     : new Array();
-    return localofType.count;
+    return data.filter((ele) => {
+       localofType.find(ele._id)
+  }).length;
 };
 
 // A function for marking an item as called (by adding its ID to local storage)

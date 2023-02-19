@@ -4,6 +4,7 @@ import styles from "./cardPaginator.module.css";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import { useRouter } from "next/router";
+import { checkCalledCards, checkCardsUserProperty,checkFeedbackedCards, countLocalOfType } from "../Card/CardsHelper";
 
 export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading, isFiltering}) {
   // State for the current page number
@@ -34,6 +35,9 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
       setDisplayedCards(result.data.resultArray);
       }
     }
+    checkCardsUserProperty(currentItems);
+    checkCalledCards(currentItems);
+    checkFeedbackedCards(currentItems);
     // Call the fetchData function
     if (isFiltering.length === 0) 
     {fetchData();} 
@@ -53,7 +57,7 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
       )) : ''}
 
       {/* Render the pagination buttons if there is more than one page */}
-      {totalPages > 1 && !isFiltering && (
+      {totalPages > 1 && (isFiltering.length === 0) && (
         <div className={styles.paginator}>
           {/* Render the previous page button if not on the first page */}
           {currentPage > 1 && (

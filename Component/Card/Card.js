@@ -4,10 +4,7 @@ import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
 import { arabicMonths } from "./arabicMonths";
-import { addFlag } from "./CardsHelper";
-import { addFeedback } from "./CardsHelper";
-import { markCalled } from "./CardsHelper";
-import { deleteItem } from "./CardsHelper";
+import { addFlag, addFeedback, markCalled, deleteItem} from "./CardsHelper";
 
 export default function Card({
   key,
