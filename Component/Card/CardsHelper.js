@@ -1,5 +1,13 @@
 import axios from "axios";
 
+export function isStringOnlyZeros (str) {
+  // Remove any leading or trailing whitespace from the string
+  str = str.trim();
+
+  // Check if the string contains only zeros
+  return str === '0'.repeat(str.length);
+}
+
 export const checkCardsUserProperty = (data,type) => {
   const prevData = localStorage.getItem(type)
   ? JSON.parse(localStorage.getItem(type))

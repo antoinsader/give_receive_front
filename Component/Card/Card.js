@@ -4,7 +4,7 @@ import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
 import { arabicMonths } from "./arabicMonths";
-import { addFlag, addFeedback, markCalled, deleteItem} from "./CardsHelper";
+import { addFlag, addFeedback, markCalled, deleteItem, isStringOnlyZeros} from "./CardsHelper";
 
 export default function Card({
   cardData,
@@ -58,7 +58,7 @@ export default function Card({
       {cardData.details ? <p> {cardData.details}</p> : ""}
 
       {/* Phone number, if available */}
-      {cardData.phoneNumber ? <p> {cardData.phoneNumber}</p> : ""}
+      {cardData.phoneNumber && !isStringOnlyZeros(cardData.phoneNumber) ? <p> {cardData.phoneNumber}</p> : ""}
 
       {/* Feedback and flag buttons */}
       <div className={styles.divfeedback}>
