@@ -146,7 +146,6 @@ const Nav = () => {
       }
     };
     if (tagsNotAdded) func();
-    console.log(router.query.cardsPage)
   }, []);
 
   // Render the desktop and mobile navigation bars

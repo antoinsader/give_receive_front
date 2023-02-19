@@ -9,11 +9,8 @@ import NoticeHelper from "../../Component/Card/NoticeHelper";
 export default function CardsPage({ pageType }) {
   const [displayData, setDisplayData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isFiltering, setIsFiltering] = useState([]);
   const [cardType, setCardType] = useState(pageType);
-
-  useEffect(() => {
-    // Fetch data from API and set displayData and setIsLoading
-  }, [isLoading, displayData, cardType]);
 
   return (
     <div style={{ width: "100%" }}>
@@ -33,6 +30,7 @@ export default function CardsPage({ pageType }) {
           displayedCards={displayData}
           setDisplayedCards={setDisplayData}
           cardsType={cardType}
+          setIsFiltering={setIsFiltering}
         />
 
         {/* Card paginator for displaying cards, 10 cards is the api default*/}
@@ -44,6 +42,7 @@ export default function CardsPage({ pageType }) {
               itemsPerPage={10}
               setIsLoading={setIsLoading}
               itemsType={cardType}
+              isFiltering={isFiltering}
             />
           }
         </div>

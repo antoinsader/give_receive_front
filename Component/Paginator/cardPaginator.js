@@ -5,7 +5,7 @@ import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import { useRouter } from "next/router";
 
-export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading}) {
+export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading, isFiltering}) {
   // State for the current page number
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -24,19 +24,25 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
     // Define an asynchronous function called fetchData
     async function fetchData() {
       // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
-      const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage);
       // Update the currentItems and totalPages states with the result from the API or passed cards if any
       if (displayedCards?.count > 0)
         setCurrentItems(displayedCards)
-      else { setCurrentItems(result.data.resultArray) };
+      else {
+        const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage); 
+      setCurrentItems(result.data.resultArray);
       setTotalPages(result.data.numberOfPages);
-      setDisplayedCards(result.data.resultArray)
+      setDisplayedCards(result.data.resultArray);
+      }
     }
     // Call the fetchData function
-    fetchData();
+    if (isFiltering.length === 0) 
+    {fetchData();} 
+    else {
+      setCurrentItems(displayedCards);
+    }
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
-  }, [currentPage,cardType]);
+  }, [currentPage,cardType,isFiltering]);
 
 
   return (
@@ -47,7 +53,7 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
       )) : ''}
 
       {/* Render the pagination buttons if there is more than one page */}
-      {totalPages > 1 && (
+      {totalPages > 1 && !isFiltering && (
         <div className={styles.paginator}>
           {/* Render the previous page button if not on the first page */}
           {currentPage > 1 && (

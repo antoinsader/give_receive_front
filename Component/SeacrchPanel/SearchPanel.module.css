@@ -22,7 +22,6 @@
   color: transparent;
 }
 
-
 .form__field:focus {
   padding-bottom: 6px;
   font-weight: 700;
@@ -49,7 +48,6 @@
   background-color: white;
   border-radius: 10px;
   border: 1px solid black;
-
   padding: 0px 20px;
   cursor: pointer;
 }
@@ -69,7 +67,7 @@
     padding: 10px 0 0;
     margin-left: 2%;
     margin-right: 2%;
-        max-width: max-content;
+    max-width: max-content;
   }
 
   .form__field {
@@ -99,6 +97,7 @@
     margin-left: 2%;
     margin-right: 2%;
   }
+
   .citiesDiv div,
   .tagsDiv div {
     max-width: max-content;
@@ -106,4 +105,8 @@
     margin-right: 2%;
     padding: 0px 10px;
   }
+}
+
+.SearchPanel {
+  width: 100%;
 }
