@@ -25,6 +25,7 @@ export default function CardsPage({ pageType }) {
         <div className="addPanelWrap" style={{}}>
           <AddPanel cardsType={cardType} />
         </div>
+        <div className="searchWithCards">
         {/* Search panel for filtering and searching cards */}
         <SearchPanel
           displayedCards={displayData}
@@ -34,7 +35,6 @@ export default function CardsPage({ pageType }) {
         />
 
         {/* Card paginator for displaying cards, 10 cards is the api default*/}
-        <div>
           {
             <CardPaginator
               displayedCards={displayData}

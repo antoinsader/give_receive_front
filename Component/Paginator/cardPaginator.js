@@ -52,10 +52,11 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
   return (
     <div>
       {/* Render the cards for the current page */}
+      <div className={styles.cardsContainer}>
       {Array.isArray(currentItems) ? currentItems.map((item) => (
         <Card key={item._id} cardData={item} cardType={itemsType} />
       )) : ''}
-
+      </div>
       {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (isFiltering.length === 0) && (
         <div className={styles.paginator}>

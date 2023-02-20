@@ -101,9 +101,12 @@ p {
   background: #b5b5b5;
 }
 .addPanelWrap {
-  width: 40%;
+  width: 60%;
   margin-left: 10px;
   margin-right: 20px;
+}
+.searchWithCards{
+  width: 100%;
 }
 
 .homeMainDiv {

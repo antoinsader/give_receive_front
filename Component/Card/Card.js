@@ -21,6 +21,7 @@ export default function Card({
       {/* Card header with title, if available */}
       <div className={styles.header}>
         {cardData.title ? <h3>{cardData.title} </h3> : ""}
+        <hr className={styles.hr}></hr>
       </div>
 
       {/* Tags, if available */}

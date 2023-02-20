@@ -29,7 +29,7 @@
 
 .card {
   width: 350px;
-  /* height: 400px; */
+  /* height: 600px; */
   margin-right: 16px;
   margin-top: 16px;
   padding: 20px;
@@ -41,7 +41,11 @@
   opacity: 0;
   animation: fade-in 0.5s ease-in forwards;
 }
-
+.tags{
+  color:dodgerblue;
+  display: flex;
+  justify-content: space-between;
+}
 .btn {
   margin-top: 1rem;
 }
@@ -80,7 +84,7 @@
   box-shadow: 0px 4px 20px rgb(170 180 190 / 30%);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
   .cardsWrapper {
     width: 100%;
     flex-direction: column;
@@ -115,7 +119,9 @@
   margin-top: 1%;
   padding: 15px;
 }
-
+.hr{
+  border-color: #B0C4DE;
+}
 .feedbackbtn {
   display: flex;
   width: 55px;
