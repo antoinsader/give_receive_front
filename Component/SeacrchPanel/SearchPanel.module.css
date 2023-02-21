@@ -18,10 +18,6 @@
   transition: border-color 0.2s;
 }
 
-.form__field::placeholder {
-  color: transparent;
-}
-
 .form__field:focus {
   padding-bottom: 6px;
   font-weight: 700;
@@ -77,15 +73,6 @@
     max-width: max-content;
   }
 
-  .form__field::placeholder {
-    color: #9b9b9b;
-  }
-
-  .form__field:placeholder-shown~.form__label {
-    font-size: 1rem;
-    max-width: max-content;
-    top: 10px;
-  }
 
   .form__field:focus {
     max-width: max-content;

@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_URL } from "../../apiConfig";
 
-export function isStringOnlyZeros (str) {
+export function isStringOnlyZeros(str) {
   // Remove any leading or trailing whitespace from the string
   str = str.trim();
 
@@ -8,59 +9,64 @@ export function isStringOnlyZeros (str) {
   return str === '0'.repeat(str.length);
 }
 
-export const checkCardsUserProperty = (data,type) => {
+export function checkCardsUserProperty (data, type) {
   const prevData = localStorage.getItem(type)
-  ? JSON.parse(localStorage.getItem(type))
-  : [];
-  data.forEach((ele) => {
-  if (prevData.find((pp) => pp == ele._id)) ele.deletable = true;
-  ele.isFeedbackable = false;
-  });
+    ? JSON.parse(localStorage.getItem(type))
+    : [];
+  if (prevData.find((pp) => pp == data._id)) {
+    data.deletable = true;
+    data.isFeedbackable = false;
+    return true;
+  }
+  return false;
 }
 
 export const checkCalledCards = (data) => {
-const alreadyCalledData = localStorage.getItem("alreadycalledlist")
-? JSON.parse(localStorage.getItem("alreadycalledlist"))
-: new Array();
-Array.isArray(alreadyCalledData)
-? alreadyCalledData.forEach((e) => {
-  data.forEach((ele) => {
-    if (ele._id == e) ele.isFeedbackable = true;
-  });
-})
-: {};
+  const alreadyCalledData = localStorage.getItem("alreadycalledlist")
+    ? JSON.parse(localStorage.getItem("alreadycalledlist"))
+    : new Array();
+  Array.isArray(alreadyCalledData)
+    ? alreadyCalledData.forEach((e) => {
+      data.forEach((ele) => {
+        if (ele._id == e) ele.isFeedbackable = true;
+      });
+    })
+    : {};
 }
-export const checkFeedbackedCards = (data) => {
-const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
-? JSON.parse(localStorage.getItem("feedbackedlist"))
-: new Array();
-Array.isArray(alreadyFeedbackedData)
-? alreadyFeedbackedData.forEach((e) => {
-  data.forEach((ele) => {
-    if (ele._id == e) ele.isFeedbackable = false;
-  });
-})
-: {};
+export function checkFeedbackedCards(data) {
+  const alreadyFeedbackedData = localStorage.getItem("feedbackedlist")
+    ? JSON.parse(localStorage.getItem("feedbackedlist"))
+    : new Array();
+  Array.isArray(alreadyFeedbackedData)
+    ? alreadyFeedbackedData.forEach((e) => {
+      data.forEach((ele) => {
+        if (ele._id == e) ele.isFeedbackable = false;
+      });
+    })
+    : {}
+  return data;
 }
 
 // A function for counting the number of local items of a given type
-export const countLocalOfType = (data,type) => {
+export const countLocalOfType = (data, type) => {
   const localofType = localStorage.getItem(type)
     ? JSON.parse(localStorage.getItem(type))
     : new Array();
-    return data.filter((ele) => {
-       localofType.find(ele._id)
+  return data.filter((ele) => {
+    localofType.find(ele._id)
   }).length;
 };
 
 // A function for marking an item as called (by adding its ID to local storage)
-export const markCalled = async (id) => {
+export const markCalled = async (cardData, setData) => {
   // Get the list of already-called items from local storage
   const alreadyCalled = localStorage.getItem("alreadycalledlist")
     ? JSON.parse(localStorage.getItem("alreadycalledlist"))
     : new Array();
   // Add the ID of the newly-called item to the list
-  alreadyCalled.push(id);
+  alreadyCalled.push(cardData._id);
+  cardData.isFeedbackable = true;
+  setData(new Array(cardData));
   // Store the updated list back in local storage
   localStorage.setItem("alreadycalledlist", JSON.stringify(alreadyCalled));
 };

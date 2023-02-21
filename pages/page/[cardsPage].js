@@ -23,7 +23,9 @@ export default function CardsPage({ pageType }) {
         <NextSeo title="Syrian GIVE & Receive " />
         {/* Add panel for adding new cards */}
         <div className="addPanelWrap" style={{}}>
-          <AddPanel cardsType={cardType} />
+          <AddPanel cardsType={cardType}       
+          displayedCards={displayData}
+          setDisplayedCards={setDisplayData} />
         </div>
         <div className="searchWithCards">
         {/* Search panel for filtering and searching cards */}
@@ -33,7 +35,6 @@ export default function CardsPage({ pageType }) {
           cardsType={cardType}
           setIsFiltering={setIsFiltering}
         />
-
         {/* Card paginator for displaying cards, 10 cards is the api default*/}
           {
             <CardPaginator

@@ -1,3 +1,4 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap");
 
 :root {
@@ -73,33 +74,6 @@ p {
   width: 60%;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  box-sizing: border-box;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-    color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  background: linear-gradient(
-    to top left,
-    rgb(0, 127, 255),
-    rgb(0, 89, 178) 156%
-  );
-  color: #fff;
-  border-radius: 8px;
-  border: none;
-  padding: 0.875rem 1rem;
-  font-size: 0.9rem;
-  line-height: 1.3125;
-  letter-spacing: 0;
-  cursor: pointer;
-}
-.btn:disabled {
-  background: #b5b5b5;
-}
 .addPanelWrap {
   width: 60%;
   margin-left: 10px;

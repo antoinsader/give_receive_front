@@ -154,7 +154,6 @@ export default function SearchPanel({
             required
           />
           {/* The label for the search input */}
-          <label className={styles.form__label}>كلمة </label>
         </div>
       </div>
     </div>

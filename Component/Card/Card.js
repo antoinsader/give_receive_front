@@ -1,66 +1,30 @@
-import React, { useEffect } from "react";
-import { BiPhoneCall, BiTrash, BiLike, BiDislike } from "react-icons/bi";
+import React, { useEffect, useState } from "react";
+import { BiPhoneCall, BiTrash, BiLike, BiDislike, BiMap } from "react-icons/bi";
 import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
 import { arabicMonths } from "./arabicMonths";
-import { addFlag, addFeedback, markCalled, deleteItem, isStringOnlyZeros} from "./CardsHelper";
+import { addFlag, addFeedback, markCalled, deleteItem, isStringOnlyZeros, checkCardsUserProperty } from "./CardsHelper";
 
 export default function Card({
   cardData,
   cardType
 }) {
+  const [data, setData] = useState(cardData);
+
   // Update moment.js locale with Arabic month names
   useEffect(() => {
     moment.updateLocale("ar", { months: arabicMonths });
-  }, [cardType]);
+  }, [cardType, data]);
 
   // Render the card with its elements and buttons
   return (
     <div key={cardData._id} className={styles.card}>
       {/* Card header with title, if available */}
-      <div className={styles.header}>
+      <div className={styles.title}>
         {cardData.title ? <h3>{cardData.title} </h3> : ""}
         <hr className={styles.hr}></hr>
       </div>
-
-      {/* Tags, if available */}
-      <div>
-        {cardData.tags ? (
-          <div className={styles.tags}>
-            {cardData.tags.map((ee, idx) => (
-              <div key={idx} className={styles.active}>
-                {ee}
-              </div>
-            ))}
-          </div>
-        ) : (
-          ""
-        )}
-      </div>
-
-      {/* Creation date, if available */}
-      {cardData.createdAt ? (
-        <p>
-          {" "}
-          تم النشر:{" "}
-          {moment(cardData.createdAt)
-            .locale("ar")
-            .format("DD MMMM ، الساعة: h:mm a")}{" "}
-        </p>
-      ) : (
-        ""
-      )}
-
-      {/* City, if available */}
-      {cardData.city ? <h5 className={styles.city}> {cardData.city}</h5> : ""}
-
-      {/* Details, if available */}
-      {cardData.details ? <p> {cardData.details}</p> : ""}
-
-      {/* Phone number, if available */}
-      {cardData.phoneNumber && !isStringOnlyZeros(cardData.phoneNumber) ? <p> {cardData.phoneNumber}</p> : ""}
-
       {/* Feedback and flag buttons */}
       <div className={styles.divfeedback}>
         {
@@ -69,7 +33,7 @@ export default function Card({
             className={
               cardData.isFeedbackable ? styles.feedbackbtn : styles.feedbackcounter
             }
-            onClick={cardData.isFeedbackable ? () => addFeedback(cardType,cardData._id) : () => {}}
+            onClick={cardData.isFeedbackable ? () => addFeedback(cardType, cardData._id) : () => { }}
           >
             <div className={styles.iconsContainer}>
               <BiLike className={styles.icons} />
@@ -83,7 +47,7 @@ export default function Card({
             className={
               cardData.isFeedbackable ? styles.flagbtn : styles.flagcounter
             }
-            onClick={cardData.isFeedbackable ? () => addFlag(cardType,cardData._id) : () => {}}
+            onClick={cardData.isFeedbackable ? () => addFlag(cardType, cardData._id) : () => { }}
           >
             <div className={styles.iconsContainer}>
               <BiDislike className={styles.icons} />
@@ -92,23 +56,65 @@ export default function Card({
           </button>
         }
       </div>
+      {/* Tags, if available */}
+
+      {cardData.tags ? (
+        <div className={styles.tags}>
+          {cardData.tags.map((ee, idx) => (
+            ee.trim() != '' ?
+              <div key={idx} className={styles.active}>
+                <a>
+                  {ee}
+                </a>
+              </div>
+              : ''))}
+        </div>
+      ) : (
+        ""
+      )}
+
+      {/* City, if available */}
+      {cardData.city ? <h5 className={styles.city}> <BiMap className={styles.icons} /> {cardData.city}</h5> : ""}
+
+      <div className={styles.cardDetails}>
+        {/* Details, if available */}
+        {cardData.details ? <p> {cardData.details}</p> : ""}
+
+        {/* Creation date, if available */}
+        {cardData.createdAt ? (
+          <p className={styles.cardDate}>
+            {" "}
+            تم النشر:{" "}
+            {moment(cardData.createdAt)
+              .locale("ar")
+              .format("DD MMMM ، الساعة: h:mm a")}{" "}
+          </p>
+        ) : (
+          ""
+        )}
+
+
+
+        {/* Phone number, if available */}
+        {cardData.phoneNumber && !isStringOnlyZeros(cardData.phoneNumber) ? <p> {cardData.phoneNumber}</p> : ""}
+      </div>
 
       {/* Call button */}
       <button
         className={styles.call}
         onClick={() => {
           location.href = `tel:${cardData.phoneNumber}`;
-          markCalled(cardData._id);
+          markCalled(data, setData);
         }}
       >
         اتصال <BiPhoneCall />
       </button>
       {/* 
     //The deletable attribute are only true if the id of the item exists in the local storage */}
-      {cardData.deletable ? (
+      {checkCardsUserProperty(data, setData, cardType) ? (
         <button
           className={styles.deletebtn}
-          onClick={() => deleteItem(cardType,cardData._id)}
+          onClick={() => deleteItem(cardType, cardData._id)}
         >
           ازالة
           <BiTrash />
@@ -116,4 +122,5 @@ export default function Card({
       ) : (
         ""
       )}
-    </div>)};
+    </div>)
+};

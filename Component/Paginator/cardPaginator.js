@@ -4,9 +4,8 @@ import styles from "./cardPaginator.module.css";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import { useRouter } from "next/router";
-import { checkCalledCards, checkCardsUserProperty,checkFeedbackedCards, countLocalOfType } from "../Card/CardsHelper";
 
-export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading, isFiltering}) {
+export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading, isFiltering }) {
   // State for the current page number
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -29,34 +28,24 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
       if (displayedCards?.count > 0)
         setCurrentItems(displayedCards)
       else {
-        const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage); 
-      setCurrentItems(result.data.resultArray);
-      setTotalPages(result.data.numberOfPages);
-      setDisplayedCards(result.data.resultArray);
+        const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage);
+        setCurrentItems(result.data.resultArray);
+        setTotalPages(result.data.numberOfPages);
+        setDisplayedCards(result.data.resultArray);
       }
     }
-    checkCardsUserProperty(currentItems);
-    checkCalledCards(currentItems);
-    checkFeedbackedCards(currentItems);
     // Call the fetchData function
-    if (isFiltering.length === 0) 
-    {fetchData();} 
+    if (isFiltering.length === 0) { fetchData(); }
     else {
       setCurrentItems(displayedCards);
     }
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
-  }, [currentPage,cardType,isFiltering]);
+  }, [currentPage, cardType, isFiltering]);
 
 
   return (
     <div>
-      {/* Render the cards for the current page */}
-      <div className={styles.cardsContainer}>
-      {Array.isArray(currentItems) ? currentItems.map((item) => (
-        <Card key={item._id} cardData={item} cardType={itemsType} />
-      )) : ''}
-      </div>
       {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (isFiltering.length === 0) && (
         <div className={styles.paginator}>
@@ -86,6 +75,14 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
           )}
         </div>
       )}
+      {/* Render the cards for the current page */}
+      <div className={styles.cardsContainer}>
+        {Array.isArray(currentItems) ? currentItems.map((item) => (
+          <div key={item._id} className={styles.cardWrapper}>
+            <Card key={item._id} cardData={item} cardType={itemsType} />
+          </div>
+        )) : ''}
+      </div>
     </div>
   );
 }

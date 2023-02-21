@@ -3,7 +3,7 @@ import axios from "axios";
 
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
-export default function AddPanel(cardsType) {
+export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -46,6 +46,7 @@ export default function AddPanel(cardsType) {
         prevData.push(data._id);
         localStorage.setItem(cardsType.cardsType, JSON.stringify(prevData));
       }
+      //setDisplayedCards(new Array[displayedCards.displayedCards,body])
       setLoading(false);
       setCity(''); setTitle(''); setDetails(''); setPhoneNumber(''); setTagsSelected([]);
     } catch {
@@ -56,7 +57,7 @@ export default function AddPanel(cardsType) {
   //When a user click on a tag in the "insert" form
   const addTagsSel = (ele) => {
     var newAr = [...tagsSelected];
-    const idx = tagsSelected.findIndex((e) => e.tag === ele.tag);
+    const idx = newAr.findIndex((e) => e.tag === ele.tag);
     if (idx >= 0) {
       newAr.splice(idx, 1);
     } else {
@@ -136,6 +137,7 @@ export default function AddPanel(cardsType) {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             className={styles.form__field}
+            rows={1}
             placeholder="City"
             required
           />
@@ -154,9 +156,8 @@ export default function AddPanel(cardsType) {
           />
           <label className={styles.form__label}>تفاصيل</label>
         </div>
-
+        <p>بمَ تتعلق المادة؟</p>
         <div className={styles.tags}>
-          <p>بمَ تتعلق المادة؟</p>
           {tags &&
             tags.map((ele, idx) => (
               <div
@@ -165,7 +166,7 @@ export default function AddPanel(cardsType) {
                   addTagsSel(ele.tag);
                 }}
                 className={
-                  tagsSelected.find((e) => e == ele.tag) ? styles.active : {}
+                  tagsSelected.find((e) => e == ele.tag) ? styles.active : styles.tags
                 }
               >
                 <p>{ele.tag}</p>
@@ -184,7 +185,7 @@ export default function AddPanel(cardsType) {
               loading || submitted
             }
             onClick={addForm}
-            className="btn"
+            className={styles.btn}
             style={{ marginTop: 40 }}
           >
             {loading ? "تتم الاضافة" : "اضافة"}

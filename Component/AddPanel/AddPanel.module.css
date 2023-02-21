@@ -1,7 +1,28 @@
+.btn {
+  margin-right: 30%;
+  margin-bottom: 2%;
+  background: linear-gradient(
+    to top left,
+    rgb(0, 127, 255),
+    rgb(0, 89, 178) 156%
+  );
+  color: #fff;
+  width: 120px;
+  border-radius: 10px;
+  padding: 0.875rem 1rem 1rem 1rem;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.btn:disabled {
+  background: #b5b5b5;
+}
 .root {
   background-color: white;
-  width: 100%;
+  width: 90%;
   padding: 10px;
+  margin-right: 2%;
   border-radius: 10px;
   box-shadow: 0.3rem 0.3rem 0 #1e90ff;
   direction: rtl;
@@ -20,7 +41,7 @@
   border: 0;
   border-bottom: 1px solid #9b9b9b;
   outline: 0;
-  font-size: 1rem;
+  font-size: 1.5rem;
   padding: 5px 0;
   background: transparent;
   transition: border-color 0.2s;
@@ -38,7 +59,7 @@
   top: 0;
   display: block;
   transition: 0.2s;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   color: #9b9b9b;
 }
 .form__field:focus {
@@ -76,7 +97,6 @@
   min-width: 150px;
 }
 .selectField select {
-  -webkit-appearance: none;
   padding: 5px 30px 5px 10px;
   width: 100%;
   border: 1px solid #e8eaed;
