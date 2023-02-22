@@ -11,7 +11,7 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
   const [totalPages, setTotalPages] = useState(1);
   const [currentItems, setCurrentItems] = useState([]);
   const [cardType, setCardType] = useState(itemsType);
-  const router = useRouter();
+  
   // Get the currentCards for the current page based on the current page number and the number of currentCards per page
 
   // Calculate the total number of pages based on the total number of currentCards and the number of currentCards per page
@@ -37,7 +37,8 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
     // Call the fetchData function
     if (isFiltering.length === 0) { fetchData(); }
     else {
-      setCurrentItems(displayedCards);
+      setTotalPages(Math.ceil(displayedCards.length/10));
+      setCurrentItems(displayedCards.slice((currentPage*10)-10,(currentPage*10)));
     }
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
@@ -47,7 +48,7 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
   return (
     <div>
       {/* Render the pagination buttons if there is more than one page */}
-      {totalPages > 1 && (isFiltering.length === 0) && (
+      {totalPages > 1 && (
         <div className={styles.paginator}>
           {/* Render the previous page button if not on the first page */}
           {currentPage > 1 && (

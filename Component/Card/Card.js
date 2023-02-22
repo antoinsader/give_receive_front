@@ -3,14 +3,20 @@ import { BiPhoneCall, BiTrash, BiLike, BiDislike, BiMap } from "react-icons/bi";
 import styles from "./Cards.module.css";
 import moment from "moment";
 import "moment/locale/ar";
+import "moment/locale/tr";
+
 import { arabicMonths } from "./arabicMonths";
 import { addFlag, addFeedback, markCalled, deleteItem, isStringOnlyZeros, checkCardsUserProperty } from "./CardsHelper";
+import { useTranslation } from "react-i18next";
 
 export default function Card({
   cardData,
   cardType
 }) {
   const [data, setData] = useState(cardData);
+  const { t, i18n } = useTranslation();
+  const languageCode = i18n.language;
+
 
   // Update moment.js locale with Arabic month names
   useEffect(() => {
@@ -84,10 +90,10 @@ export default function Card({
         {cardData.createdAt ? (
           <p className={styles.cardDate}>
             {" "}
-            تم النشر:{" "}
+            {t("PUBLISHED_AT")}{" "}
             {moment(cardData.createdAt)
-              .locale("ar")
-              .format("DD MMMM ، الساعة: h:mm a")}{" "}
+              .locale(languageCode)
+              .format(t("DATE_FORMAT"))}{" "}
           </p>
         ) : (
           ""
@@ -107,7 +113,7 @@ export default function Card({
           markCalled(data, setData);
         }}
       >
-        اتصال <BiPhoneCall />
+         {t("CALL")} <BiPhoneCall />
       </button>
       {/* 
     //The deletable attribute are only true if the id of the item exists in the local storage */}
@@ -116,7 +122,7 @@ export default function Card({
           className={styles.deletebtn}
           onClick={() => deleteItem(cardType, cardData._id)}
         >
-          ازالة
+          {t("REMOVE")}
           <BiTrash />
         </button>
       ) : (

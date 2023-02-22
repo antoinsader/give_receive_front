@@ -1,19 +1,25 @@
 import Link from "next/link";
 import styles from "./Slogan.module.css";
-const Slogan = ({ mobile }) => {
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../LanguageSwitcher/Switcher";
+
+function Slogan ({ mobile }) {
+  const { t } = useTranslation();
+
   return (
     <div style={mobile ? { flex: 1, textAlign: "center" } : {}}>
+      <LanguageSwitcher></LanguageSwitcher>
       <h1 className={styles.title}>
         <Link href={"/"}>
           <a>
-            Syrian <span> GIVE & Receive </span>
+             <span> {t("SYRIAN_GIVE_AND_RECEIVE")} </span>
           </a>
         </Link>
       </h1>
       {mobile ? (
         ""
       ) : (
-        <p className={styles.description}> تبرع او احصل على المساعدة.</p>
+        <p className={styles.description}> {t("GIVE_OR_GET_HELP")} </p>
       )}
     </div>
   );

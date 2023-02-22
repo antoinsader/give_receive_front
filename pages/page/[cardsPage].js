@@ -5,12 +5,14 @@ import SearchPanel from "../../Component/SeacrchPanel/SearchPanel";
 import CardPaginator from "../../Component/Paginator/cardPaginator";
 import Spinner from "../../Component/Spinner/Spinner";
 import NoticeHelper from "../../Component/Card/NoticeHelper";
+import { useTranslation } from 'react-i18next';
 
 export default function CardsPage({ pageType }) {
   const [displayData, setDisplayData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isFiltering, setIsFiltering] = useState([]);
   const [cardType, setCardType] = useState(pageType);
+  const { t } = useTranslation();
 
   return (
     <div style={{ width: "100%" }}>
@@ -20,7 +22,7 @@ export default function CardsPage({ pageType }) {
       <NoticeHelper pageType={pageType.type} />
 
       <div className="givePageRoot" style={{}}>
-        <NextSeo title="Syrian GIVE & Receive " />
+        <NextSeo title={t('SYRIAN_GIVE_AND_RECEIVE')} />
         {/* Add panel for adding new cards */}
         <div className="addPanelWrap" style={{}}>
           <AddPanel cardsType={cardType}       

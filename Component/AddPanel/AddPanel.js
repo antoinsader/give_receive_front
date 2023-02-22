@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
+import { useTranslation } from "react-i18next";
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
+
 export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
@@ -17,6 +18,8 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
   const [feedbacked, setFeedbacked] = useState(0);
   const [loading, setLoading] = useState(false);
   const [type, setType] = useState(cardsType.cardsType);
+  const { t } = useTranslation();
+
 
   //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
@@ -88,23 +91,23 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
         ""
       ) : (
         <div className={styles.btnMbl}>
-          <button className="btn" onClick={() => setMobileCollapse(true)}>
-            {{ cardsType } == 'give' ? <h1>تبرع: </h1> : ""}
-            {{ cardsType } == 'receive' ? <h1>تسجيل مساعدة </h1> : ""}
-            {{ cardsType } == 'lost' ? <h1>تسجيل مادة مفقودة </h1> : ""}
-            {{ cardsType } == 'found' ? <h1>تسجيل مادة عثرت عليها </h1> : ""}
-            {{ cardsType } == 'reclaim' ? <h1>تسجيل شكوى </h1> : ""}
-          </button>
+        <button className="btn" onClick={() => setMobileCollapse(true)}>
+        {cardsType == 'give' ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
+        {cardsType == 'receive' ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
+        {cardsType == 'lost' ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
+        {cardsType == 'found' ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
+        {cardsType == 'reclaim' ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
+        </button>
         </div>
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
         <div>
-          {{ cardsType } == 'give' ? <h1>تبرع: </h1> : ""}
-          {{ cardsType } == 'receive' ? <h1>طلب مساعدة: </h1> : ""}
-          {{ cardsType } == 'found' ? <h1>تسجيل مادة عثرت عليها: </h1> : ""}
-          {{ cardsType } == 'lost' ? <h1>تسجيل مادة مفقودة: </h1> : ""}
-          {{ cardsType } == 'reclaim' ? <h1>تسجيل شكوى </h1> : ""}
+        {cardsType == 'give' ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
+        {cardsType == 'receive' ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
+        {cardsType == 'lost' ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
+        {cardsType == 'found' ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
+        {cardsType == 'reclaim' ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -115,7 +118,7 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             placeholder="Name"
             required
           />
-          <label className={styles.form__label}>اسم المادة</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_NAME")}</label>
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -128,7 +131,7 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             placeholder="Phone number"
             required
           />
-          <label className={styles.form__label}>رقم الهاتف</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_PHONE_NUMBER")}</label>
         </div>
 
         <div className={styles.form__group + " " + styles.field}>
@@ -141,7 +144,7 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             placeholder="City"
             required
           />
-          <label className={styles.form__label}>المدينة</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_CITY")}</label>
         </div>
 
         <div className={styles.form__group + " " + styles.field}>
@@ -154,9 +157,9 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             rows={5}
             required
           />
-          <label className={styles.form__label}>تفاصيل</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_DETAILS")}</label>
         </div>
-        <p>بمَ تتعلق المادة؟</p>
+        <p>{t("ADD_PANEL_RELATED_TO")}</p>
         <div className={styles.tags}>
           {tags &&
             tags.map((ele, idx) => (
@@ -188,7 +191,7 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             className={styles.btn}
             style={{ marginTop: 40 }}
           >
-            {loading ? "تتم الاضافة" : "اضافة"}
+            {loading ? t("ADD_PANEL_ADDING") : t("ADD_PANEL_ADD")}
           </button>
         </div>
       </div>

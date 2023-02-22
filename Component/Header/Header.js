@@ -1,29 +1,32 @@
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 import styles from "./Header.module.css";
 
 const Header = () => {
+  const { t } = useTranslation();
+
   return (
     <div className={styles.header}>
       <h1 className={styles.title}>
-      أعطِ وخذ هو موقع يصل بين من يريد تقديم المساعدة ومن يحتاجها
-        </h1>
+        {t("HEADER_TITLE")}
+      </h1>
       <p className={styles.description}>
-      إذا كنت متبرعاً لديك خياران: إما الضغط على زر (تبرع) لتضيف الخدمة التي تريد التبرع بها، أو الضغط على (طلب) لتبحث عن طلب تستطيع تلبيته.
-
-
-        </p>
+        {t("DONOR_DESCRIPTION")}
+      </p>
       <p className={styles.description}>
-      إذا كنت محتاجاً لديك خياران: إما الضغط على زر(طلب) لتطلب خدمة ما، أو الضغط على زر (تبرع) لتبحث عن متبرع يلبي طلبك.
-
-
-        </p>
+        {t("RECIPIENT_DESCRIPTION")}
+      </p>
       <div style={{ display: "flex" }}>
         <Link href="/give">
-          <button className={"btn " + styles.btn}> تبرع</button>
+          <button className={"btn " + styles.btn}>
+            {t("GIVE_BUTTON")}
+          </button>
         </Link>
         <Link href="/receive">
-          <button className={"btn " + styles.btn}> طلب</button>
+          <button className={"btn " + styles.btn}>
+            {t("RECEIVE_BUTTON")}
+          </button>
         </Link>
       </div>
     </div>

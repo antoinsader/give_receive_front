@@ -3,7 +3,7 @@ import { SiteFooter } from '../Component/Navbar/Nav'
 
 export default function Document() {
   return (
-    <Html lang="ar">
+    <Html>
       <Head />
       <body>
         <Main />

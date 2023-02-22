@@ -9,6 +9,7 @@ import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 import { key } from "node_env";
+import { useTranslation } from "react-i18next";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -17,56 +18,41 @@ const NavDesktop = () => {
   // Render the desktop navigation bar
   const router = useRouter();
   const currentPath = router.pathname;
+  const { t } = useTranslation();
+
   return (
     <nav className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
       <ul>
-
         <li className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger}>
-          <Link href={"/urgent"}> إبلاغ عن شخص تحت الأنقاض </Link>
+          <Link href={"/urgent"}>{t("URGENT")}</Link>
         </li>
         <li className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""}>
-          <Link href={"https://syr-shelters.onrender.com/"}> ملاجئ </Link>
+          <Link href={"https://syr-shelters.onrender.com/"}>{t("SHELTERS")}</Link>
         </li>
         <li className={currentPath === "https://earthquake23.info/" ? styles.active : ""}>
-          <Link href={"https://earthquake23.info/"}> البحث عن المفقودين </Link>
+          <Link href={"https://earthquake23.info/"}>{t("MISSING")}</Link>
         </li>
 
         {cardPages.map((page, key) => (
-          //I know this is not working as next standards specify, however I'm unable to debug this for the time being
           <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
-            <a href={`/page/${page}`}>{title(page)}</a>
+            <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
           </li>
         ))}
 
         <li className={currentPath === "/" ? styles.active : ""}>
-          <Link href={"/"}> الرئيسية </Link>
+          <Link href={"/"}>{t("HOME")}</Link>
         </li>
       </ul>
     </nav>
   );
-}
-
-const title = (page) => {
-  switch (page) {
-    case 'give':
-      return 'تبرع'
-    case 'receive':
-      return 'طلب'
-    case 'found':
-      return 'موجودات'
-    case 'lost':
-      return 'مفقودات'
-    case 'reclaim':
-      return 'شكاوي'
-    default: return 'new page'
-  }
-}
+};
 
 // NavMobile component
 const NavMobile = ({ tags }) => {
   // State to control mobile menu open/close
   const [MobileListOpen, setMobileListOpen] = useState(false);
+  const { t } = useTranslation();
 
   // Get the current path using useRouter hook
   const router = useRouter();
@@ -87,20 +73,20 @@ const NavMobile = ({ tags }) => {
                 className={currentPath === "/" ? styles.active : ""}
                 onClick={() => setMobileListOpen(false)}
               >
-                رئيسية</a>
+              {t("HOME")}</a>
             </Link>
           </li>
           {cardPages.map((page, key) => (
             //I know this is not working as next standards specify, however I'm unable to debug this for the time being
             <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
-              <a href={`/page/${page}`}>{title(page)}</a>
+              <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
             {page==='give' ? <ul className={styles.subMenu}>
               {tags &&
                 tags
-                  .filter((t) => t.showInSub)
-                  .map((t, idx) => (
-                    <Link key={idx} href={`/page/give?tag=${t.id}`}>
-                      <a onClick={() => setMobileListOpen(false)}>{t.tag}</a>
+                  .filter((f) => f.showInSub)
+                  .map((f, idx) => (
+                    <Link key={idx} href={`/page/give?tag=${f.id}`}>
+                      <a onClick={() => setMobileListOpen(false)}>{t(f.tag)}</a>
                     </Link>
                   ))}</ul> : ''}
           </li>
@@ -108,18 +94,18 @@ const NavMobile = ({ tags }) => {
           <li className={styles.lidanger}>
             <Link href={"/urgent"}>
               <a className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger} onClick={() => setMobileListOpen(false)}>
-                إبلاغ عن شخص تحت الأنقاض
+              {t("URGENT")}
               </a>
             </Link>
           </li>
           <li>
             <Link href={"https://syr-shelters.onrender.com/"}>
-              <a className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>ملاجئ</a>
+              <a className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> {t("SHELTERS")}</a>
             </Link>
           </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
-              <a className={currentPath === "https://earthquake23.info/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}>البحث عن المفقودين</a>
+              <a className={currentPath === "https://earthquake23.info/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> {t("MISSING")}</a>
             </Link>
           </li>
         </ul>
@@ -134,6 +120,7 @@ const Nav = () => {
   const [tags, setTags] = useState([]);
   const [tagsNotAdded, setTagsNotAdded] = useState(true);
   const router = useRouter();
+  const { t } = useTranslation();
 
   // Function for fetching tags from the API when tagsNotAdded is true
   useEffect(() => {
@@ -160,6 +147,8 @@ const Nav = () => {
 
 // Component for displaying the site footer
 export function SiteFooter() {
+  const { t } = useTranslation();
+
   return (
 
     <footer className={styles.myfooter}>
@@ -173,7 +162,7 @@ export function SiteFooter() {
 
       <div className={styles.footerContainer}>
         <Link href={"/privacypolicy"}>
-          <a className={styles.footerLink} onClick={() => setMobileListOpen(false)}> سياسة الخصوصية للمبادرة</a>
+          <a className={styles.footerLink} onClick={() => setMobileListOpen(false)}> {t("PRIVACY_POLICY")}</a>
         </Link>
       </div>
     </footer>

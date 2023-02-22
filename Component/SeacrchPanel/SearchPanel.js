@@ -4,6 +4,7 @@ import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import Spinner from "../Spinner/Spinner";
 import styles from "./SearchPanel.module.css";
+import { useTranslation } from 'react-i18next';
 
 export default function SearchPanel({
   displayedCards,
@@ -11,6 +12,7 @@ export default function SearchPanel({
   cardsType,
   setIsFiltering
 }) {
+  const { t } = useTranslation();
   const [citiesSelected, setCitiesSelected] = useState([]);
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tags, setTags] = useState([]);
@@ -18,6 +20,7 @@ export default function SearchPanel({
   const [qry, setQry] = useState("");
   const [citiesNotAdded, setCitiesNotAdded] = useState(true);
   const [tagsNotAdded, setTagsNotAdded] = useState(true);
+  const [fetchingData, setFetchingData] = useState(false);
 
   const router = useRouter();
   const { query } = router;
@@ -38,25 +41,36 @@ export default function SearchPanel({
 
   // effect that runs whenever the user changes the selected cities, tags, or query string
   useEffect(() => {
-    // filter the displayed cards based on the selected filters
-    const newAr = displayedCards.filter((item) => {
-      const detailsMatch = item.details
-        .split(" ")
-        .some((word) => word.includes(qry));
-      const titleMatch = item.title
-        .split(" ")
-        .some((word) => word.includes(qry));
-      const citiesMatch =
-        citiesSelected.length === 0 || citiesSelected.includes(item.city);
-      const tagsMatch =
-        tagsSelected.length === 0 ||
-        tagsSelected.some((tag) => item.tags.includes(tag));
-      return citiesMatch && tagsMatch && (detailsMatch || titleMatch);
-    });
-
-    // update the displayed cards state with the filtered results
-    setDisplayedCards([...newAr]);
-
+    // update the filtering state
+    if (citiesSelected.length === 0 && tagsSelected.length === 0 && !qry) {
+      setIsFiltering([]);
+    }
+    else {
+      // fetch cards based on the selected filters
+      setFetchingData(true);
+      console.log(API_URL + cardsType + '/ilter/?title=' + qry
+        + '&detaisls=' + qry
+        + '&phoneNumber=' + qry
+        + '&city=' + citiesSelected
+        + '&tags=' + tagsSelected);
+      const filters = {
+        city: citiesSelected.length > 0 ? JSON.stringify(citiesSelected) : null,
+        tags: tagsSelected.length > 0 ? JSON.stringify(tagsSelected) : null,
+        title: qry ? (/^\d+$/.test(qry) ? null : qry) : null,
+        phoneNumber: qry ? (/^\d+$/.test(qry) ? qry : null) : null,
+        details: qry ? (/^\d+$/.test(qry) ? null : qry) : null
+      }
+      axios
+        .get(API_URL + cardsType + '/filter', { params: filters })
+        .then((res) => {
+          console.log('response is ', res.data);
+          setFetchingData(false);
+          setDisplayedCards([...res.data]);
+          setIsFiltering(new Array(res.data.count, citiesSelected.length, tagsSelected.length, qry));
+        })
+        .catch((ex) => console.error(ex));
+      // update the displayed cards state with the filtered results
+    }
     // fetch the cities if they haven't been added yet
     if (citiesNotAdded) {
       axios
@@ -83,21 +97,15 @@ export default function SearchPanel({
         .catch((ex) => console.error(ex));
     }
 
-    // update the filtering state
-    if (citiesSelected.length === 0 && tagsSelected.length === 0 && !qry) {
-      setIsFiltering([]);
-    } else {
-      setIsFiltering([citiesSelected.length, tagsSelected.length, qry]);
-    }
   }, [citiesSelected, tagsSelected, qry]);
 
   return (
     // The main container for the search panel
     <div className={styles.SearchPanel}>
-
+      {t('SEARCH_IN_ALL_PAGES')}:
       {/* The container for the city filter */}
       <div>
-        <p>البحث عن المدينة </p>
+        <p>{t('SEARCH_BY_CITY')}</p>
         <div className={styles.citiesDiv}>
           {/* If there are cities, map through them and create a div for each */}
           {cities.length > 0 ? cities.map((ele) => (
@@ -117,10 +125,10 @@ export default function SearchPanel({
 
       {/* The container for the keyword filter */}
       <div>
-        <p>البحث عن طريق كلمات مفتاحية </p>
+        <p>{t('SEARCH_BY_KEYWORD')}</p>
         <div className={styles.tagsDiv}>
           {/* If there are tags, map through them and create a div for each */}
-          {tags.length > 0 ? tags.map((ele) => (
+          {(tags.length > 0) ? tags.map((ele) => (
             <div
               // Call addTagToSrch function on click
               onClick={() => addTagToSrch(ele.tag)}
@@ -137,7 +145,7 @@ export default function SearchPanel({
 
       {/* The container for the search input */}
       <div>
-        <p>البحث عن كلمة </p>
+        {fetchingData ? <p>{t('SEARCHING')}</p> : <p>{t('SEARCH_BY_WORD_OR_PHONE')}</p>}
         <div className={`${styles.form__group} ${styles.field}`}>
           <input
             // Input type is text
@@ -149,7 +157,7 @@ export default function SearchPanel({
             // Add CSS class to the input element
             className={styles.form__field}
             // Placeholder text for the input
-            placeholder="كلمة"
+            placeholder={t('ENTER_A_WORD')}
             // Input is required
             required
           />

@@ -1,12 +1,15 @@
 import { countLocalOfType } from "./CardsHelper";
+import { useTranslation } from "react-i18next";
 
 export default function NoticeHelper({ pageType }) {
+  const { t } = useTranslation();
+
   switch (pageType) {
     case "give":
       const giveCount = countLocalOfType(pageType);
       return giveCount > 0 ? (
         <p className="notice">
-          لديك عروض عدد : {giveCount} <br></br> اذا نفذت الكمية الرجاء الإزالة
+          {t("YOU_HAVE_OFFERS_NUMBER")} {giveCount} <br></br> {t("PLEASE_REMOVE_IF_OFFERED")}
         </p>
       ) : (
         ""
