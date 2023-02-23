@@ -24,9 +24,6 @@ const NavDesktop = () => {
     <nav className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
       <ul>
-        <li className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger}>
-          <Link href={"/urgent"}>{t("URGENT")}</Link>
-        </li>
         <li className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""}>
           <Link href={"https://syr-shelters.onrender.com/"}>{t("SHELTERS")}</Link>
         </li>

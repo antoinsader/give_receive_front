@@ -12,12 +12,18 @@ const LanguageSwitcher = () => {
         setSelectedLanguage(languageCode);
     };
 
-    
+    const getLanguageName = (language) => {
+        switch(language){
+            case 'ar': return 'العربية'
+            case 'en': return 'English'
+            case 'tr': return 'Türkçe'
+          }
+    }
     return (
         <select value={selectedLanguage} onChange={handleLanguageChange}>
             {Object.keys(i18n.services.resourceStore.data).map((language) => (
                 <option key={language} value={language}>
-                    {language}
+                  {getLanguageName(language)}
                 </option>
             ))}
         </select>

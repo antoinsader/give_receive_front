@@ -23,6 +23,18 @@ span {
   color: var(--color-textGray);
 }
 
+.ribbon {
+  position:fixed;
+  background-color:black;
+  color:white;
+  top:40px;
+  left:-40px;
+  width:200px;
+  transform:rotate(-45deg);
+  text-align:center;
+  z-index: 19999;
+}
+
 a {
   color: inherit;
   text-decoration: none;

@@ -8,7 +8,6 @@ function Slogan ({ mobile }) {
 
   return (
     <div style={mobile ? { flex: 1, textAlign: "center" } : {}}>
-      <LanguageSwitcher></LanguageSwitcher>
       <h1 className={styles.title}>
         <Link href={"/"}>
           <a>
@@ -21,6 +20,7 @@ function Slogan ({ mobile }) {
       ) : (
         <p className={styles.description}> {t("GIVE_OR_GET_HELP")} </p>
       )}
+         <LanguageSwitcher></LanguageSwitcher>
     </div>
   );
 };
