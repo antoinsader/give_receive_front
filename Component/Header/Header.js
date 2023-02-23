@@ -18,12 +18,12 @@ const Header = () => {
         {t("RECIPIENT_DESCRIPTION")}
       </p>
       <div style={{ display: "flex" }}>
-        <Link href="/give">
+        <Link href="/page/give">
           <button className={"btn " + styles.btn}>
             {t("GIVE_BUTTON")}
           </button>
         </Link>
-        <Link href="/receive">
+        <Link href="/page/receive">
           <button className={"btn " + styles.btn}>
             {t("RECEIVE_BUTTON")}
           </button>

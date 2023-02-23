@@ -5,7 +5,7 @@ import SearchPanel from "../../Component/SeacrchPanel/SearchPanel";
 import CardPaginator from "../../Component/Paginator/cardPaginator";
 import Spinner from "../../Component/Spinner/Spinner";
 import NoticeHelper from "../../Component/Card/NoticeHelper";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 export default function CardsPage({ pageType }) {
   const [displayData, setDisplayData] = useState([]);
@@ -22,22 +22,24 @@ export default function CardsPage({ pageType }) {
       <NoticeHelper pageType={pageType.type} />
 
       <div className="givePageRoot" style={{}}>
-        <NextSeo title={t('SYRIAN_GIVE_AND_RECEIVE')} />
+        <NextSeo title={t("SYRIAN_GIVE_AND_RECEIVE")} />
         {/* Add panel for adding new cards */}
         <div className="addPanelWrap" style={{}}>
-          <AddPanel cardsType={cardType}       
-          displayedCards={displayData}
-          setDisplayedCards={setDisplayData} />
+          <AddPanel
+            cardsType={pageType}
+            displayedCards={displayData}
+            setDisplayedCards={setDisplayData}
+          />
         </div>
         <div className="searchWithCards">
-        {/* Search panel for filtering and searching cards */}
-        <SearchPanel
-          displayedCards={displayData}
-          setDisplayedCards={setDisplayData}
-          cardsType={cardType}
-          setIsFiltering={setIsFiltering}
-        />
-        {/* Card paginator for displaying cards, 10 cards is the api default*/}
+          {/* Search panel for filtering and searching cards */}
+          <SearchPanel
+            displayedCards={displayData}
+            setDisplayedCards={setDisplayData}
+            cardsType={cardType}
+            setIsFiltering={setIsFiltering}
+          />
+          {/* Card paginator for displaying cards, 10 cards is the api default*/}
           {
             <CardPaginator
               displayedCards={displayData}

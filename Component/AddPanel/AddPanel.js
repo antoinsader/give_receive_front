@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
 
-export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
+export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
   //The following states control the inputs
   const [title, setTitle] = useState("");
   const [details, setDetails] = useState("");
@@ -19,11 +19,8 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
   const [loading, setLoading] = useState(false);
   const [type, setType] = useState(cardsType.cardsType);
   const { t } = useTranslation();
-
-
   //This state to control the collapse of the add form
   const [mobileCollapse, setMobileCollapse] = useState(false);
-
 
   // Function to send post request with the body to add a document
   const addForm = async () => {
@@ -40,7 +37,10 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
     try {
       setLoading(true);
       setSubmitted(true);
-      const { data } = await axios.post(API_URL + cardsType.cardsType + "/", body);
+      const { data } = await axios.post(
+        API_URL + cardsType.cardsType + "/",
+        body
+      );
       if (data._id) {
         //if the insertion was successfull, add the inserted item's id to the localstorage
         const prevData = localStorage.getItem(cardsType.cardsType)
@@ -51,7 +51,11 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
       }
       //setDisplayedCards(new Array[displayedCards.displayedCards,body])
       setLoading(false);
-      setCity(''); setTitle(''); setDetails(''); setPhoneNumber(''); setTagsSelected([]);
+      setCity("");
+      setTitle("");
+      setDetails("");
+      setPhoneNumber("");
+      setTagsSelected([]);
     } catch {
       setLoading(false);
     }
@@ -74,7 +78,9 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
     const func = async () => {
       try {
         const resTags = await axios.get(API_URL + "Tags/getAll");
-        const filteredTags = await resTags.data.filter(tag => tag.type.toLowerCase().includes(cardsType.cardsType));
+        const filteredTags = await resTags.data.filter((tag) =>
+          tag.type.toLowerCase().includes(cardsType.cardsType)
+        );
         setTags(filteredTags);
         setTagsNotAdded(false);
       } catch (ex) {
@@ -84,30 +90,29 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
     if (tagsNotAdded) func();
   }, [tagsSelected]);
 
-
   return (
     <div>
       {mobileCollapse ? (
         ""
       ) : (
         <div className={styles.btnMbl}>
-        <button className="btn" onClick={() => setMobileCollapse(true)}>
-        {cardsType == 'give' ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
-        {cardsType == 'receive' ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
-        {cardsType == 'lost' ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
-        {cardsType == 'found' ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
-        {cardsType == 'reclaim' ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
-        </button>
+          <button className="btn" onClick={() => setMobileCollapse(true)}>
+            {type == "give" ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
+            {type == "receive" ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
+            {type == "lost" ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
+            {type == "found" ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
+            {type == "reclaim" ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
+          </button>
         </div>
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
-        <div>
-        {cardsType == 'give' ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
-        {cardsType == 'receive' ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
-        {cardsType == 'lost' ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
-        {cardsType == 'found' ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
-        {cardsType == 'reclaim' ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
+        <div> 
+          {type == "give" ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
+          {type == "receive" ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
+          {type == "lost" ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
+          {type == "found" ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
+          {type == "reclaim" ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -131,7 +136,9 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
             placeholder="Phone number"
             required
           />
-          <label className={styles.form__label}>{t("ADD_PANEL_PHONE_NUMBER")}</label>
+          <label className={styles.form__label}>
+            {t("ADD_PANEL_PHONE_NUMBER")}
+          </label>
         </div>
 
         <div className={styles.form__group + " " + styles.field}>
@@ -169,7 +176,9 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
                   addTagsSel(ele.tag);
                 }}
                 className={
-                  tagsSelected.find((e) => e == ele.tag) ? styles.active : styles.tags
+                  tagsSelected.find((e) => e == ele.tag)
+                    ? styles.active
+                    : styles.tags
                 }
               >
                 <p>{ele.tag}</p>
@@ -185,7 +194,8 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
               phoneNumber.length < 4 ||
               details == "" ||
               city == "" ||
-              loading || submitted
+              loading ||
+              submitted
             }
             onClick={addForm}
             className={styles.btn}
@@ -198,4 +208,3 @@ export default function AddPanel(cardsType,displayedCards,setDisplayedCards) {
     </div>
   );
 }
-

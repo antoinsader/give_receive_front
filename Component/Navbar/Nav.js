@@ -27,15 +27,32 @@ const NavDesktop = () => {
         <li className={currentPath === "/urgent" ? styles.active : ""}>
           <Link href={"/urgent"}>{t("URGENT")}</Link>
         </li>
-        <li className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""}>
-          <Link href={"https://syr-shelters.onrender.com/"}>{t("SHELTERS")}</Link>
+        <li
+          className={
+            currentPath === "https://syr-shelters.onrender.com/"
+              ? styles.active
+              : ""
+          }
+        >
+          <Link href={"https://syr-shelters.onrender.com/"}>
+            {t("SHELTERS")}
+          </Link>
         </li>
-        <li className={currentPath === "https://earthquake23.info/" ? styles.active : ""}>
+        <li
+          className={
+            currentPath === "https://earthquake23.info/" ? styles.active : ""
+          }
+        >
           <Link href={"https://earthquake23.info/"}>{t("MISSING")}</Link>
         </li>
 
         {cardPages.map((page, key) => (
-          <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+          <li
+            key={key}
+            className={
+              router.query.cardsPage?.includes(page) ? styles.active : ""
+            }
+          >
             <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
           </li>
         ))}
@@ -57,15 +74,20 @@ const NavMobile = ({ tags }) => {
   // Get the current path using useRouter hook
   const router = useRouter();
   const currentPath = router.pathname;
-  const cardPages = ["reclaim", "found", "lost", "receive", "give"];
+  const cardPages = ["receive", "give", "reclaim", "found", "lost"];
 
   // Render the mobile navigation bar
   return (
     <nav key={key} className={styles.navMobile}>
       <IoMenu onClick={() => setMobileListOpen(true)} />
       <Slogan mobile />
-      <div className={styles.mobList + " " + (MobileListOpen ? styles.open : "")}>
-        <IoCloseSharp className={styles.close} onClick={() => setMobileListOpen(false)} />
+      <div
+        className={styles.mobList + " " + (MobileListOpen ? styles.open : "")}
+      >
+        <IoCloseSharp
+          className={styles.close}
+          onClick={() => setMobileListOpen(false)}
+        />
         <ul>
           <li>
             <Link href={"/"}>
@@ -73,39 +95,75 @@ const NavMobile = ({ tags }) => {
                 className={currentPath === "/" ? styles.active : ""}
                 onClick={() => setMobileListOpen(false)}
               >
-              {t("HOME")}</a>
+                {t("HOME")}
+              </a>
             </Link>
           </li>
           {cardPages.map((page, key) => (
             //I know this is not working as next standards specify, however I'm unable to debug this for the time being
-            <li key={key} className={router.query.cardsPage?.includes(page) ? styles.active : ""}>
+            <li
+              key={key}
+              className={
+                router.query.cardsPage?.includes(page) ? styles.active : ""
+              }
+            >
               <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
-            {page==='give' ? <ul className={styles.subMenu}>
-              {tags &&
-                tags
-                  .filter((f) => f.showInSub)
-                  .map((f, idx) => (
-                    <Link key={idx} href={`/page/give?tag=${f.id}`}>
-                      <a onClick={() => setMobileListOpen(false)}>{t(f.tag)}</a>
-                    </Link>
-                  ))}</ul> : ''}
-          </li>
+              {page === "give" ? (
+                <ul className={styles.subMenu}>
+                  {tags &&
+                    tags
+                      .filter((f) => f.showInSub)
+                      .map((f, idx) => (
+                        <Link key={idx} href={`/page/give?tag=${f.id}`}>
+                          <a onClick={() => setMobileListOpen(false)}>
+                            {t(f.tag)}
+                          </a>
+                        </Link>
+                      ))}
+                </ul>
+              ) : (
+                ""
+              )}
+            </li>
           ))}
           <li>
             <Link href={"/urgent"}>
-              <a className={currentPath === "/urgent" ? styles.active : ''} onClick={() => setMobileListOpen(false)}>
-              {t("URGENT")}
+              <a
+                className={currentPath === "/urgent" ? styles.active : ""}
+                onClick={() => setMobileListOpen(false)}
+              >
+                {t("URGENT")}
               </a>
             </Link>
           </li>
           <li>
             <Link href={"https://syr-shelters.onrender.com/"}>
-              <a className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> {t("SHELTERS")}</a>
+              <a
+                className={
+                  currentPath === "https://syr-shelters.onrender.com/"
+                    ? styles.active
+                    : ""
+                }
+                onClick={() => setMobileListOpen(false)}
+              >
+                {" "}
+                {t("SHELTERS")}
+              </a>
             </Link>
           </li>
           <li>
             <Link href={"https://earthquake23.info/"}>
-              <a className={currentPath === "https://earthquake23.info/" ? styles.active : ""} onClick={() => setMobileListOpen(false)}> {t("MISSING")}</a>
+              <a
+                className={
+                  currentPath === "https://earthquake23.info/"
+                    ? styles.active
+                    : ""
+                }
+                onClick={() => setMobileListOpen(false)}
+              >
+                {" "}
+                {t("MISSING")}
+              </a>
             </Link>
           </li>
         </ul>
@@ -150,25 +208,36 @@ export function SiteFooter() {
   const { t } = useTranslation();
 
   return (
-
     <footer className={styles.myfooter}>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+      />
       <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/js/all.min.js"></script>
       <div className={styles.socialButtons}>
-        <a className={styles.myfb} href="https://www.facebook.com/helpsyr.fb" target="_blank" rel="noopener noreferrer">
+        <a
+          className={styles.myfb}
+          href="https://www.facebook.com/helpsyr.fb"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <i className="fab fa-facebook fa-lg" aria-hidden="true"></i>
         </a>
       </div>
 
       <div className={styles.footerContainer}>
         <Link href={"/privacypolicy"}>
-          <a className={styles.footerLink} onClick={() => setMobileListOpen(false)}> {t("PRIVACY_POLICY")}</a>
+          <a
+            className={styles.footerLink}
+            onClick={() => setMobileListOpen(false)}
+          >
+            {" "}
+            {t("PRIVACY_POLICY")}
+          </a>
         </Link>
       </div>
     </footer>
   );
 }
-
-
 
 export default Nav;

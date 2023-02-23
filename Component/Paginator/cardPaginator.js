@@ -5,13 +5,19 @@ import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import { useRouter } from "next/router";
 
-export default function CardPaginator({ displayedCards, setDisplayedCards, itemsType, setIsLoading, isFiltering }) {
+export default function CardPaginator({
+  displayedCards,
+  setDisplayedCards,
+  itemsType,
+  setIsLoading,
+  isFiltering,
+}) {
   // State for the current page number
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [currentItems, setCurrentItems] = useState([]);
   const [cardType, setCardType] = useState(itemsType);
-  
+
   // Get the currentCards for the current page based on the current page number and the number of currentCards per page
 
   // Calculate the total number of pages based on the total number of currentCards and the number of currentCards per page
@@ -25,34 +31,50 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
     async function fetchData() {
       // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
       // Update the currentItems and totalPages states with the result from the API or passed cards if any
-      if (displayedCards?.count > 0)
-        setCurrentItems(displayedCards)
+      if (displayedCards?.count > 0) setCurrentItems(displayedCards);
       else {
-        const result = await axios.get(API_URL + itemsType + '/offset/' + currentPage);
+        const result = await axios.get(
+          API_URL + itemsType + "/offset/" + currentPage
+        );
         setCurrentItems(result.data.resultArray);
         setTotalPages(result.data.numberOfPages);
         setDisplayedCards(result.data.resultArray);
       }
     }
     // Call the fetchData function
-    if (isFiltering.length === 0) { fetchData(); }
-    else {
-      setTotalPages(Math.ceil(displayedCards.length/10));
-      setCurrentItems(displayedCards.slice((currentPage*10)-10,(currentPage*10)));
+    if (isFiltering.length === 0) {
+      fetchData();
+    } else {
+      setTotalPages(Math.ceil(displayedCards.length / 10));
+      setCurrentItems(
+        displayedCards.slice(currentPage * 10 - 10, currentPage * 10)
+      );
     }
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
   }, [currentPage, cardType, isFiltering]);
 
-
   return (
     <div>
+      {/* Render the cards for the current page */}
+      <div className={styles.cardsContainer}>
+        {Array.isArray(currentItems)
+          ? currentItems.map((item) => (
+              <div key={item._id} className={styles.cardWrapper}>
+                <Card key={item._id} cardData={item} cardType={itemsType} />
+              </div>
+            ))
+          : ""}
+      </div>
       {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (
         <div className={styles.paginator}>
           {/* Render the previous page button if not on the first page */}
           {currentPage > 1 && (
-            <button className={styles.paginatorbutton} onClick={() => setCurrentPage(currentPage - 1)}>
+            <button
+              className={styles.paginatorbutton}
+              onClick={() => setCurrentPage(currentPage - 1)}
+            >
               &lt;
             </button>
           )}
@@ -60,7 +82,9 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
           {/* Render a button for each page */}
           {Array.from(Array(totalPages).keys()).map((pageNumber) => (
             <button
-              className={`${styles.paginatorbutton} ${currentPage === pageNumber + 1 ? styles.currentpage : ""}`}
+              className={`${styles.paginatorbutton} ${
+                currentPage === pageNumber + 1 ? styles.currentpage : ""
+              }`}
               key={pageNumber}
               onClick={() => handleClick(pageNumber + 1)}
             >
@@ -70,20 +94,15 @@ export default function CardPaginator({ displayedCards, setDisplayedCards, items
 
           {/* Render the next page button if not on the last page */}
           {currentPage < totalPages && (
-            <button className={styles.paginatorbutton} onClick={() => setCurrentPage(currentPage + 1)}>
+            <button
+              className={styles.paginatorbutton}
+              onClick={() => setCurrentPage(currentPage + 1)}
+            >
               &gt;
             </button>
           )}
         </div>
       )}
-      {/* Render the cards for the current page */}
-      <div className={styles.cardsContainer}>
-        {Array.isArray(currentItems) ? currentItems.map((item) => (
-          <div key={item._id} className={styles.cardWrapper}>
-            <Card key={item._id} cardData={item} cardType={itemsType} />
-          </div>
-        )) : ''}
-      </div>
     </div>
   );
 }

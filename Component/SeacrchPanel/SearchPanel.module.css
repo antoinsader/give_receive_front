@@ -95,5 +95,12 @@
 }
 
 .SearchPanel {
+  
   width: 100%;
+}
+
+@media screen and (max-width: 900px) {
+  .SearchPanel{
+    margin-top: 5% !important;
+  }
 }
