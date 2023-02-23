@@ -15,8 +15,8 @@ export default function Home() {
       <meta property="og:type" content="website" />
       <meta property="og:title" content="Syrian GIVE & RECEIVE" />
       <meta property="og:description" content="هذا الموقع خاص لمساعدة الربط بين المتطوعين الذين لديهم خدمة ليعرضوها والناس في حاجة خدمة " />
-      {/* <meta property="og:image" content="https://example.com/your-image.jpg" /> */}
-      <meta property="og:url" content="https://syr.onrender.com" />
+      {<meta property="og:image" content="https://syr.onrender.com/bg.webp" />}
+      {<meta property="og:url" content="https://syr.onrender.com" />}
     </Head>
 
       <div className="homeMainDiv">

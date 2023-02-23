@@ -24,6 +24,9 @@ const NavDesktop = () => {
     <nav className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
       <ul>
+        <li className={currentPath === "/urgent" ? styles.active : ""}>
+          <Link href={"/urgent"}>{t("URGENT")}</Link>
+        </li>
         <li className={currentPath === "https://syr-shelters.onrender.com/" ? styles.active : ""}>
           <Link href={"https://syr-shelters.onrender.com/"}>{t("SHELTERS")}</Link>
         </li>
@@ -88,9 +91,9 @@ const NavMobile = ({ tags }) => {
                   ))}</ul> : ''}
           </li>
           ))}
-          <li className={styles.lidanger}>
+          <li>
             <Link href={"/urgent"}>
-              <a className={currentPath === "/urgent" ? styles.lidanger : styles.lidanger} onClick={() => setMobileListOpen(false)}>
+              <a className={currentPath === "/urgent" ? styles.active : ''} onClick={() => setMobileListOpen(false)}>
               {t("URGENT")}
               </a>
             </Link>

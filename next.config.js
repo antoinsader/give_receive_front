@@ -1,5 +1,6 @@
 //Change this to false when working with the localhost api and to true before pushing your modifications
 
+
 const env = process.env.NODE_ENV || 'local';
 
 let API_URL = "http://localhost:5931/";
