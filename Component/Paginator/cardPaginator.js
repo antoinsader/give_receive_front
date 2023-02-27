@@ -96,7 +96,7 @@ export default function CardPaginator({
         {/* Render the cards for the current page */}
       <div className={styles.cardsContainer}>
         {Array.isArray(currentItems)
-          ? currentItems.map((item) => item.finished ? '' : (
+          ? currentItems.map((item) => (
               <div key={item._id} className={styles.cardWrapper}>
                 <Card key={item._id} cardData={item} cardType={itemsType} />
               </div>
