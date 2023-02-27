@@ -116,9 +116,9 @@ export default function Card({
          {t("CALL")} <BiPhoneCall />
       </button>
 
-      {/*//The deletable attribute are only true if the id of the item exists in the local storage */}
+      {/*//The checkCardsUserProperty returns true if the id of the item exists in the local storage */}
  
-      {checkCardsUserProperty(data, setData, cardType) ? (
+      {checkCardsUserProperty(cardData._id, cardType) ? (
         <button
           className={styles.deletebtn}
           onClick={() => deleteItem(cardType, cardData._id)}

@@ -10,16 +10,11 @@ export function isStringOnlyZeros(str) {
   return str === '0'.repeat(str.length);
 }
 
-export function checkCardsUserProperty (data, setData, type) {
-  console.log("type is" + type)
+export function checkCardsUserProperty (id, type) {
   const prevData = localStorage.getItem(type)
     ? JSON.parse(localStorage.getItem(type))
     : new Array();
-    Array.isArray(data) ? data.forEach((ele) => {
-  if (prevData.find((pp) => pp == ele._id)) {
-    ele.deletable = true;
-    ele.isFeedbackable = false;
-  }}):'';
+  return prevData.find((pp) => pp == id)
 }
 
 export const checkCalledCards = (data) => {
@@ -82,7 +77,8 @@ export const deleteItem = async (type, id) => {
     : new Array();
   // Filter out the ID of the deleted item and store the updated list back in local storage
   const newStrg = prev.filter((el) => el != id);
-  localStorage.setItem(`$type`, JSON.stringify(newStrg));
+  localStorage.setItem(`${type}`, JSON.stringify(newStrg));
+  window.location.reload()
 };
 
 // A function for adding feedback to an item

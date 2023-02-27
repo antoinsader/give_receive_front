@@ -132,17 +132,21 @@
 }
 
 .deletebtn {
-  width: 100%;
-  display: block;
-  align-self: center;
-  justify-self: center;
+  max-width: 100%;
+  width: 30%;
+  height: 50%;
+  max-height: 10%;
+  display: flex;
+  margin-top: 2%;
+  margin-left: auto;
+  margin-right: auto;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
+  background: lightcoral;
+  color: white;
   font-size: 20px;
   border-radius: 9px;
-  margin-top: 1%;
-  padding: 15px;
+  cursor: pointer;
 }
 .hr {
   border-color: #b0c4de;
