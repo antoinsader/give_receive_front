@@ -27,16 +27,28 @@ export default function SearchPanel({
 
   // function to add a city to the selected cities list
   const addCitToSrch = (ele) => {
-    setCitiesSelected((prev) =>
-      prev.includes(ele) ? prev.filter((e) => e !== ele) : [...prev, ele]
-    );
+    setCitiesSelected((prev) => {
+      if (prev.includes(ele)) {
+        // city already exists, remove it from the array
+        return prev.filter((e) => e !== ele);
+      } else {
+        // city doesn't exist, add it to the array
+        return [...prev, ele];
+      }
+    });
   };
-
+  
   // function to add a tag to the selected tags list
   const addTagToSrch = (ele) => {
-    setTagsSelected((prev) =>
-      prev.includes(ele) ? prev.filter((e) => e !== ele) : [...prev, ele]
-    );
+    setTagsSelected((prev) => {
+      if (prev.includes(ele)) {
+        // tag already exists, remove it from the array
+        return prev.filter((e) => e !== ele);
+      } else {
+        // tag doesn't exist, add it to the array
+        return [...prev, ele];
+      }
+    });
   };
 
   // effect that runs whenever the user changes the selected cities, tags, or query string

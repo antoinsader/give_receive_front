@@ -3,22 +3,23 @@ import { API_URL } from "../../apiConfig";
 
 export function isStringOnlyZeros(str) {
   // Remove any leading or trailing whitespace from the string
+
   str = str.trim();
 
   // Check if the string contains only zeros
   return str === '0'.repeat(str.length);
 }
 
-export function checkCardsUserProperty (data, type) {
+export function checkCardsUserProperty (data, setData, type) {
+  console.log("type is" + type)
   const prevData = localStorage.getItem(type)
     ? JSON.parse(localStorage.getItem(type))
-    : [];
-  if (prevData.find((pp) => pp == data._id)) {
-    data.deletable = true;
-    data.isFeedbackable = false;
-    return true;
-  }
-  return false;
+    : new Array();
+    Array.isArray(data) ? data.forEach((ele) => {
+  if (prevData.find((pp) => pp == ele._id)) {
+    ele.deletable = true;
+    ele.isFeedbackable = false;
+  }}):'';
 }
 
 export const checkCalledCards = (data) => {

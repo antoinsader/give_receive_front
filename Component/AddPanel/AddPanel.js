@@ -56,22 +56,22 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
       setDetails("");
       setPhoneNumber("");
       setTagsSelected([]);
+      window.location.reload()
     } catch {
       setLoading(false);
     }
   };
 
   //When a user click on a tag in the "insert" form
-  const addTagsSel = (ele) => {
+  const addTagsSel = (tag) => {
     var newAr = [...tagsSelected];
-    const idx = newAr.findIndex((e) => e.tag === ele.tag);
+    const idx = newAr.findIndex((e) => e === tag);
     if (idx >= 0) {
       newAr.splice(idx, 1);
     } else {
-      newAr.push(ele);
+      newAr.push(tag);
     }
-    newAr = [...newAr];
-    setTagsSelected(newAr);
+    setTagsSelected([...newAr]);
   };
 
   useEffect(() => {
