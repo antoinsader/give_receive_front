@@ -19,7 +19,7 @@
 @media only screen and (max-width: 900px) {
   .select {
     display: flex;
-    left: 75%;
-    top: 38%;
+    left: 60%;
+    top: 30%;
     position: absolute;  }
 }

@@ -22,19 +22,12 @@ export default function Home() {
     </Head>
 
       <div className="homeMainDiv" style={{direction: "rtl"}}>
-        {/* <div className="homeRoot" style={{ backgroundImage: "url('bg.webp')" }}>
-          <div className="homeWhiteBg">
-            <Header />
-            <div className="scroll-down-arrow-container">
-              <FaArrowDown className="scroll-down-arrow" />
-            </div>
-          </div>
-        </div>
-         */}
+       
         <HomeLanding />
 
         <Suggestions />
       </div>
+
     </>
   );
 }

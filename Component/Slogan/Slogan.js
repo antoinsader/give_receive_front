@@ -14,6 +14,7 @@ function Slogan({ mobile }) {
             <Image src="/logo.png" width={71} height={71} />
           </Link>
       </div>
+      
       <div>
         <LanguageSwitcher />
       </div>
