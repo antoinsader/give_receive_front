@@ -3,6 +3,7 @@ import axios from "axios";
 import { useTranslation } from "react-i18next";
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
+import SearchFilter from "../SeacrchPanel/SearchFilter";
 
 export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
   //The following states control the inputs
@@ -56,7 +57,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
       setDetails("");
       setPhoneNumber("");
       setTagsSelected([]);
-      window.location.reload()
+      window.location.reload();
     } catch {
       setLoading(false);
     }
@@ -65,11 +66,11 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
   //When a user click on a tag in the "insert" form
   const addTagsSel = (tag) => {
     var newAr = [...tagsSelected];
-    const idx = newAr.findIndex((e) => e === tag);
+    const idx = newAr.findIndex((e) => e === tag.tag);
     if (idx >= 0) {
       newAr.splice(idx, 1);
     } else {
-      newAr.push(tag);
+      newAr.push(tag.tag);
     }
     setTagsSelected([...newAr]);
   };
@@ -107,7 +108,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
       )}
 
       <div className={styles.root + " " + (mobileCollapse ? styles.show : "")}>
-        <div> 
+        <div>
           {type == "give" ? <h1>{t("ADD_PANEL_GIVE")}</h1> : ""}
           {type == "receive" ? <h1>{t("ADD_PANEL_RECEIVE")}</h1> : ""}
           {type == "lost" ? <h1>{t("ADD_PANEL_LOST")}</h1> : ""}
@@ -153,6 +154,17 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
           />
           <label className={styles.form__label}>{t("ADD_PANEL_CITY")}</label>
         </div>
+        <div style={{ display: "flex",marginBottom:10, marginTop:10 }}>
+          <p>{t("ADD_TAGS")}</p>
+          <SearchFilter
+            allLabel={t("ALL_TAGS")}
+            btnChooseLabel={t("TAG_CHOOSE")}
+            pluralOfFilter={t("TAGS")}
+            dataArraySelected={tagsSelected}
+            allData={tags}
+            addToSearchFun={addTagsSel}
+          />
+        </div>
 
         <div className={styles.form__group + " " + styles.field}>
           <textarea
@@ -166,7 +178,8 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
           />
           <label className={styles.form__label}>{t("ADD_PANEL_DETAILS")}</label>
         </div>
-        <p>{t("ADD_PANEL_RELATED_TO")}</p>
+
+        {/* 
         <div className={styles.tags}>
           {tags &&
             tags.map((ele, idx) => (
@@ -183,9 +196,10 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
               >
                 <p>{ele.tag}</p>
               </div>
-            ))}
+            ))} 
+            
         </div>
-
+*/}
         <div>
           <button
             disabled={

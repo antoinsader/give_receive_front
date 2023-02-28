@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap");
 
-
 :root {
   --color-blueDark: #0a1929;
   --color-blue: dodgerblue;
@@ -23,14 +22,14 @@ span {
 }
 
 .ribbon {
-  position:fixed;
-  background-color:black;
-  color:white;
-  top:40px;
-  left:-40px;
-  width:200px;
-  transform:rotate(-45deg);
-  text-align:center;
+  position: fixed;
+  background-color: black;
+  color: white;
+  top: 40px;
+  left: -40px;
+  width: 200px;
+  transform: rotate(-45deg);
+  text-align: center;
   z-index: 19999;
 }
 
@@ -65,7 +64,7 @@ p {
   display: flex;
   direction: rtl;
 }
-.reclaimPageRoot{
+.reclaimPageRoot {
   width: 100%;
   display: flex;
   direction: rtl;
@@ -90,7 +89,7 @@ p {
   margin-left: 10px;
   margin-right: 20px;
 }
-.searchWithCards{
+.searchWithCards {
   width: 100%;
 }
 
@@ -107,7 +106,7 @@ p {
   justify-content: center;
   flex-direction: column;
 }
-.homeMainDiv > div {
+/* .homeMainDiv > div {
   flex-grow: 0;
   z-index: 9999;
   background-repeat: no-repeat;
@@ -137,7 +136,7 @@ p {
 .homeWhiteBg {
   background: #ffffffad;
   padding: 15px;
-}
+} */
 .notice {
   text-align: center;
   background: dodgerblue;
@@ -149,10 +148,38 @@ p {
   display: none;
 }
 
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  background: linear-gradient(
+    to top left,
+    rgb(0, 127, 255),
+    rgb(0, 89, 178) 156%
+  );
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  padding: 0.875rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.btn:disabled {
+  background: #b5b5b5;
+}
+
 @media only screen and (max-width: 900px) {
   body {
     padding-bottom: 50px;
-    font-family: 'Cairo';
+    font-family: "Cairo";
   }
 
   .cardsGlobalWrapper {
@@ -166,7 +193,7 @@ p {
   .givePageRoot {
     flex-direction: column;
   }
-  .reclaimPageRoot{
+  .reclaimPageRoot {
     flex-direction: column;
   }
   .foundPageRoot {
@@ -207,7 +234,6 @@ p {
     animation: scroll-down-arrow 1s infinite;
   }
 }
-
 
 @keyframes changeColor {
   0% {

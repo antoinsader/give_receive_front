@@ -1,7 +1,11 @@
 {
-    "SEARCH_IN_ALL_PAGES": "Search in all pages related to this section",
-    "SEARCH_BY_CITY": "Search by city",
+    "TAGS": "Tags",
+    "CITIES": "Cities",
+    
+    "SEARCH_IN_ALL_PAGES": "Search by cities and tags",
+    "SEARCH_BY_CITY": "By city",
     "SEARCH_BY_KEYWORD": "Search by keyword",
+    "SEARCH_BY_TAG": "By subject type",
     "SEARCHING": "Searching...",
     "SEARCH_BY_WORD_OR_PHONE": "Search by word or phone number",
     "ENTER_A_WORD": "Keyword",
@@ -30,6 +34,7 @@
     "ADD_PANEL_RELATED_TO": "What is the item related to?",
     "ADD_PANEL_ADD": "Add",
     "ADD_PANEL_ADDING": "Adding",
+    "ADD_TAGS":"Tags: ",
     "URGENT": "Report Person Under Rubble",
     "SHELTERS": "Find Shelters",
     "MISSING": "Find Missing People",
@@ -39,5 +44,17 @@
     "FOUND": "Founds",
     "LOST": "Losts",
     "HOME": "Home",
-    "PRIVACY_POLICY": "Privacy Policy"
+    "SEARCH": "Search",
+
+    "PRIVACY_POLICY": "Privacy Policy",
+    "CITY_CHOOSE": " city",
+    "TAG_CHOOSE": " tag", 
+    "FINISHED": "Finished",
+    "ALL_CITIES": "All cities",
+    "ALL_TAGS":"All tags",
+    "IWANTDONATE": "I want to help someone"
+
+
+
+
 }

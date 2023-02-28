@@ -3,14 +3,16 @@ import { useRouter } from "next/router";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
 import Spinner from "../Spinner/Spinner";
-import styles from "./SearchPanel.module.css";
-import { useTranslation } from 'react-i18next';
+import styles from "./SearchPanel.module.scss";
+import { useTranslation } from "react-i18next";
+import Popup from "../Popup/Popup";
+import SearchFilter from "./SearchFilter";
 
 export default function SearchPanel({
   displayedCards,
   setDisplayedCards,
   cardsType,
-  setIsFiltering
+  setIsFiltering,
 }) {
   const { t } = useTranslation();
   const [citiesSelected, setCitiesSelected] = useState([]);
@@ -37,16 +39,16 @@ export default function SearchPanel({
       }
     });
   };
-  
+
   // function to add a tag to the selected tags list
   const addTagToSrch = (ele) => {
     setTagsSelected((prev) => {
-      if (prev.includes(ele)) {
+      if (prev.includes(ele.tag)) {
         // tag already exists, remove it from the array
-        return prev.filter((e) => e !== ele);
+        return prev.filter((e) => e !== ele.tag);
       } else {
         // tag doesn't exist, add it to the array
-        return [...prev, ele];
+        return [...prev, ele.tag];
       }
     });
   };
@@ -56,29 +58,44 @@ export default function SearchPanel({
     // update the filtering state
     if (citiesSelected.length === 0 && tagsSelected.length === 0 && !qry) {
       setIsFiltering([]);
-    }
-    else {
+    } else {
       // fetch cards based on the selected filters
       setFetchingData(true);
-      console.log(API_URL + cardsType + '/ilter/?title=' + qry
-        + '&detaisls=' + qry
-        + '&phoneNumber=' + qry
-        + '&city=' + citiesSelected
-        + '&tags=' + tagsSelected);
+      console.log(
+        API_URL +
+          cardsType +
+          "/ilter/?title=" +
+          qry +
+          "&detaisls=" +
+          qry +
+          "&phoneNumber=" +
+          qry +
+          "&city=" +
+          citiesSelected +
+          "&tags=" +
+          tagsSelected
+      );
       const filters = {
         city: citiesSelected.length > 0 ? JSON.stringify(citiesSelected) : null,
         tags: tagsSelected.length > 0 ? JSON.stringify(tagsSelected) : null,
         title: qry ? (/^\d+$/.test(qry) ? null : qry) : null,
         phoneNumber: qry ? (/^\d+$/.test(qry) ? qry : null) : null,
-        details: qry ? (/^\d+$/.test(qry) ? null : qry) : null
-      }
+        details: qry ? (/^\d+$/.test(qry) ? null : qry) : null,
+      };
       axios
-        .get(API_URL + cardsType + '/filter', { params: filters })
+        .get(API_URL + cardsType + "/filter", { params: filters })
         .then((res) => {
-          console.log('response is ', res.data);
+          console.log("response is ", res.data);
           setFetchingData(false);
           setDisplayedCards([...res.data]);
-          setIsFiltering(new Array(res.data.count, citiesSelected.length, tagsSelected.length, qry));
+          setIsFiltering(
+            new Array(
+              res.data.count,
+              citiesSelected.length,
+              tagsSelected.length,
+              qry
+            )
+          );
         })
         .catch((ex) => console.error(ex));
       // update the displayed cards state with the filtered results
@@ -108,57 +125,65 @@ export default function SearchPanel({
         })
         .catch((ex) => console.error(ex));
     }
-
   }, [citiesSelected, tagsSelected, qry]);
+  useEffect(() => {
+    if (
+      localStorage.getItem("SelectedCitiesFromLanding") &&
+      localStorage.getItem("SelectedTagsFromLanding")
+    ) {
+      const citiesSelect = JSON.parse(
+        localStorage.getItem("SelectedCitiesFromLanding")
+      );
+      const tagsSelect = JSON.parse(
+        localStorage.getItem("SelectedTagsFromLanding")
+      );
+
+      if (citiesSelect != null) {
+        setCitiesSelected(citiesSelect);
+      }
+      if (tagsSelect != null) {
+        setTagsSelected(tagsSelect);
+      }
+
+      localStorage.setItem("SelectedCitiesFromLanding", null);
+      localStorage.setItem("SelectedTagsFromLanding", null);
+    }
+  }, []);
 
   return (
     // The main container for the search panel
     <div className={styles.SearchPanel}>
-      {t('SEARCH_IN_ALL_PAGES')}:
+      <h5>{t("SEARCH_IN_ALL_PAGES")}:</h5>
+
       {/* The container for the city filter */}
-      <div>
-        <p>{t('SEARCH_BY_CITY')}</p>
-        <div className={styles.citiesDiv}>
-          {/* If there are cities, map through them and create a div for each */}
-          {cities.length > 0 ? cities.map((ele) => (
-            <div
-              // Call addCitToSrch function on click
-              onClick={() => addCitToSrch(ele)}
-              // Add 'active' class to selected cities
-              className={citiesSelected.includes(ele) ? styles.active : ""}
-              key={ele}
-            >
-              {/* Display the name of the city */}
-              <p>{ele}</p>
-            </div>
-          )) : <Spinner />}
-        </div>
+      <div className={styles.flex}>
+        <SearchFilter
+          allLabel={t("ALL_CITIES")}
+          btnChooseLabel={t("CITY_CHOOSE")}
+          pluralOfFilter={t("CITIES")}
+          dataArraySelected={citiesSelected}
+          allData={cities}
+          addToSearchFun={addCitToSrch}
+        />
+        <SearchFilter
+          allLabel={t("ALL_TAGS")}
+          btnChooseLabel={t("TAG_CHOOSE")}
+          pluralOfFilter={t("TAGS")}
+          dataArraySelected={tagsSelected}
+          allData={tags}
+          addToSearchFun={addTagToSrch}
+        />
       </div>
-
-      {/* The container for the keyword filter */}
-      <div>
-        <p>{t('SEARCH_BY_KEYWORD')}</p>
-        <div className={styles.tagsDiv}>
-          {/* If there are tags, map through them and create a div for each */}
-          {(tags.length > 0) ? tags.map((ele) => (
-            <div
-              // Call addTagToSrch function on click
-              onClick={() => addTagToSrch(ele.tag)}
-              // Add 'active' class to selected tags
-              className={tagsSelected.includes(ele.tag) ? styles.active : ""}
-              key={ele.id}
-            >
-              {/* Display the name of the tag */}
-              <p> {ele.tag}</p>
-            </div>
-          )) : <Spinner />}
-        </div>
-      </div>
-
       {/* The container for the search input */}
       <div>
-        {fetchingData ? <p>{t('SEARCHING')}</p> : <p>{t('SEARCH_BY_WORD_OR_PHONE')}</p>}
-        <div className={`${styles.form__group} ${styles.field}`}>
+        {/* {fetchingData ? (
+          <p>{t("SEARCHING")}</p>
+        ) : (
+          <p>{t("SEARCH_BY_WORD_OR_PHONE")}</p>
+        )}
+         */}
+
+        {/* <div className={`${styles.form__group} ${styles.field}`}>
           <input
             // Input type is text
             type="text"
@@ -169,13 +194,12 @@ export default function SearchPanel({
             // Add CSS class to the input element
             className={styles.form__field}
             // Placeholder text for the input
-            placeholder={t('ENTER_A_WORD')}
+            placeholder={t("ENTER_A_WORD")}
             // Input is required
             required
           />
-          {/* The label for the search input */}
-        </div>
+        </div> */}
       </div>
     </div>
   );
-}  
+}
