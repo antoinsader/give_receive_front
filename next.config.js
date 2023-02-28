@@ -1,5 +1,4 @@
 module.exports = {
-  assetPrefix: `${process.env.ASSET_PREFIX}?v=${Date.now()}`,
 
   reactStrictMode: true,
   images: {
