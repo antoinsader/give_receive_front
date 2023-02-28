@@ -23,7 +23,7 @@ function Slogan ({ mobile }) {
       )}
       </div>
       <div>
-         <LanguageSwitcher></LanguageSwitcher>
+         <LanguageSwitcher />
     </div>
     </div>
   );
