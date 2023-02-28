@@ -1,7 +1,11 @@
 {
-    "SEARCH_IN_ALL_PAGES": "البحث في كل الصفحات الخاصة بهذا القسم",
-    "SEARCH_BY_CITY": "البحث حسب المدينة",
+    "TAGS": "خصائص",
+    "CITIES": "مدن",
+    
+    "SEARCH_IN_ALL_PAGES": "البحث عن طريق المدن او خصائص المادة ",
+    "SEARCH_BY_CITY": " حسب المدينة",
     "SEARCH_BY_KEYWORD": "البحث عن طريق كلمات مفتاحية",
+    "SEARCH_BY_TAG": "حسب نوع المادة",
     "SEARCHING": "يجري البحث",
     "SEARCH_BY_WORD_OR_PHONE": "البحث عن كلمة أو رقم هاتف",
     "ENTER_A_WORD": "كلمة",
@@ -39,5 +43,10 @@
     "FOUND": "موجودات",
     "LOST": "مفقودات",
     "HOME": "الرئيسية",
-    "PRIVACY_POLICY": "سياسة الخصوصية للمبادرة"
+    "PRIVACY_POLICY": "سياسة الخصوصية للمبادرة",
+    "CITY_CHOOSE": " المدينة",
+    "TAG_CHOOSE": " الخاصية",
+    "FINISHED": "انتهيت",
+    "ALL_CITIES": "كل المدن",
+    "ALL_TAGS":"كل الخصائص"
 }
