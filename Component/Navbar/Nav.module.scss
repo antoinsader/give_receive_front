@@ -200,11 +200,23 @@
 .myfooter {
   padding: 10px 20px;
   display: flex;
-  justify-content: right;
+  justify-content: space-around;
   align-items: center;
   font-size: 14px;
-}
+  direction: rtl;
 
+  position: absolute;
+  width: 100%;
+  margin-top: 15vh;
+  height: 55vh;
+  background-color: white;
+}
+.myfooter .firstCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 .footerContainer {
   display: flex;
   justify-content: right;
@@ -217,17 +229,24 @@
   color: #444;
   text-decoration: none;
 }
+.secondCol{
+  .social{
+    display: flex;
+    align-items: center;
+  }
+  .privacy{
 
-.socialButtons {
-  display: flex;
-  margin-bottom: 1%;
-  margin-right: 0.5%;
-  justify-content: right;
-  align-items: right;
+  }
 }
-
+.footerLink,.primary{
+  color: $primary;
+}
 .myfb {
-  margin-left: 10%;
+  margin-right: 10px ;
+  font-size: 2rem;
+  svg{
+    color: $primary;
+  }
 }
 
 .footerLine {
@@ -235,4 +254,39 @@
   border-color: black;
   margin-top: 20px;
   margin-bottom: 20px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+}
+.myfooter {
+  h1,
+  p {
+    font-size: 1rem !important;
+  }
+  h1 {
+    font-weight: 700;
+  }
+  p {
+    font-weight: 500;
+  }
+  button {
+    width: 95px;
+  }
+}
+.hrLine {
+  display: none;
+}
+@media only screen and (max-width: 900px) {
+  .myfooter {
+    flex-direction: column;
+    height: 65vh !important;
+  }
+  .firstCol{
+    border-bottom: 3px solid #939393
+  }
+  .hrLine {
+    display: block;
+  }
 }
