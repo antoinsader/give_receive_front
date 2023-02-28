@@ -253,16 +253,29 @@
 .hrLine {
   display: none;
 }
+.onlyMob{
+  display: none;
+}
+
 
 @media only screen and (max-width: 900px) {
   .myfooter {
     flex-direction: column;
-    height: 65vh !important;
+    height: 85vh !important;
+    padding-bottom: 5vh;
+    text-align: center;
   }
+  .onlyMob{
+    display: block;
+  }
+  
   .firstCol {
     border-bottom: 3px solid #939393;
   }
   .hrLine {
     display: block;
+  }
+  .social{
+    flex-direction: column;
   }
 }

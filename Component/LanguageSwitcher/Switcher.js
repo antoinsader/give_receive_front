@@ -1,7 +1,7 @@
 import { useState } from "react";
 import i18n from "i18next";
 import styles from "./Switcher.module.css";
-const LanguageSwitcher = () => {
+const LanguageSwitcher = ({ footer }) => {
   const [selectedLanguage, setSelectedLanguage] = useState(i18n.language);
 
   const handleLanguageChange = (event) => {
@@ -9,6 +9,8 @@ const LanguageSwitcher = () => {
     i18n.changeLanguage(languageCode);
     setSelectedLanguage(languageCode);
   };
+
+  
 
   const getLanguageName = (language) => {
     switch (language) {
@@ -22,7 +24,7 @@ const LanguageSwitcher = () => {
   };
   return (
     <select
-      className={styles.select}
+      className={`${styles.select} ${footer ? styles.footer : ""}`}
       value={selectedLanguage}
       onChange={handleLanguageChange}
     >

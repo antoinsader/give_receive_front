@@ -13,6 +13,7 @@ import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 import Header from "../Header/Header";
+import LanguageSwitcher from "../LanguageSwitcher/Switcher";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -249,6 +250,9 @@ export function SiteFooter() {
             <FaFacebook />
           </a>
         </div>
+        {/* <div className={styles.onlyMob}>
+          <LanguageSwitcher footer />
+        </div> */}
         <div className={styles.privacy}>
           <p>{t("YOUR_PRIVACY_MATTERS")}</p>
           <Link href={"/privacypolicy"} className={styles.primary} target="_blank">

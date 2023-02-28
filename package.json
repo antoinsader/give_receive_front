@@ -2,7 +2,7 @@
   "name": "next-app",
   "private": true,
   "scripts": {
-    "dev": "cross-env API_URL='http://localhost:5931/' NODE_OPTIONS='--inspect' next dev",
+    "dev": "cross-env API_URL='http://172.20.10.12:5931/' NODE_OPTIONS='--inspect' next dev",
     "dev-remote": "cross-env API_URL='http://syrgiveapi-test.onrender.com/' NODE_OPTIONS='--inspect' next dev",
     "build": "next build && next export",
     "debug": "cross-env NODE_OPTIONS='--enable-source-maps' next build && next export",
