@@ -8,21 +8,23 @@ import NoticeHelper from "../../Component/Card/NoticeHelper";
 import { useTranslation } from "react-i18next";
 
 export default function CardsPage({ pageType }) {
+  const [initialData, setInitialData] = useState([]);
   const [displayData, setDisplayData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isFiltering, setIsFiltering] = useState([]);
+  const [isFiltering, setIsFiltering] = useState(false);
   const [cardType, setCardType] = useState(pageType);
   const { t } = useTranslation();
 
+  
+  useEffect(() => {
+  }, [displayData,isFiltering]);
+
   return (
     <div style={{ width: "100%" }}>
-      {/* Spinner component is displayed while the data is being fetched */}
-      {isLoading ? <Spinner /> : ""}
       {/* NoticeHelper component displays a notice on top of the page */}
       <NoticeHelper pageType={pageType.type} />
-
-      <div className="givePageRoot" style={{}}>
-        <NextSeo title={t("SYRIAN_GIVE_AND_RECEIVE")} />
+      <NextSeo title={t("SYRIAN_GIVE_AND_RECEIVE")} />
+      <div className="cardPageRoot" style={{}}>
         {/* Add panel for adding new cards */}
         <div className="addPanelWrap" style={{}}>
           <AddPanel
@@ -50,6 +52,7 @@ export default function CardsPage({ pageType }) {
               isFiltering={isFiltering}
             />
           }
+          {isLoading ? <Spinner /> : ""}
         </div>
       </div>
     </div>
@@ -65,7 +68,7 @@ export async function getStaticPaths() {
     { params: { cardsPage: "found" } },
     { params: { cardsPage: "reclaim" } },
   ];
-  return { paths, fallback: false };
+  return { paths, fallback: 'blocking' };
 }
 
 // pass page type to component

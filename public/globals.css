@@ -59,22 +59,7 @@ p {
   color: #3e5060;
 }
 
-.givePageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.reclaimPageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.foundPageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.lostPageRoot {
+.cardPageRoot {
   width: 100%;
   display: flex;
   direction: rtl;
@@ -190,16 +175,7 @@ p {
   .cardsGlobalWrapper > div > h1 {
     margin-bottom: 10px;
   }
-  .givePageRoot {
-    flex-direction: column;
-  }
-  .reclaimPageRoot {
-    flex-direction: column;
-  }
-  .foundPageRoot {
-    flex-direction: column;
-  }
-  .lostPageRoot {
+  .cardPageRoot {
     flex-direction: column;
   }
   .addPanelWrap {
