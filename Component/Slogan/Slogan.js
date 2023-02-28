@@ -9,10 +9,8 @@ function Slogan({ mobile }) {
 
   return (
     <div style={mobile ? { flex: 1, textAlign: "center" } : {display: "flex", alignItems:"center"}}>
-      <div>
-          <Link href={"/"}>
-            <Image src="/logo.png" width={71} height={71} />
-          </Link>
+      <div className={styles.logoWrapper}>
+      <Image className={styles.logo} src="/logo.png" width={72} height={72}/>
       </div>
       <div>
         <LanguageSwitcher />

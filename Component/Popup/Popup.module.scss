@@ -33,13 +33,15 @@ $bg: #0059b2;
     background-color: $bg;
     padding: 20px 10px;
     svg {
-      cursor: pointer;
+      scale: 2;
+      margin-left: 2%;
+       cursor: pointer;
     }
     h2 {
       margin: 0 !important;
     }
     color: white !important;
-    font-size: 15px;
+    font-weight: bold;
   }
 
   form {
@@ -64,6 +66,14 @@ $bg: #0059b2;
       background-color: #333;
       color: #fff;
       cursor: pointer;
+      font-size: large;
+      font-weight: bold;
     }
+  }
+}
+
+.popup-footer{
+  .btn{
+  width: 100%; 
   }
 }

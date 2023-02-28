@@ -23,7 +23,6 @@ const NavDesktop = () => {
 
   useEffect(() => {
     function handleScroll() {
-      console.log("hiiiiii", window.pageYOffset);
       if (window.pageYOffset > 25) {
         setTop(0);
       } else {

@@ -15,7 +15,7 @@ export default function Home() {
     <Head>
       <meta property="og:type" content="website" />
       <meta property="og:title" content="Syrian GIVE & RECEIVE" />
-      <meta property="og:description" content="هذا الموقع خاص لمساعدة الربط بين المتطوعين الذين لديهم خدمة ليعرضوها والناس في حاجة خدمة " />
+      <meta property="og:description" content="هذا الموقع خاص للمساعدة في الربط بين المتطوعين الذين يستطيعون المساعدة والناس البحاجة لها " />
       {<meta property="og:image" content="https://syr.onrender.com/bg.webp" />}
       {<meta property="og:url" content="https://syr.onrender.com" />}
         <NextSeo title="Syrian GIVE & Receive" description="Syrian GIVE & Receive." />

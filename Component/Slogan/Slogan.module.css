@@ -20,5 +20,10 @@
   font-size: 0.9rem;
 }
 
+.logoWrapper{
+  padding-top: 5%;
+}
 
-
+.logo {
+ padding: 0;
+}

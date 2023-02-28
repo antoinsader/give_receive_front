@@ -57,15 +57,6 @@ export default function CardPaginator({
 
   return (
     <div>
-    {/* Render the cards for the current page */}
-      <div className={styles.cardsContainer}>
-       {currentItems.map((item) => (
-              <div key={item._id} className={styles.cardWrapper}>
-                <Card key={item._id} cardData={item} cardType={itemsType} />
-              </div>
-            ))
-        }
-      </div>
       {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (
         <div className={styles.paginator}>
@@ -103,6 +94,15 @@ export default function CardPaginator({
           )}
         </div>
       )}
+        {/* Render the cards for the current page */}
+            <div className={styles.cardsContainer}>
+        {currentItems.map((item) => (
+                <div key={item._id} className={styles.cardWrapper}>
+                  <Card key={item._id} cardData={item} cardType={itemsType} />
+                </div>
+              ))
+          }
+        </div>
       </div>
   );
 }
