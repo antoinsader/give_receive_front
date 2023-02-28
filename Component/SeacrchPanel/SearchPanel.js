@@ -168,7 +168,7 @@ export default function SearchPanel({
         )}
          */}
 
-        <div className={`${styles.form__group} ${styles.field}`}>
+        {/* <div className={`${styles.form__group} ${styles.field}`}>
           <input
             // Input type is text
             type="text"
@@ -184,6 +184,7 @@ export default function SearchPanel({
             required
           />
         </div>
+         */}
       </div>
     </div>
   );

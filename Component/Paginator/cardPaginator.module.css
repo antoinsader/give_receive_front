@@ -33,7 +33,7 @@
   flex-wrap: wrap;
 }
 .paginatorbutton:hover {
-    background: linear-gradient(
+  background: linear-gradient(
     to top left,
     rgb(0, 127, 255),
     rgb(0, 89, 178) 156%
@@ -45,6 +45,11 @@
 .currentpage {
   border: none;
   background-color: #777;
+  background: linear-gradient(
+    to top left,
+    rgb(0, 127, 255),
+    rgb(0, 89, 178) 156%
+  );
   color: white;
   padding: 10px 20px;
   text-align: center;
@@ -56,11 +61,34 @@
   cursor: pointer;
   border-radius: 5px;
 }
+.paginator {
+  display: flex;
+  justify-content: center;
+}
+.paginatorbutton {
+  display: none;
+}
+.currentpage,
+.prev,
+.nxt {
+  display: block;
+}
 
 @media screen and (max-width: 900px) {
-  .paginator{
+  .paginator {
     margin-top: 40px;
+    display: flex;
+    justify-content: center;
   }
+  .paginatorbutton {
+    display: none;
+  }
+  .currentpage,
+  .prev,
+  .nxt {
+    display: block;
+  }
+
   .paginatorbutton,
   .currentpage {
     font-size: 14px;
@@ -68,11 +96,10 @@
     margin: 2px 1px;
   }
 
-  .cardWrapper{
+  .cardWrapper {
     width: 90%;
     max-width: 90%;
     flex: auto !important;
     margin-bottom: 5% !important;
   }
-  
 }

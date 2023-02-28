@@ -23,7 +23,7 @@ export default function CardPaginator({
   // Watch for changes in the router.pathname value
   // Handler for clicking a page number button
   const handleClick = (pageNumber) => setCurrentPage(pageNumber);
-  
+
   // Define an asynchronous function called fetchData
   async function fetchData() {
     // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
@@ -54,56 +54,57 @@ export default function CardPaginator({
     setIsLoading(false);
     // Re-run the useEffect hook every time the currentPage value changes
   }, [currentPage, cardType, isFiltering]);
+  const PaginatorDiv = () =>
+    totalPages > 1 && (
+      <div className={styles.paginator}>
+        {/* Render the previous page button if not on the first page */}
+        {currentPage > 1 && (
+          <button
+            className={`${styles.paginatorbutton} ${styles.prev}`}
+            onClick={() => setCurrentPage(currentPage - 1)}
+          >
+            &lt;
+          </button>
+        )}
+
+        {/* Render a button for each page */}
+        {Array.from(Array(totalPages).keys()).map((pageNumber) => (
+          <button
+            className={`${styles.paginatorbutton} ${
+              currentPage === pageNumber + 1 ? styles.currentpage : ""
+            }`}
+            key={pageNumber}
+            onClick={() => handleClick(pageNumber + 1)}
+          >
+            {pageNumber + 1} / {totalPages}
+          </button>
+        ))}
+
+        {/* Render the next page button if not on the last page */}
+        {currentPage < totalPages && (
+          <button
+            className={`${styles.paginatorbutton} ${styles.nxt}`}
+            onClick={() => setCurrentPage(currentPage + 1)}
+          >
+            &gt;
+          </button>
+        )}
+      </div>
+    );
 
   return (
     <div>
-      {/* Render the pagination buttons if there is more than one page */}
-      {totalPages > 1 && (
-        <div className={styles.paginator}>
-          {/* Render the previous page button if not on the first page */}
-          {currentPage > 1 && (
-            <button
-              className={styles.paginatorbutton}
-              onClick={() => setCurrentPage(currentPage - 1)}
-            >
-              &lt;
-            </button>
-          )}
-
-          {/* Render a button for each page */}
-          {Array.from(Array(totalPages).keys()).map((pageNumber) => (
-            <button
-              className={`${styles.paginatorbutton} ${
-                currentPage === pageNumber + 1 ? styles.currentpage : ""
-              }`}
-              key={pageNumber}
-              onClick={() => handleClick(pageNumber + 1)}
-            >
-              {pageNumber + 1}
-            </button>
-          ))}
-
-          {/* Render the next page button if not on the last page */}
-          {currentPage < totalPages && (
-            <button
-              className={styles.paginatorbutton}
-              onClick={() => setCurrentPage(currentPage + 1)}
-            >
-              &gt;
-            </button>
-          )}
-        </div>
-      )}
-        {/* Render the cards for the current page */}
-            <div className={styles.cardsContainer}>
+      <PaginatorDiv />
+      {/* Render the cards for the current page */}
+      <div className={styles.cardsContainer}>
         {currentItems.map((item) => (
-                <div key={item._id} className={styles.cardWrapper}>
-                  <Card key={item._id} cardData={item} cardType={itemsType} />
-                </div>
-              ))
-          }
-        </div>
+          <div key={item._id} className={styles.cardWrapper}>
+            <Card key={item._id} cardData={item} cardType={itemsType} />
+          </div>
+        ))}
       </div>
+      <PaginatorDiv />
+    </div>
   );
 }
 
@@ -116,13 +117,13 @@ export async function getStaticPaths() {
     { params: { cardsPage: "found" } },
     { params: { cardsPage: "reclaim" } },
   ];
-  return { paths, fallback: 'blocking' };
+  return { paths, fallback: "blocking" };
 }
 
 // pass page type to component
 export async function getStaticProps({ params }) {
   const itemsType = params.cardsPage;
-  await fetchData()
+  await fetchData();
   return {
     props: {
       itemsType,

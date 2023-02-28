@@ -2,14 +2,17 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
+import { FaFacebook } from "react-icons/fa";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { key } from "node_env";
 import { useTranslation } from "react-i18next";
+import Image from "next/image";
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.scss";
 import { API_URL } from "../../apiConfig";
+import Header from "../Header/Header";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -37,9 +40,8 @@ const NavDesktop = () => {
     };
   }, []);
 
-
   return (
-    <nav style={{top: top}} className={styles.nav + " " + styles.navDesktop}>
+    <nav style={{ top: top }} className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
       <ul>
         <li className={currentPath === "/urgent" ? styles.active : ""}>
@@ -99,7 +101,7 @@ const NavMobile = ({ tags }) => {
     <nav key={key} className={styles.navMobile}>
       <IoMenu onClick={() => setMobileListOpen(true)} />
       <Slogan mobile />
-      
+
       <div
         className={styles.mobList + " " + (MobileListOpen ? styles.open : "")}
       >
@@ -187,6 +189,8 @@ const NavMobile = ({ tags }) => {
           </li>
         </ul>
       </div>
+
+      
     </nav>
   );
 };
@@ -228,32 +232,29 @@ export function SiteFooter() {
 
   return (
     <footer className={styles.myfooter}>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
-      />
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/js/all.min.js"></script>
-      <div className={styles.socialButtons}>
-        <a
-          className={styles.myfb}
-          href="https://www.facebook.com/helpsyr.fb"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-facebook fa-lg" aria-hidden="true"></i>
-        </a>
+      <div className={styles.firstCol}>
+        <img className={styles.logo} src="/logo.png" />
+        <Header />
+        <hr className={styles.hrLine} />
       </div>
-
-      <div className={styles.footerContainer}>
-        <Link href={"/privacypolicy"}>
+      <div className={styles.secondCol}>
+        <div className={styles.social}>
+          <p>{t("FOLLOW_US")}</p>
           <a
-            className={styles.footerLink}
-            onClick={() => setMobileListOpen(false)}
+            className={styles.myfb}
+            href="https://www.facebook.com/helpsyr.fb"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {" "}
-            {t("PRIVACY_POLICY")}
+            <FaFacebook />
           </a>
-        </Link>
+        </div>
+        <div className={styles.privacy}>
+          <p>{t("YOUR_PRIVACY_MATTERS")}</p>
+          <Link href={"/privacypolicy"} className={styles.primary} target="_blank">
+            <a className={styles.footerLink}>{t("PRIVACY_POLICY")}</a>
+          </Link>
+        </div>
       </div>
     </footer>
   );
