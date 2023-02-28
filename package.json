@@ -3,13 +3,14 @@
   "private": true,
   "scripts": {
     "dev": "NODE_ENV=local next dev",
-    "build-testing": "NODE_ENV=testing yarn build && yarn next export",
     "build": "next build",
     "buid:testing": "NODE_ENV=testing yarn build && yarn next export",
     "debug": "NODE_OPTIONS=--enable-source-maps yarn build && yarn next export",
     "inspect": "NODE_OPTIONS=--inspect next start",
     "start": "next start",
-    "bin": "next build && next start",
+    "bin": "cross-env API_URL='http://localhost:5931/' next build && next start",
+    "build-testing": "cross-env API_URL='http://syrgiveapi-test.onrender.com/' next build && next export",
+    "testing": "cross-env API_URL='http://syrgiveapi-test.onrender.com/' next build && next start",
     "lint": "next lint"
   },
   "dependencies": {
