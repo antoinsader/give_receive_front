@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import Nav from "../Navbar/Nav";
+import Nav, { SiteFooter } from "../Navbar/Nav";
 import styles from "./Layout.module.css";
 
 const Layout = ({ children }) => {
@@ -17,6 +17,7 @@ const Layout = ({ children }) => {
       <div className={styles.container} style={{ marginTop: top }}>
         <main className={styles.main}>{children}</main>
       </div>
+      <SiteFooter />
     </>
   );
 };

@@ -54,10 +54,22 @@
     "ALL_TAGS":"All tags",
     "IWANTDONATE": "I want to help someone",
     "YOUR_PRIVACY_MATTERS": "Your privacy concerns us",
-    "FOLLOW_US": "Follow us"
+    "FOLLOW_US": "Follow us",
+    "SUG_VOLUNTEER1": "You are volunteer who wants to help",
+    "SUG_REC_SHELTER1": "You need shelter",
+    "SUG_GIVE_MED1": "You have medicines that you want to donate",
+    "SUG_REC_MILK1":"You need milk",
+    "SUG_GIVE_MILK1": "You have milk that you want to donate",
+    "SUG_REC_EARTH1": "Your house needs an earthquake test",
 
-
-
+    
+    "SUG_GIVE_VOLUNTEER2": "Search for volunteers demand",
+    "SUG_REC_SHELTER2": "Search for shelter offer",
+    "SUG_GIVE_MED2":"Find a need for medication",
+    "SUG_REC_MILK2":"Find milk offers",
+    "SUG_GIVE_MILK2": "Find a need for milk",
+    "SUG_REC_EARTH2": "Looking for engineers",
+    "COMMON_SERVICES": "Common Services"
 
 
 

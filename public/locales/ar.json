@@ -52,5 +52,24 @@
     "ALL_TAGS":"كل الخصائص",
     "IWANTDONATE": "اريد مساعدة شخص اخر",
     "YOUR_PRIVACY_MATTERS": "خصوصيتك تهمنا",
-    "FOLLOW_US": "تابعنا على "
+    "FOLLOW_US": "تابعنا على ",
+    "SUG_GIVE_VOLUNTEER1": "انت متطوع تريد المساعدة",
+    "SUG_REC_SHELTER1": "أنت بحاجة إلى سكن",
+    "SUG_GIVE_MED1":"لديك أدوية تريد التبرع بها",
+    "SUG_REC_MILK1":"أنت بحاجة إلى الحليب ",
+    "SUG_GIVE_MILK1": "لديك حليب تستطيع التبرع به ",
+    "SUG_REC_EARTH1": "منزلك يحتاج إلى اختبار الزلزال",
+    
+    "SUG_GIVE_VOLUNTEER2": "ابحث عن حاجة إلى متطوعين",
+    "SUG_REC_SHELTER2": "ابحث عن عرض سكن",
+    "SUG_GIVE_MED2":"ابحث عن حاجة إلى أدوية",
+    "SUG_REC_MILK2":"ابحث عن حليب",
+    "SUG_GIVE_MILK2": "ابحث عن حاجة إلى الحليب",
+    "SUG_REC_EARTH2": "ابحث عن مهندسين مختصّين",
+    "COMMON_SERVICES": "خدمات شائعة"
+
+
+
+
+
 }
