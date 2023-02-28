@@ -81,7 +81,7 @@
     margin-right: 2%;
   }
   .citiesDiv div,
-.tagsDiv div {
+  .tagsDiv div {
     max-width: max-content;
     margin-left: 2%;
     margin-right: 2%;
@@ -150,8 +150,10 @@
   .SearchPanel {
     margin-top: 5% !important;
   }
- 
-  .searchFilter{
-    width: 150px;
+
+  .searchFilter {
+    width: 45vw;
+    margin: 5px !important;
   }
+
 }

@@ -1,5 +1,5 @@
 // Importing necessary modules and components
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
 import { FaFacebook } from "react-icons/fa";
@@ -14,6 +14,7 @@ import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 import Header from "../Header/Header";
 import LanguageSwitcher from "../LanguageSwitcher/Switcher";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -230,9 +231,9 @@ const Nav = () => {
 // Component for displaying the site footer
 export function SiteFooter() {
   const { t } = useTranslation();
-
+  const {styleDir} = useContext(LanguageContext);
   return (
-    <footer className={styles.myfooter}>
+    <footer style={styleDir} className={styles.myfooter}>
       <div className={styles.firstCol}>
         <img className={styles.logo} src="/logo.png" />
         <Header />

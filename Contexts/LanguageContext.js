@@ -8,6 +8,15 @@ export function LanguageProvider({ children }) {
   const { t } = useTranslation();
 
   const [selectedLanguage, setSelectedLanguage] = useState(i18n.language);
+  const [styleDir, setStyleDir] = useState({direction:"rtl"});
+  useEffect(() => {
+    if(selectedLanguage == "ar")
+      setStyleDir({direction: "rtl"})
+    else
+      setStyleDir({direction: "ltr"})
+  },[selectedLanguage])
+  
+  
 
   const handleLanguageChange = (event) => {
     const languageCode = event.target.value;
@@ -39,6 +48,7 @@ export function LanguageProvider({ children }) {
         handleLanguageChange,
         getLanguageName,
         suggestions,
+        styleDir
       }}
     >
       {children}
