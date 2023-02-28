@@ -73,7 +73,6 @@
     max-width: max-content;
   }
 
-
   .form__field:focus {
     max-width: max-content;
     padding-bottom: 4px;
@@ -95,12 +94,58 @@
 }
 
 .SearchPanel {
-  
   width: 100%;
+  background-color: white;
+  padding: 15px;
 }
 
+.searchFilter {
+  display: flex;
+  align-items: center;
+  width: 180px;
+  margin-right: 20px;
+}
+.searchFilter p {
+  margin-right: 15px;
+  margin-left: 15px;
+}
+.searchFilter h4{
+  margin: 0 !important;
+  margin-left: 10px; 
+}
+.searchFilterBtn{
+  background: none;
+  color: rgb(60, 60, 60);
+  border: 1px solid dodgerblue;
+  font-weight: 700;
+  font-size: 15px;
+  width: 180px;
+  display: flex;
+  justify-content: space-between;
+  &.active{
+    background-color: dodgerblue;
+    color: white;
+  }
+}
+
+.popupFoot {
+  display: flex;
+  flex-direction: row-reverse;
+}
+.citiesChosen{
+  display: flex;
+  max-width: 60%;
+  flex-wrap: wrap;
+}
+.flex{
+  display: flex;
+}
+
+.citiesChosen p{
+  margin: 8px;
+}
 @media screen and (max-width: 900px) {
-  .SearchPanel{
+  .SearchPanel {
     margin-top: 5% !important;
   }
 }

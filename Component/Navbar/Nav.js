@@ -4,12 +4,13 @@ import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
 import axios from "axios";
 import { useRouter } from "next/router";
+import { key } from "node_env";
+import { useTranslation } from "react-i18next";
 
 import Slogan from "../Slogan/Slogan";
 import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
-import { key } from "node_env";
-import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../LanguageSwitcher/Switcher";
 
 // NavDesktop component
 const NavDesktop = () => {

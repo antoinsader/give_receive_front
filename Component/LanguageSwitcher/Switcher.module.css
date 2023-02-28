@@ -9,9 +9,6 @@
   width: fit-content;
   height:fit-content;
   display: flex;
-  left: 8%;
-  top: 38%;
-  position: absolute;
 }
 
 .select:hover,
