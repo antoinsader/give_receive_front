@@ -65,34 +65,29 @@
     margin-right: 2%;
     max-width: max-content;
   }
-
   .form__field {
     font-size: 1rem;
     margin-left: 2%;
     margin-right: 2%;
     max-width: max-content;
   }
-
   .form__field:focus {
     max-width: max-content;
     padding-bottom: 4px;
     border-width: 2px;
   }
-
   .form_wrapper {
     margin-left: 2%;
     margin-right: 2%;
   }
-
   .citiesDiv div,
-  .tagsDiv div {
+.tagsDiv div {
     max-width: max-content;
     margin-left: 2%;
     margin-right: 2%;
     padding: 0px 10px;
   }
 }
-
 .SearchPanel {
   width: 100%;
   background-color: white;
@@ -106,15 +101,18 @@
   width: 180px;
   margin-right: 20px;
 }
+
 .searchFilter p {
   margin-right: 15px;
   margin-left: 15px;
 }
-.searchFilter h4{
+
+.searchFilter h4 {
   margin: 0 !important;
-  margin-left: 10px; 
+  margin-left: 10px;
 }
-.searchFilterBtn{
+
+.searchFilterBtn {
   background: none;
   color: rgb(60, 60, 60);
   border: 1px solid dodgerblue;
@@ -123,28 +121,31 @@
   width: 180px;
   display: flex;
   justify-content: space-between;
-  &.active{
-    background-color: dodgerblue;
-    color: white;
-  }
+}
+.searchFilterBtn.active {
+  background-color: dodgerblue;
+  color: white;
 }
 
 .popupFoot {
   display: flex;
   flex-direction: row-reverse;
 }
-.citiesChosen{
+
+.citiesChosen {
   display: flex;
   max-width: 60%;
   flex-wrap: wrap;
 }
-.flex{
+
+.flex {
   display: flex;
 }
 
-.citiesChosen p{
+.citiesChosen p {
   margin: 8px;
 }
+
 @media screen and (max-width: 900px) {
   .SearchPanel {
     margin-top: 5% !important;

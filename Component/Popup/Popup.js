@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { FaWindowClose } from "react-icons/fa";
-import styles from "./Popup.module.scss";
+import styles from "./Popup.module.css";
 
 export default function Popup({ title, show, children, setShow }) {
   return (

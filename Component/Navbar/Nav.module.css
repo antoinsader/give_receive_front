@@ -1,5 +1,3 @@
-@import "../../style/variables";
-
 .nav {
   /* background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFV-9i10INmJoYPWpWP71wenLXPayqkJGfDg&usqp=CAU"); */
   background-repeat: no-repeat;
@@ -17,7 +15,6 @@
   padding-right: 20px;
   z-index: 9999 !important;
   min-height: 64px;
-
   position: fixed;
   background: rgba(30, 30, 30, 0.8) !important;
   color: white !important;
@@ -77,8 +74,7 @@
 .lidanger {
   background-color: #933535;
   border: 3px solid red;
-  animation: border-pulse 5s linear infinite,
-    background-blink 5s linear infinite;
+  animation: border-pulse 5s linear infinite, background-blink 5s linear infinite;
   padding: auto;
   margin-right: 100px;
 }
@@ -87,41 +83,33 @@
   0% {
     transform: scale(1);
   }
-
   50% {
     transform: scale(1.1);
   }
-
   100% {
     transform: scale(1);
   }
 }
-
 @keyframes background-blink {
   0% {
     background-color: #ffcccc;
   }
-
   50% {
     background-color: white;
   }
-
   100% {
     background-color: #ffcccc;
   }
 }
-
 @media only screen and (max-width: 900px) {
   .navDesktop {
     display: none;
   }
-
   .navMobile {
     display: flex;
     z-index: 9999999999999;
     height: 80px;
   }
-
   .mobList {
     height: 100vh;
     background: white;
@@ -135,18 +123,15 @@
     transform: translateX(-105%);
     transition: transform 0.3s ease-out;
   }
-
   .mobList.open {
     transform: translateX(0);
   }
-
   .close {
     position: absolute;
     top: 1%;
     right: 1%;
     font-size: 30px;
   }
-
   .mobList ul {
     list-style: none;
     display: flex;
@@ -154,45 +139,37 @@
     align-items: flex-start;
     padding-top: 20%;
   }
-
   .mobList ul li {
     padding-top: 5%;
     padding-bottom: 5%;
     width: 90%;
-    border-bottom: 1px solid #0000002e;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1803921569);
   }
-
   .active {
     padding-left: 10%;
     width: 90%;
     display: none;
   }
-
   .mobList ul li ul {
     padding-top: 5%;
     padding-bottom: 5%;
     width: 90%;
   }
-
   .mobList ul li a {
     font-weight: 500;
   }
-
   .subMenu {
     display: none;
     padding-top: 5px !important;
   }
-
   .lidanger {
     max-width: max-content;
     max-height: max-content;
     border: 1px;
   }
-
   .dropdown .subMenu {
     display: none;
   }
-
   .dropdown:hover .subMenu {
     display: flex;
   }
@@ -204,19 +181,20 @@
   align-items: center;
   font-size: 14px;
   direction: rtl;
-
   position: absolute;
   width: 100%;
   margin-top: 15vh;
   height: 55vh;
   background-color: white;
 }
+
 .myfooter .firstCol {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
+
 .footerContainer {
   display: flex;
   justify-content: right;
@@ -229,24 +207,21 @@
   color: #444;
   text-decoration: none;
 }
-.secondCol{
-  .social{
-    display: flex;
-    align-items: center;
-  }
-  .privacy{
 
-  }
+.secondCol .social {
+  display: flex;
+  align-items: center;
 }
-.footerLink,.primary{
-  color: $primary;
+.footerLink, .primary {
+  color: #1e90ff;
 }
+
 .myfb {
-  margin-right: 10px ;
+  margin-right: 10px;
   font-size: 2rem;
-  svg{
-    color: $primary;
-  }
+}
+.myfb svg {
+  color: #1e90ff;
 }
 
 .footerLine {
@@ -260,31 +235,32 @@
   width: 72px;
   height: 72px;
 }
-.myfooter {
-  h1,
-  p {
-    font-size: 1rem !important;
-  }
-  h1 {
-    font-weight: 700;
-  }
-  p {
-    font-weight: 500;
-  }
-  button {
-    width: 95px;
-  }
+
+.myfooter h1,
+.myfooter p {
+  font-size: 1rem !important;
 }
+.myfooter h1 {
+  font-weight: 700;
+}
+.myfooter p {
+  font-weight: 500;
+}
+.myfooter button {
+  width: 95px;
+}
+
 .hrLine {
   display: none;
 }
+
 @media only screen and (max-width: 900px) {
   .myfooter {
     flex-direction: column;
     height: 65vh !important;
   }
-  .firstCol{
-    border-bottom: 3px solid #939393
+  .firstCol {
+    border-bottom: 3px solid #939393;
   }
   .hrLine {
     display: block;

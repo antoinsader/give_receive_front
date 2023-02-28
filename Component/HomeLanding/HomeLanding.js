@@ -1,7 +1,7 @@
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import styles from "./HomeLanding.module.scss";
+import styles from "./HomeLanding.module.css";
 import axios from "axios";
 import SearchFilter from "../SeacrchPanel/SearchFilter";
 import { API_URL } from "../../apiConfig";

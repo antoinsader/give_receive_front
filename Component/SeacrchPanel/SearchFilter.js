@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Popup from "../Popup/Popup";
 import Spinner from "../Spinner/Spinner";
-import styles from "./SearchPanel.module.scss";
+import styles from "./SearchPanel.module.css";
 
 import { useTranslation } from "react-i18next";
 import { FaArrowDown } from "react-icons/fa";

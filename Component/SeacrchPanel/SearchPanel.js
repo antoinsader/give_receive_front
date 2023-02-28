@@ -2,10 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
-import Spinner from "../Spinner/Spinner";
-import styles from "./SearchPanel.module.scss";
+import styles from "./SearchPanel.module.css";
 import { useTranslation } from "react-i18next";
-import Popup from "../Popup/Popup";
 import SearchFilter from "./SearchFilter";
 
 export default function SearchPanel({
@@ -188,5 +186,4 @@ export default function SearchPanel({
       </div>
     </div>
   );
-}  
-
+}
