@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import Image from "next/image";
 
 import Slogan from "../Slogan/Slogan";
-import styles from "./Nav.module.scss";
+import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 import Header from "../Header/Header";
 
