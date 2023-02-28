@@ -3,7 +3,6 @@ import { FaWindowClose } from "react-icons/fa";
 import styles from "./Popup.module.scss";
 
 export default function Popup({ title, show, children, setShow }) {
-  console.log("showwwww: " , show);
   return (
     <>
       {show ? (
