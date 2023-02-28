@@ -8,9 +8,8 @@ import { key } from "node_env";
 import { useTranslation } from "react-i18next";
 
 import Slogan from "../Slogan/Slogan";
-import styles from "./Nav.module.css";
+import styles from "./Nav.module.scss";
 import { API_URL } from "../../apiConfig";
-import LanguageSwitcher from "../LanguageSwitcher/Switcher";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -20,9 +19,28 @@ const NavDesktop = () => {
   const router = useRouter();
   const currentPath = router.pathname;
   const { t } = useTranslation();
+  const [top, setTop] = useState(25);
+
+  useEffect(() => {
+    function handleScroll() {
+      console.log("hiiiiii", window.pageYOffset);
+      if (window.pageYOffset > 25) {
+        setTop(0);
+      } else {
+        setTop(25);
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
 
   return (
-    <nav className={styles.nav + " " + styles.navDesktop}>
+    <nav style={{top: top}} className={styles.nav + " " + styles.navDesktop}>
       <Slogan />
       <ul>
         <li className={currentPath === "/urgent" ? styles.active : ""}>

@@ -45,10 +45,12 @@
     "FOUND": "موجودات",
     "LOST": "مفقودات",
     "HOME": "الرئيسية",
+    "SEARCH": "البحث",
     "PRIVACY_POLICY": "سياسة الخصوصية للمبادرة",
     "CITY_CHOOSE": " المدينة",
     "TAG_CHOOSE": " الخاصية",
     "FINISHED": "انتهيت",
     "ALL_CITIES": "كل المدن",
-    "ALL_TAGS":"كل الخصائص"
+    "ALL_TAGS":"كل الخصائص",
+    "IWANTDONATE": "اريد مساعدة شخص اخر"
 }

@@ -1,13 +1,13 @@
 import Layout from "../Component/Layout/Layout";
-import i18n from '../i18n'
-import '../public/globals.css';
-import styles from "../public/globals.css" ;
+import i18n from "../i18n";
+import "../public/globals.css";
+import styles from "../public/globals.css";
 
 function MyApp({ Component, pageProps }) {
   return (
-      <Layout>
+    <Layout>
       <Component {...pageProps} />
-      </Layout>
+    </Layout>
   );
 }
 

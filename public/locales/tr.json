@@ -45,10 +45,13 @@
   "FOUND": "Bulunan Eşyalar",
   "LOST": "Kayıp Eşyalar",
   "HOME": "Anasayfa",
+  "SEARCH": "Search",
+
   "PRIVACY_POLICY": "Gizlilik Politikası",
   "CITY_CHOOSE": "şehir ",
   "TAG_CHOOSE": "etiketi ",
   "FINISHED": "bitmiş",
   "ALL_CITIES": "Tüm şehirler",
-  "ALL_TAGS": "Tüm etiketler"
+  "ALL_TAGS": "Tüm etiketler",
+  "IWANTDONATE":"birine yardım etmek istiyorum"
 }

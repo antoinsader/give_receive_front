@@ -106,7 +106,7 @@ p {
   justify-content: center;
   flex-direction: column;
 }
-.homeMainDiv > div {
+/* .homeMainDiv > div {
   flex-grow: 0;
   z-index: 9999;
   background-repeat: no-repeat;
@@ -136,7 +136,7 @@ p {
 .homeWhiteBg {
   background: #ffffffad;
   padding: 15px;
-}
+} */
 .notice {
   text-align: center;
   background: dodgerblue;

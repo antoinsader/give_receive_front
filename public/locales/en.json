@@ -44,12 +44,15 @@
     "FOUND": "Founds",
     "LOST": "Losts",
     "HOME": "Home",
+    "SEARCH": "Search",
+
     "PRIVACY_POLICY": "Privacy Policy",
     "CITY_CHOOSE": " city",
     "TAG_CHOOSE": " tag", 
     "FINISHED": "Finished",
     "ALL_CITIES": "All cities",
-    "ALL_TAGS":"All tags"
+    "ALL_TAGS":"All tags",
+    "IWANTDONATE": "I want to help someone"
 
 
 

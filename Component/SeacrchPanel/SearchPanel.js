@@ -15,7 +15,6 @@ export default function SearchPanel({
   setIsFiltering,
 }) {
   const { t } = useTranslation();
-  const [showCitiesPop, setShowCitiesPop] = useState(false);
   const [citiesSelected, setCitiesSelected] = useState([]);
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tags, setTags] = useState([]);
@@ -127,6 +126,29 @@ export default function SearchPanel({
         .catch((ex) => console.error(ex));
     }
   }, [citiesSelected, tagsSelected, qry]);
+  useEffect(() => {
+    if (
+      localStorage.getItem("SelectedCitiesFromLanding") &&
+      localStorage.getItem("SelectedTagsFromLanding")
+    ) {
+      const citiesSelect = JSON.parse(
+        localStorage.getItem("SelectedCitiesFromLanding")
+      );
+      const tagsSelect = JSON.parse(
+        localStorage.getItem("SelectedTagsFromLanding")
+      );
+
+      if (citiesSelect != null) {
+        setCitiesSelected(citiesSelect);
+      }
+      if (tagsSelect != null) {
+        setTagsSelected(tagsSelect);
+      }
+
+      localStorage.setItem("SelectedCitiesFromLanding", null);
+      localStorage.setItem("SelectedTagsFromLanding", null);
+    }
+  }, []);
 
   return (
     // The main container for the search panel

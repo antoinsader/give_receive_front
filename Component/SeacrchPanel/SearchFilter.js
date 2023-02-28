@@ -13,6 +13,7 @@ export default function SearchFilter({
   allData,
   addToSearchFun,
   pluralOfFilter,
+  bgdefault,
 }) {
   const [showPopup, setShowPopup] = useState(false);
   const { t } = useTranslation();
@@ -40,7 +41,8 @@ export default function SearchFilter({
           onClick={() => setShowPopup(true)}
           className={`btn ${styles.searchFilterBtn} ${
             dataArraySelected.length > 0 ? styles.active : ""
-          }`}
+          }`} 
+          style={bgdefault && dataArraySelected.length==0 ? { background: `${bgdefault}` } : {}}
         >
           {btnChooseLabel}
           {" ( "}{" "}
@@ -55,7 +57,7 @@ export default function SearchFilter({
       <Popup title={btnChooseLabel} show={showPopup} setShow={setShowPopup}>
         <div className={styles.citiesDiv}>
           {/* If there are cities, map through them and create a div for each */}
-          {allData.length > 0 ? (
+          {allData && allData.length > 0 ? (
             allData.map((ele, idx) => (
               <div
                 // Call addCitToSrch function on click
