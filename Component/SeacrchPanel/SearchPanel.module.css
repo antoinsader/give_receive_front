@@ -150,4 +150,8 @@
   .SearchPanel {
     margin-top: 5% !important;
   }
+ 
+  .searchFilter{
+    width: 150px;
+  }
 }
