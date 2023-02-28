@@ -1,27 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import i18n from "i18next";
 import styles from "./Switcher.module.css";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 const LanguageSwitcher = ({ footer }) => {
-  const [selectedLanguage, setSelectedLanguage] = useState(i18n.language);
+  const { selectedLanguage, handleLanguageChange, getLanguageName } =
+    useContext(LanguageContext);
 
-  const handleLanguageChange = (event) => {
-    const languageCode = event.target.value;
-    i18n.changeLanguage(languageCode);
-    setSelectedLanguage(languageCode);
-  };
-
-  
-
-  const getLanguageName = (language) => {
-    switch (language) {
-      case "ar":
-        return "Arabic - العربية";
-      case "en":
-        return "English - الانكليزية";
-      case "tr":
-        return "Türkçe - Turkish";
-    }
-  };
   return (
     <select
       className={`${styles.select} ${footer ? styles.footer : ""}`}
