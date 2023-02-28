@@ -59,22 +59,7 @@ p {
   color: #3e5060;
 }
 
-.givePageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.reclaimPageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.foundPageRoot {
-  width: 100%;
-  display: flex;
-  direction: rtl;
-}
-.lostPageRoot {
+.cardPageRoot {
   width: 100%;
   display: flex;
   direction: rtl;
@@ -85,9 +70,9 @@ p {
 }
 
 .addPanelWrap {
-  width: 60%;
-  margin-left: 10px;
-  margin-right: 20px;
+  margin-left: 1%;
+  width: 30%;
+  display: block;
 }
 .searchWithCards {
   width: 100%;
@@ -190,19 +175,11 @@ p {
   .cardsGlobalWrapper > div > h1 {
     margin-bottom: 10px;
   }
-  .givePageRoot {
-    flex-direction: column;
-  }
-  .reclaimPageRoot {
-    flex-direction: column;
-  }
-  .foundPageRoot {
-    flex-direction: column;
-  }
-  .lostPageRoot {
+  .cardPageRoot {
     flex-direction: column;
   }
   .addPanelWrap {
+    margin: 0;
     width: 90% !important;
   }
   .homeMainDiv {

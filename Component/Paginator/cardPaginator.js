@@ -3,7 +3,6 @@ import Card from "../Card/Card";
 import styles from "./cardPaginator.module.css";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
-import { useRouter } from "next/router";
 
 export default function CardPaginator({
   displayedCards,
@@ -24,23 +23,25 @@ export default function CardPaginator({
   // Watch for changes in the router.pathname value
   // Handler for clicking a page number button
   const handleClick = (pageNumber) => setCurrentPage(pageNumber);
+  
+  // Define an asynchronous function called fetchData
+  async function fetchData() {
+    // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
+    // Update the currentItems and totalPages states with the result from the API or passed cards if any
+    setIsLoading(true);
+    if (displayedCards?.count > 0) setCurrentItems(displayedCards);
+    else {
+      const result = await axios.get(
+        API_URL + itemsType + "/offset/" + currentPage
+      );
+      setCurrentItems([...result.data.resultArray]);
+      setTotalPages(result.data.numberOfPages);
+      setDisplayedCards(result.data.resultArray);
+    }
+  }
 
   // Run the useEffect hook every time the currentPage changes
   useEffect(() => {
-    // Define an asynchronous function called fetchData
-    async function fetchData() {
-      // Fetch the data using the API URL, the itemsType (give or receive), and the currentPage number
-      // Update the currentItems and totalPages states with the result from the API or passed cards if any
-      if (displayedCards?.count > 0) setCurrentItems(displayedCards);
-      else {
-        const result = await axios.get(
-          API_URL + itemsType + "/offset/" + currentPage
-        );
-        setCurrentItems(result.data.resultArray);
-        setTotalPages(result.data.numberOfPages);
-        setDisplayedCards(result.data.resultArray);
-      }
-    }
     // Call the fetchData function
     if (isFiltering.length === 0) {
       fetchData();
@@ -56,16 +57,6 @@ export default function CardPaginator({
 
   return (
     <div>
-      {/* Render the cards for the current page */}
-      <div className={styles.cardsContainer}>
-        {Array.isArray(currentItems)
-          ? currentItems.map((item) => (
-              <div key={item._id} className={styles.cardWrapper}>
-                <Card key={item._id} cardData={item} cardType={itemsType} />
-              </div>
-            ))
-          : ""}
-      </div>
       {/* Render the pagination buttons if there is more than one page */}
       {totalPages > 1 && (
         <div className={styles.paginator}>
@@ -103,6 +94,38 @@ export default function CardPaginator({
           )}
         </div>
       )}
-    </div>
+        {/* Render the cards for the current page */}
+            <div className={styles.cardsContainer}>
+        {currentItems.map((item) => (
+                <div key={item._id} className={styles.cardWrapper}>
+                  <Card key={item._id} cardData={item} cardType={itemsType} />
+                </div>
+              ))
+          }
+        </div>
+      </div>
   );
+}
+
+// get Page Type from URL
+export async function getStaticPaths() {
+  const paths = [
+    { params: { cardsPage: "give" } },
+    { params: { cardsPage: "receive" } },
+    { params: { cardsPage: "lost" } },
+    { params: { cardsPage: "found" } },
+    { params: { cardsPage: "reclaim" } },
+  ];
+  return { paths, fallback: 'blocking' };
+}
+
+// pass page type to component
+export async function getStaticProps({ params }) {
+  const itemsType = params.cardsPage;
+  await fetchData()
+  return {
+    props: {
+      itemsType,
+    },
+  };
 }

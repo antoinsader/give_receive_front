@@ -3,7 +3,7 @@
   margin-right: 1%;
 }
 .paginatorbutton {
-  background-color: dodgerblue;
+  background-color: rgba(30, 30, 30, 0.8) !important;
   color: white;
   padding: 10px 20px;
   text-align: center;
@@ -33,17 +33,24 @@
   flex-wrap: wrap;
 }
 .paginatorbutton:hover {
-  background-color: #87cefa;
+    background: linear-gradient(
+    to top left,
+    rgb(0, 127, 255),
+    rgb(0, 89, 178) 156%
+  );
+  cursor: pointer;
+  color: white;
 }
 
 .currentpage {
-  background-color: #87cefa;
   border: none;
+  background-color: #777;
   color: white;
   padding: 10px 20px;
   text-align: center;
   text-decoration: none;
   display: inline-block;
+  box-shadow: 0 0 3px white;
   font-size: 16px;
   margin: 4px 2px;
   cursor: pointer;

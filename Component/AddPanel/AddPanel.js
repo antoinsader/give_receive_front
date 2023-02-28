@@ -89,7 +89,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
       }
     };
     if (tagsNotAdded) func();
-  }, [tagsSelected]);
+  }, [tags,city,title,phoneNumber,details]);
 
   return (
     <div>
@@ -115,6 +115,24 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
           {type == "found" ? <h1>{t("ADD_PANEL_FOUND")}</h1> : ""}
           {type == "reclaim" ? <h1>{t("ADD_PANEL_RECLAIM")}</h1> : ""}
         </div>
+        <div>
+          <button
+            disabled={
+              title == "" ||
+              phoneNumber == "" ||
+              phoneNumber.length < 4 ||
+              details == "" ||
+              city == "" ||
+              loading ||
+              submitted
+            }
+            onClick={addForm}
+            className={styles.btn}
+            style={{ marginTop: 40 }}
+          >
+            {loading ? t("ADD_PANEL_ADDING") : t("ADD_PANEL_ADD")}
+          </button>
+        </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
             type="input"
@@ -124,7 +142,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
             placeholder="Name"
             required
           />
-          <label className={styles.form__label}>{t("ADD_PANEL_NAME")}</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_NAME") + ' *'}</label>
         </div>
         <div className={styles.form__group + " " + styles.field}>
           <input
@@ -138,7 +156,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
             required
           />
           <label className={styles.form__label}>
-            {t("ADD_PANEL_PHONE_NUMBER")}
+            {t("ADD_PANEL_PHONE_NUMBER")+' *'}
           </label>
         </div>
 
@@ -152,7 +170,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
             placeholder="City"
             required
           />
-          <label className={styles.form__label}>{t("ADD_PANEL_CITY")}</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_CITY")+' *'}</label>
         </div>
         <div style={{ display: "flex",marginBottom:10, marginTop:10 }}>
           <p>{t("ADD_TAGS")}</p>
@@ -176,7 +194,7 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
             rows={5}
             required
           />
-          <label className={styles.form__label}>{t("ADD_PANEL_DETAILS")}</label>
+          <label className={styles.form__label}>{t("ADD_PANEL_DETAILS")+ ' *'}</label>
         </div>
 
         {/* 
@@ -200,24 +218,6 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
             
         </div>
 */}
-        <div>
-          <button
-            disabled={
-              title == "" ||
-              phoneNumber == "" ||
-              phoneNumber.length < 4 ||
-              details == "" ||
-              city == "" ||
-              loading ||
-              submitted
-            }
-            onClick={addForm}
-            className={styles.btn}
-            style={{ marginTop: 40 }}
-          >
-            {loading ? t("ADD_PANEL_ADDING") : t("ADD_PANEL_ADD")}
-          </button>
-        </div>
       </div>
     </div>
   );

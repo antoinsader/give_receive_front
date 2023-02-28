@@ -65,7 +65,7 @@
 }
 
 .tags {
-  padding-right: 88%;
+  padding-right: 91.5%;
   padding-top: 10%;
   position: absolute;
 }
@@ -232,7 +232,11 @@
   margin-right: auto;
   justify-content: center;
   align-items: center;
-  background: dodgerblue;
+  background: linear-gradient(
+    to top left,
+    rgb(0, 127, 255),
+    rgb(0, 89, 178) 156%
+  );
   color: white;
   font-size: 20px;
   border-radius: 9px;
