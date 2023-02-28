@@ -60,11 +60,6 @@ export default function SearchPanel({
     else {
       // fetch cards based on the selected filters
       setFetchingData(true);
-      console.log(API_URL + cardsType + '/ilter/?title=' + qry
-        + '&detaisls=' + qry
-        + '&phoneNumber=' + qry
-        + '&city=' + citiesSelected
-        + '&tags=' + tagsSelected);
       const filters = {
         city: citiesSelected.length > 0 ? JSON.stringify(citiesSelected) : null,
         tags: tagsSelected.length > 0 ? JSON.stringify(tagsSelected) : null,
@@ -75,7 +70,6 @@ export default function SearchPanel({
       axios
         .get(API_URL + cardsType + '/filter', { params: filters })
         .then((res) => {
-          console.log('response is ', res.data);
           setFetchingData(false);
           setDisplayedCards([...res.data]);
           setIsFiltering(new Array(res.data.count, citiesSelected.length, tagsSelected.length, qry));
@@ -179,3 +173,4 @@ export default function SearchPanel({
     </div>
   );
 }  
+
