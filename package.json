@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "cross-env API_URL='http://localhost:5931/' NODE_OPTIONS='--inspect' next dev",
     "dev-remote": "cross-env API_URL='http://syrgiveapi-test.onrender.com/' NODE_OPTIONS='--inspect' next dev",
-    "build": "next build",
+    "build": "next build && next export",
     "debug": "cross-env NODE_OPTIONS='--enable-source-maps' next build && next export",
     "inspect": "cross-env NODE_OPTIONS='--inspect' next start",
     "start": "next start",
