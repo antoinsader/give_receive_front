@@ -12,6 +12,7 @@ function Slogan({ mobile }) {
       <div className={styles.logoWrapper}>
       <Image className={styles.logo} src="/logo.png" width={72} height={72}/>
       </div>
+      
       <div>
         <LanguageSwitcher />
       </div>

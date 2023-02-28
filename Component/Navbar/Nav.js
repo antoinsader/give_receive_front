@@ -99,6 +99,7 @@ const NavMobile = ({ tags }) => {
     <nav key={key} className={styles.navMobile}>
       <IoMenu onClick={() => setMobileListOpen(true)} />
       <Slogan mobile />
+      
       <div
         className={styles.mobList + " " + (MobileListOpen ? styles.open : "")}
       >
