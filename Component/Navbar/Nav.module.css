@@ -148,7 +148,7 @@
   .active {
     padding-left: 10%;
     width: 90%;
-    display: none;
+    /* display: none; */
   }
   .mobList ul li ul {
     padding-top: 5%;
