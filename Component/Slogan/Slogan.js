@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "./Slogan.module.css";
 import LanguageSwitcher from "../LanguageSwitcher/Switcher";
 import Image from "next/image";
