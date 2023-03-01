@@ -25,6 +25,16 @@ export default function SearchPanel({
   const router = useRouter();
   const { query } = router;
 
+  useEffect(() => {
+    if(tags.length > 0){
+      addTagToSrch(tags.find(ele=> ele.id == query.tag));
+
+    }
+    
+  }, [query,tags])
+
+
+
   // function to add a city to the selected cities list
   const addCitToSrch = (ele) => {
     setCitiesSelected((prev) => {
