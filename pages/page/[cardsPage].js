@@ -8,7 +8,6 @@ import NoticeHelper from "../../Component/Card/NoticeHelper";
 import { useTranslation } from "react-i18next";
 
 export default function CardsPage({ pageType }) {
-  const [initialData, setInitialData] = useState([]);
   const [displayData, setDisplayData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isFiltering, setIsFiltering] = useState(false);

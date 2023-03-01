@@ -26,9 +26,8 @@ export default function SearchPanel({
   const { query } = router;
 
   useEffect(() => {
-    if(tags.length > 0){
+    if(tags.length > 0 && query.tag && tags.find(ele=> ele.id == query.tag)){
       addTagToSrch(tags.find(ele=> ele.id == query.tag));
-
     }
     
   }, [query,tags])

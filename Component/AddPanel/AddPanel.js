@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
 import SearchFilter from "../SeacrchPanel/SearchFilter";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 
 export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
   //The following states control the inputs
