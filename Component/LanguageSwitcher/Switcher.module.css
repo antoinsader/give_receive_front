@@ -22,7 +22,7 @@
     left: 60%;
     top: 30%;
     width: 130px;
-    position: absolute;
+    /* position: absolute; */
   }
   .footer {
     position: initial !important;

@@ -20,10 +20,23 @@
   font-size: 0.9rem;
 }
 
-.logoWrapper{
+.logoWrapper {
   padding-top: 5%;
 }
 
 .logo {
- padding: 0;
+  padding: 0;
+}
+.root{
+  display: flex;
+  align-items: center;
+}
+@media only screen and (max-width: 900px) {
+  .root {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
 }

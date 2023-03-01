@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import Popup from "../Popup/Popup";
 import Spinner from "../Spinner/Spinner";
 import styles from "./SearchPanel.module.css";
 
 import { useTranslation } from "react-i18next";
 import { FaArrowDown } from "react-icons/fa";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 
 export default function SearchFilter({
   allLabel,
@@ -15,8 +16,10 @@ export default function SearchFilter({
   pluralOfFilter,
   bgdefault,
 }) {
+  
   const [showPopup, setShowPopup] = useState(false);
   const { t } = useTranslation();
+  const {selectedLanguage} = useContext(LanguageContext);
 
   return (
     <>
@@ -41,8 +44,12 @@ export default function SearchFilter({
           onClick={() => setShowPopup(true)}
           className={`btn ${styles.searchFilterBtn} ${
             dataArraySelected.length > 0 ? styles.active : ""
-          }`} 
-          style={bgdefault && dataArraySelected.length==0 ? { background: `${bgdefault}` } : {}}
+          }`}
+          style={
+            bgdefault && dataArraySelected.length == 0
+              ? { background: `${bgdefault}` }
+              : {}
+          }
         >
           {btnChooseLabel}
           {" ( "}{" "}
@@ -73,7 +80,13 @@ export default function SearchFilter({
                 key={idx}
               >
                 {/* Display the name of the city */}
-                <p>{typeof ele == "object" ? ele.tag : ele}</p>
+                <p>
+                  {typeof ele == "object"
+                    ? selectedLanguage == "ar"
+                      ? ele.tag
+                      : ele.tag_eng
+                    : ele}
+                </p>
               </div>
             ))
           ) : (

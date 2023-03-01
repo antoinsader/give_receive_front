@@ -1,11 +1,12 @@
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./HomeLanding.module.css";
 import axios from "axios";
 import SearchFilter from "../SeacrchPanel/SearchFilter";
 import { API_URL } from "../../apiConfig";
 import { useRouter } from "next/router";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 
 export default function HomeLanding() {
   const { t } = useTranslation();
@@ -14,6 +15,7 @@ export default function HomeLanding() {
   const [tagsSelected, setTagsSelected] = useState([]);
   const [tags, setTags] = useState([]);
   const [cities, setCities] = useState([]);
+  const { styleDir } = useContext(LanguageContext);
   const addCitToSrch = (ele) => {
     setCitiesSelected((prev) => {
       if (prev.includes(ele)) {
@@ -57,14 +59,20 @@ export default function HomeLanding() {
   }, []);
 
   const handleSearch = () => {
-    localStorage.setItem("SelectedTagsFromLanding", JSON.stringify(tagsSelected));
-    localStorage.setItem("SelectedCitiesFromLanding", JSON.stringify(citiesSelected));
-    router.push("/page/give")
-}
+    localStorage.setItem(
+      "SelectedTagsFromLanding",
+      JSON.stringify(tagsSelected)
+    );
+    localStorage.setItem(
+      "SelectedCitiesFromLanding",
+      JSON.stringify(citiesSelected)
+    );
+    router.push("/page/give");
+  };
 
   return (
     <div className={styles.root}>
-      <div className={styles.header}>
+      <div className={styles.header} style={styleDir}>
         <h1 className={styles.title}>{t("HEADER_TITLE")}</h1>
         <p className={styles.description}>{t("DONOR_DESCRIPTION")}</p>
         <p className={styles.description}>{t("RECIPIENT_DESCRIPTION")}</p>
@@ -101,9 +109,11 @@ export default function HomeLanding() {
             bgdefault="white"
           />
         </div>
-        <div style={{marginTop: 20}}>
-        <button className={styles.btn} onClick={handleSearch}> {t("SEARCH")}</button>
-
+        <div style={{ marginTop: 20 }}>
+          <button className={styles.btn} onClick={handleSearch}>
+            {" "}
+            {t("SEARCH")}
+          </button>
         </div>
       </div>
     </div>

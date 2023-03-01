@@ -79,9 +79,9 @@
     padding-bottom: 5vh;
   }
   .btn {
-    width: 20vw;
+    width: 30vw;
   }
   .searchFields {
-    flex-direction: column;
+    /* flex-direction: column; */
   }
 }

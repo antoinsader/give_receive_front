@@ -55,7 +55,23 @@
   "ALL_TAGS": "Tüm etiketler",
   "IWANTDONATE":"birine yardım etmek istiyorum",
   "YOUR_PRIVACY_MATTERS": "Gizliliğiniz bizi ilgilendiriyor",
-  "FOLLOW_US": "Bizi takip edin"
+  "FOLLOW_US": "Bizi takip edin",
+  "SUG_VOLUNTEER1": "Yardım etmek isteyen gönüllüsün",
+  "SUG_REC_SHELTER1":"Barınağa ihtiyacın var",
+  "SUG_GIVE_MED1":"Bağışlamak istediğiniz ilaçlarınız var",
+  "SUG_REC_MILK1":"süte ihtiyacın var",
+  "SUG_GIVE_MILK1": "Bağışlamak istediğiniz sütünüz var",
+  "SUG_REC_EARTH1": "Evinizin deprem testi yaptırması gerekiyor",
+
+    
+  "SUG_GIVE_VOLUNTEER2": "Gönüllü arama talebi",
+  "SUG_REC_SHELTER2": "Barınak teklifi ara",
+  "SUG_GIVE_MED2":"İlaç ihtiyacını bulun",
+  "SUG_REC_MILK2":"Süt tekliflerini bulun",
+  "SUG_GIVE_MILK2": "Süt için bir ihtiyaç bulun",
+  "SUG_REC_EARTH2": "mühendis aranıyor",
+  "COMMON_SERVICES": "Ortak hizmetler"
+
 
 
 }

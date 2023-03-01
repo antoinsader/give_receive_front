@@ -1,5 +1,5 @@
 // Importing necessary modules and components
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Link from "next/link";
 import { IoMenu, IoCloseSharp } from "react-icons/io5";
 import { FaFacebook } from "react-icons/fa";
@@ -14,6 +14,7 @@ import styles from "./Nav.module.css";
 import { API_URL } from "../../apiConfig";
 import Header from "../Header/Header";
 import LanguageSwitcher from "../LanguageSwitcher/Switcher";
+import { LanguageContext } from "../../Contexts/LanguageContext";
 
 // NavDesktop component
 const NavDesktop = () => {
@@ -55,7 +56,7 @@ const NavDesktop = () => {
               : ""
           }
         >
-          <Link href={"https://syr-shelters.onrender.com/"}>
+          <Link href={"https://syr-shelters.onrender.com/"} target="_blank">
             {t("SHELTERS")}
           </Link>
         </li>
@@ -64,19 +65,23 @@ const NavDesktop = () => {
             currentPath === "https://earthquake23.info/" ? styles.active : ""
           }
         >
-          <Link href={"https://earthquake23.info/"}>{t("MISSING")}</Link>
+          <Link href={"https://earthquake23.info/"} target="_blank">
+            {t("MISSING")}
+          </Link>
         </li>
 
-        {cardPages.map((page, key) => (
-          <li
-            key={key}
-            className={
-              router.query.cardsPage?.includes(page) ? styles.active : ""
-            }
-          >
-            <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
-          </li>
-        ))}
+        {cardPages.map((page, key) => {
+          return (
+            <li
+              key={key}
+              className={
+                router.query.cardsPage?.includes(page) ? styles.active : ""
+              }
+            >
+              <a href={`/page/${page}`}>{t(page.toUpperCase())}</a>
+            </li>
+          );
+        })}
 
         <li className={currentPath === "/" ? styles.active : ""}>
           <Link href={"/"}>{t("HOME")}</Link>
@@ -149,7 +154,7 @@ const NavMobile = ({ tags }) => {
             </li>
           ))}
           <li>
-            <Link href={"/urgent"}>
+            <Link href={"/urgent"} >
               <a
                 className={currentPath === "/urgent" ? styles.active : ""}
                 onClick={() => setMobileListOpen(false)}
@@ -159,7 +164,7 @@ const NavMobile = ({ tags }) => {
             </Link>
           </li>
           <li>
-            <Link href={"https://syr-shelters.onrender.com/"}>
+            <Link href={"https://syr-shelters.onrender.com/"} target="_blank">
               <a
                 className={
                   currentPath === "https://syr-shelters.onrender.com/"
@@ -174,7 +179,7 @@ const NavMobile = ({ tags }) => {
             </Link>
           </li>
           <li>
-            <Link href={"https://earthquake23.info/"}>
+            <Link href={"https://earthquake23.info/"} target="_blank">
               <a
                 className={
                   currentPath === "https://earthquake23.info/"
@@ -190,8 +195,6 @@ const NavMobile = ({ tags }) => {
           </li>
         </ul>
       </div>
-
-      
     </nav>
   );
 };
@@ -230,9 +233,9 @@ const Nav = () => {
 // Component for displaying the site footer
 export function SiteFooter() {
   const { t } = useTranslation();
-
+  const { styleDir } = useContext(LanguageContext);
   return (
-    <footer className={styles.myfooter}>
+    <footer style={styleDir} className={styles.myfooter}>
       <div className={styles.firstCol}>
         <img className={styles.logo} src="/logo.png" />
         <Header />
@@ -255,7 +258,11 @@ export function SiteFooter() {
         </div> */}
         <div className={styles.privacy}>
           <p>{t("YOUR_PRIVACY_MATTERS")}</p>
-          <Link href={"/privacypolicy"} className={styles.primary} target="_blank">
+          <Link
+            href={"/privacypolicy"}
+            className={styles.primary}
+            target="_blank"
+          >
             <a className={styles.footerLink}>{t("PRIVACY_POLICY")}</a>
           </Link>
         </div>
