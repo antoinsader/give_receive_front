@@ -73,7 +73,7 @@ const sugDraft = [
     type: 2,
     question: "SUG_REC_SHELTER1",
     btn: "SUG_REC_SHELTER2",
-    link: "/page/receive?tag=6",
+    link: "/page/give?tag=6",
   },
   {
     id: 3,
@@ -87,20 +87,20 @@ const sugDraft = [
     type: 2,
     question: "SUG_REC_MILK1",
     btn: "SUG_REC_MILK2",
-    link: "/page/receive?tag=3",
+    link: "/page/give?tag=3",
   },
   {
     id: 5,
     type: 1,
     question: "SUG_GIVE_MILK1",
     btn: "SUG_GIVE_MILK2",
-    link: "/page/give?tag=3",
+    link: "/page/receive?tag=3",
   },
   {
     id: 6,
     type: 2,
     question: "SUG_REC_EARTH1",
     btn: "SUG_REC_EARTH2",
-    link: "/page/receive?tag=11",
+    link: "/page/give?tag=11",
   },
 ];
