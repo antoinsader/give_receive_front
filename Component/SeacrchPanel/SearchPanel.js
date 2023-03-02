@@ -26,13 +26,14 @@ export default function SearchPanel({
   const { query } = router;
 
   useEffect(() => {
-    if(tags.length > 0 && query.tag && tags.find(ele=> ele.id == query.tag)){
-      addTagToSrch(tags.find(ele=> ele.id == query.tag));
+    if (
+      tags.length > 0 &&
+      query.tag &&
+      tags.find((ele) => ele.id == query.tag)
+    ) {
+      addTagToSrch(tags.find((ele) => ele.id == query.tag));
     }
-    
-  }, [query,tags])
-
-
+  }, [query, tags]);
 
   // function to add a city to the selected cities list
   const addCitToSrch = (ele) => {
@@ -145,7 +146,35 @@ export default function SearchPanel({
   return (
     // The main container for the search panel
     <div className={styles.SearchPanel}>
-      <h5>{t("SEARCH_IN_ALL_PAGES")}:</h5>
+      <h2 style={{marginBottom: 2}}> {t("SEARCH")}</h2>
+
+      {/* The container for the search input */}
+      <div>
+        {fetchingData ? (
+          <h5>{t("SEARCHING")}</h5>
+        ) : (
+          ""
+          // <h5>{t("SEARCH_BY_WORD_OR_PHONE")}:</h5>
+        )}
+
+        <div className={`${styles.form__group} ${styles.field}`}>
+          <input
+            // Input type is text
+            type="text"
+            // Value of the input is set to the value of 'qry'
+            value={qry}
+            // Call setQry function on input change
+            onChange={(e) => setQry(e.target.value)}
+            // Add CSS class to the input element
+            className={styles.form__field}
+            // Placeholder text for the input
+            placeholder={t("ENTER_A_WORD")}
+            // Input is required
+            required
+          />
+        </div>
+      </div>
+      {/* <h5>{t("SEARCH_IN_ALL_PAGES")}:</h5> */}
 
       {/* The container for the city filter */}
       <div className={styles.flex}>
@@ -165,33 +194,6 @@ export default function SearchPanel({
           allData={tags}
           addToSearchFun={addTagToSrch}
         />
-      </div>
-      {/* The container for the search input */}
-      <div>
-        {/* {fetchingData ? (
-          <p>{t("SEARCHING")}</p>
-        ) : (
-          <p>{t("SEARCH_BY_WORD_OR_PHONE")}</p>
-        )}
-         */}
-
-        {/* <div className={`${styles.form__group} ${styles.field}`}>
-          <input
-            // Input type is text
-            type="text"
-            // Value of the input is set to the value of 'qry'
-            value={qry}
-            // Call setQry function on input change
-            onChange={(e) => setQry(e.target.value)}
-            // Add CSS class to the input element
-            className={styles.form__field}
-            // Placeholder text for the input
-            placeholder={t("ENTER_A_WORD")}
-            // Input is required
-            required
-          />
-        </div>
-         */}
       </div>
     </div>
   );
