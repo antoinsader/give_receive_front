@@ -5,6 +5,7 @@ import styles from "./AddPanel.module.css";
 import { API_URL } from "../../apiConfig";
 import SearchFilter from "../SeacrchPanel/SearchFilter";
 import { LanguageContext } from "../../Contexts/LanguageContext";
+import Cookies from "js-cookie";
 
 export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
   //The following states control the inputs
@@ -39,10 +40,17 @@ export default function AddPanel(cardsType, displayedCards, setDisplayedCards) {
     try {
       setLoading(true);
       setSubmitted(true);
+      
       const { data } = await axios.post(
         API_URL + cardsType.cardsType + "/",
-        body
+        body,
+        {
+          headers: {
+            Authorization: `Bearer ${Cookies.get("tkn")}`,
+          },
+        }
       );
+
       if (data._id) {
         //if the insertion was successfull, add the inserted item's id to the localstorage
         const prevData = localStorage.getItem(cardsType.cardsType)

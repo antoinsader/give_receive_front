@@ -1,4 +1,5 @@
 import axios from "axios";
+import Cookies from "js-cookie";
 import { API_URL } from "../../apiConfig";
 
 export function isStringOnlyZeros(str) {
@@ -70,7 +71,11 @@ export const markCalled = async (cardData, setData) => {
 // A function for deleting an item from the database and local storage
 export const deleteItem = async (type, id) => {
   // Send a request to the server to delete the item with the given ID
-  const { data } = await axios.post(API_URL + `${type}/delete`, { _id: id });
+  const { data } = await axios.post(API_URL + `${type}/delete`, { _id: id }, {
+    headers: {
+      Authorization: `Bearer ${Cookies.get("tkn")}`,
+    },
+  });
   // Get the list of IDs for the given type from local storage
   const prev = localStorage.getItem(`${type}`)
     ? JSON.parse(localStorage.getItem(type))
@@ -84,7 +89,11 @@ export const deleteItem = async (type, id) => {
 // A function for adding feedback to an item
 export const addFeedback = async (type, id) => {
   // Send a request to the server to add feedback to the item with the given ID
-  const { data } = await axios.post(API_URL + `${type}/feedback`, { _id: id });
+  const { data } = await axios.post(API_URL + `${type}/feedback`, { _id: id },{
+    headers: {
+      Authorization: `Bearer ${Cookies.get("tkn")}`,
+    },
+  });
   // Get the list of already-feedbacked items from local storage
   const alreadyFeedbacked = localStorage.getItem("feedbackedlist")
     ? JSON.parse(localStorage.getItem("feedbackedlist"))
@@ -99,7 +108,11 @@ export const addFeedback = async (type, id) => {
 // A function for adding a flag to an item
 export const addFlag = async (type, id) => {
   // Send a request to the server to add a flag to the item with the given ID
-  const { data } = await axios.post(API_URL + `${type}/flag`, { _id: id });
+  const { data } = await axios.post(API_URL + `${type}/flag`, { _id: id },{
+    headers: {
+      Authorization: `Bearer ${Cookies.get("tkn")}`,
+    },
+  });
   // Get the list of already-feedbacked items from local storage (this is probably a mistake - should be "alreadyFlagged")
   const alreadyFeedbacked = localStorage.getItem("feedbackedlist")
     ? JSON.parse(localStorage.getItem("feedbackedlist"))

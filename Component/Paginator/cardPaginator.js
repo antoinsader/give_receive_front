@@ -3,6 +3,7 @@ import Card from "../Card/Card";
 import styles from "./cardPaginator.module.css";
 import axios from "axios";
 import { API_URL } from "../../apiConfig";
+import Cookies from "js-cookie";
 
 export default function CardPaginator({
   displayedCards,
@@ -31,8 +32,14 @@ export default function CardPaginator({
     setIsLoading(true);
     if (displayedCards?.count > 0) setCurrentItems(displayedCards);
     else {
+
       const result = await axios.get(
-        API_URL + itemsType + "/offset/" + currentPage
+        API_URL + itemsType + "/offset/" + currentPage,
+        {
+          headers: {
+            Authorization: `Bearer ${Cookies.get("tkn")}`,
+          },
+        }
       );
       setCurrentItems([...result.data.resultArray]);
       setTotalPages(result.data.numberOfPages);

@@ -7,6 +7,7 @@ import styles from "./Urgent.module.css";
 import { API_URL } from "../../apiConfig";
 import UrgentTimer from "../UrgentTimer/UrgentTimer";
 import UrgentTimerSy from "../UrgentTimer/UrgentTimerSy";
+import Cookies from "js-cookie";
 
 const arabicMonths = [
   "كانون الثاني",
@@ -32,7 +33,11 @@ export default function Urgent() {
   useEffect(() => {
     moment.updateLocale("ar", { months: arabicMonths });
     const getData = async () => {
-      let response = await axios.get(API_URL + "urgent/");
+      let response = await axios.get(API_URL + "urgent/", {
+        headers: {
+          Authorization: `Bearer ${Cookies.get("tkn")}`,
+        },
+      });
       let data = response.data;
       setInitialData(data);
       setShowData(

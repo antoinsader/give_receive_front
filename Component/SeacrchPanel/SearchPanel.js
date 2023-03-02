@@ -5,6 +5,7 @@ import { API_URL } from "../../apiConfig";
 import styles from "./SearchPanel.module.css";
 import { useTranslation } from "react-i18next";
 import SearchFilter from "./SearchFilter";
+import Cookies from "js-cookie";
 
 export default function SearchPanel({
   displayedCards,
@@ -77,7 +78,11 @@ export default function SearchPanel({
         details: qry ? (/^\d+$/.test(qry) ? null : qry) : null,
       };
       axios
-        .get(API_URL + cardsType + "/filter", { params: filters })
+        .get(API_URL + cardsType + "/filter", { params: filters },{
+          headers: {
+            Authorization: `Bearer ${Cookies.get("tkn")}`,
+          },
+        })
         .then((res) => {
           setFetchingData(false);
           setDisplayedCards([...res.data]);
