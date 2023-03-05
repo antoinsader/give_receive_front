@@ -11,6 +11,7 @@
     "bin": "cross-env API_URL='https://localhost:5931/' next build && next start",
     "build-testing": "cross-env API_URL='https://syrgiveapi-test.onrender.com/' next build && next export",
     "testing": "cross-env API_URL='https://syrgiveapi-test.onrender.com/' next build && next start",
+    "linode-testing": "cross-env API_URL='http://139.144.169.42:5931/' next build && next start",
     "lint": "next lint"
   },
   "dependencies": {
