@@ -2,10 +2,8 @@
 //CONSISTS OF HEADER WHICH IS THE TEXT ON THE FRONT AND THE SUGGESTIONS COMPONENT WHICH IS THE QUICK SEARCH
 import { NextSeo } from "next-seo";
 
-import { FaArrowDown } from "react-icons/fa";
 import Head from 'next/head'
 
-import Header from "../Component/Header/Header";
 import Suggestions from "../Component/Suggestions/Suggestions";
 import HomeLanding from "../Component/HomeLanding/HomeLanding";
 

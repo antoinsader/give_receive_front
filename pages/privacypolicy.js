@@ -1,5 +1,4 @@
 import React from 'react';
-import { Bilink } from "react-icons/bi";
 function MyIframeComponent({ pagePath }) {
   const src = `/GDPR.pdf`;
 
