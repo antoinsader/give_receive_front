@@ -13,7 +13,9 @@ image:
   tag: latest
   pullPolicy: IfNotPresent
 
-
+env:
+  TEST: TEST
+  
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""

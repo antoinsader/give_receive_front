@@ -1,0 +1,24 @@
+apiVersion: skaffold/v4beta3
+kind: Config
+metadata:
+  name: givereceive-front
+build:
+  artifacts:
+    - image: helpsyrfront
+      docker:
+        dockerfile: Dockerfile
+deploy:
+  helm:
+    releases:
+      - name: helpsyrfront
+        chartPath: charts
+        valuesFiles:
+          - charts/production.yaml
+          - charts/values.yaml
+        version: 0.1.0
+portForward:
+- resourceType: deployment
+  resourceName: helpsyrfront
+  namespace: helpsyrfront
+  port: 80
+  localPort: 443 # *Optional*

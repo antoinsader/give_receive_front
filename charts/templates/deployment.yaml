@@ -34,6 +34,11 @@ spec:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom: 
+            - configMapRef:
+                name: {{ template "helpsyrfront.fullname" . }}-env
+            - secretRef:
+                name: {{ template "helpsyrfront.fullname" . }}-secrets
           ports:
             - name: http
               containerPort: {{ .Values.containerPort }}
